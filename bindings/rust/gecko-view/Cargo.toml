@@ -1,0 +1,11 @@
+[package]
+name = "gecko-view"
+version = "0.1.0"
+edition = "2021"
+description = "Safe Rust bindings for GeckoView on macOS (embed Gecko in an NSView through the C ABI)"
+license = "MPL-2.0"
+readme = "README.md"
+keywords = ["gecko", "firefox", "webview", "macos", "embedding"]
+categories = ["gui", "os::macos-apis"]
+build = "build.rs"
+include = ["src/**", "build.rs", "Cargo.toml", "README.md"]
