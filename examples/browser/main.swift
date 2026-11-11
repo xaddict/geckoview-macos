@@ -254,7 +254,7 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
         status.layer?.borderWidth = 0.5
         status.layer?.borderColor = NSColor.separatorColor.cgColor
         status.font = .systemFont(ofSize: 11)
-        status.lineBreakMode = .byTruncatingMiddle
+        status.lineBreakMode = .byTruncatingTail
         status.isHidden = true
         // A long link URL must truncate, not widen the window (priorities above 490 resize windows).
         status.setContentCompressionResistancePriority(NSLayoutConstraint.Priority(250), for: .horizontal)
@@ -279,7 +279,7 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
             geckoView.bottomAnchor.constraint(equalTo: content.bottomAnchor),
             status.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 8),
             status.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -8),
-            status.widthAnchor.constraint(lessThanOrEqualTo: content.widthAnchor, multiplier: 0.6),
+            status.trailingAnchor.constraint(lessThanOrEqualTo: content.trailingAnchor, constant: -8),
         ])
         content.addSubview(status, positioned: .above, relativeTo: geckoView)
         window.contentView = content

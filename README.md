@@ -403,7 +403,7 @@ Newest first. This file is updated after every step.
 * **2026-11-11** – The browser window widened while scrolling nu.nl (after accepting its cookie banner). Not a Gecko
   resize: the floating status label had its default compression resistance (750), which is above the 490 that lets
   AutoLayout grow a window, so every long link URL under the pointer raised the window's minimum width. The label now has
-  compression resistance 250 and truncates. Reproduced with scripted scrolling and `GV_WATCH_FRAME=1`; after the fix the
+  compression resistance 250, may use the full width minus 8 pt margins, and truncates its end with an ellipsis. Reproduced with scripted scrolling and `GV_WATCH_FRAME=1`; after the fix the
   window stays at its size while the status text still follows the links.
 
 * **2026-11-11** – Gecko no longer adds its own "Quit" item to the host's application menu (`nsMenuBarX.mm`, embedded
