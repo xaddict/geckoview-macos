@@ -393,6 +393,9 @@ bar that floats over the bottom left of the page and shows the link under the po
 
 Newest first. This file is updated after every step.
 
+* **2026-11-11** – Gecko no longer adds its own "Quit" item to the host's application menu (`nsMenuBarX.mm`, embedded
+  build only); the browser example now has a single Quit (Cmd+Q). `GV_DUMP_MENU=1` with `GV_SELFTEST=1` prints the menu.
+
 * **2026-11-11** – Fixed the `-[NSApplication didLaunch]: unrecognized selector` exception: the browser example built its
   windows before Gecko started, which created a plain `NSApplication`. It now creates them in `onReady`;
   `GeckoRuntime.main` warns when `NSApplication` already exists as a plain one. The other examples never had it.
