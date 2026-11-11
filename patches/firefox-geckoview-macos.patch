@@ -229,7 +229,7 @@ index fb8d92c59f..fd9f5b02cd 100644
    // weak ref to this childview's associated mozAccessible for speed reasons
    // (we get queried for it *a lot* but don't want to own it)
 diff --git a/widget/cocoa/nsCocoaWindow.mm b/widget/cocoa/nsCocoaWindow.mm
-index a12d7ac381..1484e3b129 100644
+index a12d7ac381..0134be0bfb 100644
 --- a/widget/cocoa/nsCocoaWindow.mm
 +++ b/widget/cocoa/nsCocoaWindow.mm
 @@ -4,6 +4,10 @@
@@ -243,7 +243,7 @@ index a12d7ac381..1484e3b129 100644
  #include "CocoaCompositorWidget.h"
  #include "GLContextCGL.h"
  #include "MOZDynamicCursor.h"
-@@ -3770,9 +3774,25 @@ WidgetMouseEvent geckoEvent(true, eMouseActivate, mGeckoChild,
+@@ -3770,9 +3774,62 @@ WidgetMouseEvent geckoEvent(true, eMouseActivate, mGeckoChild,
  
  // We must always call through to our superclass, even when mGeckoChild is
  // nil -- otherwise the keyboard focus can end up in the wrong NSView.
@@ -255,6 +255,43 @@ index a12d7ac381..1484e3b129 100644
 +  }
 +#endif
 +}
++
++#ifdef MOZ_GECKOVIEW_MACOS
++// The window-level tracking area belongs to Gecko's hidden holder window, so a
++// view embedded in a host window needs its own for hover and cursor updates.
++- (void)updateTrackingAreas {
++  [super updateTrackingAreas];
++  if (!mGeckoChild || !mGeckoChild->EmbeddedHostWindow()) {
++    return;
++  }
++  for (NSTrackingArea* area in self.trackingAreas) {
++    if (area.owner == self) {
++      return;
++    }
++  }
++  const NSTrackingAreaOptions options =
++      NSTrackingMouseEnteredAndExited | NSTrackingMouseMoved |
++      NSTrackingActiveAlways | NSTrackingInVisibleRect;
++  NSTrackingArea* area = [[NSTrackingArea alloc] initWithRect:self.bounds
++                                                      options:options
++                                                        owner:self
++                                                     userInfo:nil];
++  [self addTrackingArea:area];
++  [area release];
++}
++
++- (void)mouseEntered:(NSEvent*)aEvent {
++  ChildViewMouseTracker::MouseEnteredWindow(aEvent);
++}
++
++- (void)mouseExited:(NSEvent*)aEvent {
++  ChildViewMouseTracker::MouseExitedWindow(aEvent);
++}
++
++- (void)mouseMoved:(NSEvent*)aEvent {
++  ChildViewMouseTracker::MouseMoved(aEvent);
++}
++#endif
 +
  - (BOOL)becomeFirstResponder {
    NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
@@ -269,7 +306,7 @@ index a12d7ac381..1484e3b129 100644
    return [super becomeFirstResponder];
  
    NS_OBJC_END_TRY_BLOCK_RETURN(YES);
-@@ -5090,6 +5110,14 @@ - (BOOL)wantsBestResolutionOpenGLSurface {
+@@ -5090,6 +5147,14 @@ - (BOOL)wantsBestResolutionOpenGLSurface {
  nsCocoaWindow::~nsCocoaWindow() {
    NS_OBJC_BEGIN_TRY_IGNORE_BLOCK;
  
@@ -284,7 +321,7 @@ index a12d7ac381..1484e3b129 100644
    RemoveAllChildren();
    if (mWindow && mWindowMadeHere) {
      CancelAllTransitions();
-@@ -5194,6 +5222,21 @@ DesktopToLayoutDeviceScale ParentBackingScaleFactor(nsIWidget* aParent) {
+@@ -5194,6 +5259,21 @@ DesktopToLayoutDeviceScale ParentBackingScaleFactor(nsIWidget* aParent) {
  
    [mWindow makeFirstResponder:mChildView];
  
@@ -306,7 +343,7 @@ index a12d7ac381..1484e3b129 100644
    return NS_OK;
  
    NS_OBJC_END_TRY_BLOCK_RETURN(NS_ERROR_FAILURE);
-@@ -5663,6 +5706,14 @@ static void SyncPopoverBounds(NSPopover* aPopover,
+@@ -5663,6 +5743,14 @@ static void SyncPopoverBounds(NSPopover* aPopover,
    }
  
    mWindow.isBeingShown = aState;
@@ -321,7 +358,7 @@ index a12d7ac381..1484e3b129 100644
    // isBeingShown is a transient flag that must be cleared on every exit path.
    // If it stays set, isVisibleOrBeingShown gets stuck reporting true, which
    // makes IsVisible() lie and causes the early-return guard above to refuse a
-@@ -6925,6 +6976,13 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -6925,6 +7013,13 @@ static bool AlwaysUsesNativeFullScreen() {
      return;
    }
  
@@ -335,7 +372,7 @@ index a12d7ac381..1484e3b129 100644
    // We are able to resize a window outside of any aspect ratio contraints
    // applied to it, but in order to "update" the aspect ratio contraint to the
    // new window dimensions, we must re-lock the aspect ratio.
-@@ -6999,6 +7057,11 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -6999,6 +7094,11 @@ static bool AlwaysUsesNativeFullScreen() {
    if (!mWindow) {
      return NSZeroRect;
    }
@@ -347,7 +384,7 @@ index a12d7ac381..1484e3b129 100644
    return [mWindow childViewRectForFrameRect:mWindow.frame];
  }
  
-@@ -7014,6 +7077,11 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -7014,6 +7114,11 @@ static bool AlwaysUsesNativeFullScreen() {
  
  void nsCocoaWindow::UpdateBounds() {
    NSRect frame = mWindow ? mWindow.frame : NSZeroRect;
@@ -359,7 +396,7 @@ index a12d7ac381..1484e3b129 100644
    mBounds =
        nsCocoaUtils::CocoaRectToGeckoRectDevPix(frame, BackingScaleFactor());
  }
-@@ -7021,6 +7089,13 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -7021,6 +7126,13 @@ static bool AlwaysUsesNativeFullScreen() {
  LayoutDeviceIntRect nsCocoaWindow::GetScreenBounds() {
    NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
  
@@ -373,7 +410,7 @@ index a12d7ac381..1484e3b129 100644
  #ifdef DEBUG
    LayoutDeviceIntRect r = nsCocoaUtils::CocoaRectToGeckoRectDevPix(
        mWindow.frame, BackingScaleFactor());
-@@ -7047,6 +7122,11 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -7047,6 +7159,11 @@ static bool AlwaysUsesNativeFullScreen() {
  double nsCocoaWindow::GetDefaultScaleInternal() { return BackingScaleFactor(); }
  
  CGFloat nsCocoaWindow::ComputeBackingScaleFactor() const {
@@ -385,7 +422,7 @@ index a12d7ac381..1484e3b129 100644
    if (nsIWidget* parent = GetParent()) {
      return parent->GetDesktopToDeviceScale().scale;
    }
-@@ -7305,6 +7385,11 @@ static bool IsOcclusionTrackingDisabledByEnv() {
+@@ -7305,6 +7422,11 @@ static bool IsOcclusionTrackingDisabledByEnv() {
                             !keyOrMainNonFullscreen &&
                             !(mHasStartedNativeFullscreen ||
                               mIsWaitingForFullscreenVisibility || isVisible);
@@ -397,7 +434,7 @@ index a12d7ac381..1484e3b129 100644
  
    // Don't dispatch if the new occlustion state is the same as the current
    // state.
-@@ -7879,6 +7964,48 @@ - (NSRect)windowWillUseStandardFrame:(NSWindow*)window
+@@ -7879,6 +8001,48 @@ - (NSRect)windowWillUseStandardFrame:(NSWindow*)window
    }
  }
  
@@ -1901,10 +1938,10 @@ index 0000000000..473e0c4286
 +}
 diff --git a/mobile/macos/GeckoView/NavigationDelegate.swift b/mobile/macos/GeckoView/NavigationDelegate.swift
 new file mode 100644
-index 0000000000..8b5725d3be
+index 0000000000..120fa8dab9
 --- /dev/null
 +++ b/mobile/macos/GeckoView/NavigationDelegate.swift
-@@ -0,0 +1,177 @@
+@@ -0,0 +1,174 @@
 +// This Source Code Form is subject to the terms of the Mozilla Public
 +// License, v. 2.0. If a copy of the MPL was not distributed with this
 +// file, You can obtain one at http://mozilla.org/MPL/2.0/.
@@ -2048,10 +2085,7 @@ index 0000000000..8b5725d3be
 +            }
 +
 +        case .onLoadError:
-+            let uri = message!["uri"] as! String
-+            let errorCode = message!["error"] as! Int64
-+            let errorModule = message!["errorModule"] as! Int32
-+            let errorClass = message!["errorClass"] as! Int32
++            // FIXME: report the load error (uri, error, errorModule, errorClass) once WebRequestError exists.
 +            return nil
 +
 +        case .onLoadRequest:
