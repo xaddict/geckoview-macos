@@ -484,7 +484,7 @@ index a12d7ac381..0134be0bfb 100644
    // It's important to update our bounds before we trigger any listeners. This
    // ensures that our bounds are correct when GetScreenBounds is called.
 diff --git a/widget/cocoa/nsMenuBarX.mm b/widget/cocoa/nsMenuBarX.mm
-index 95ebf87586..b755668815 100644
+index 95ebf87586..6a95a94c48 100644
 --- a/widget/cocoa/nsMenuBarX.mm
 +++ b/widget/cocoa/nsMenuBarX.mm
 @@ -28,7 +28,9 @@
@@ -498,6 +498,38 @@ index 95ebf87586..b755668815 100644
  #include "nsIStringBundle.h"
  #include "nsToolkitCompsCID.h"
  
+@@ -248,6 +250,7 @@ - (void)menuDidClose:(NSMenu*)menu {
+         [[ApplicationMenuDelegate alloc] initWithApplicationMenu:this];
+   }
+   sApplicationMenu.delegate = mApplicationMenuDelegate;
++#ifndef MOZ_GECKOVIEW_MACOS
+   NSMenuItem* quitMenuItem =
+       [[[GeckoNSMenuItem alloc] initWithTitle:labelStr
+                                        action:@selector(menuItemHit:)
+@@ -255,6 +258,7 @@ - (void)menuDidClose:(NSMenu*)menu {
+   quitMenuItem.target = nsMenuBarX::sNativeEventTarget;
+   quitMenuItem.tag = eCommand_ID_Quit;
+   [sApplicationMenu addItem:quitMenuItem];
++#endif  // the embedding app owns its Quit item
+   sApplicationMenuIsFallback = YES;
+ 
+   NS_OBJC_END_TRY_ABORT_BLOCK;
+@@ -1208,6 +1212,7 @@ developers need only add each node with a label and a key equivalent (if
+       [sApplicationMenu addItem:[NSMenuItem separatorItem]];
+     }
+ 
++#ifndef MOZ_GECKOVIEW_MACOS
+     // Add quit menu item
+     itemBeingAdded = CreateNativeAppMenuItem(
+         aMenu, u"menu_FileQuitItem"_ns, @selector(menuItemHit:),
+@@ -1227,6 +1232,7 @@ developers need only add each node with a label and a key equivalent (if
+       defaultQuitItem.tag = eCommand_ID_Quit;
+       [sApplicationMenu addItem:defaultQuitItem];
+     }
++#endif  // the embedding app owns its Quit item
+   }
+ 
+   NS_OBJC_END_TRY_ABORT_BLOCK;
 diff --git a/widget/moz.build b/widget/moz.build
 index bde6bfdabe..c291495f2d 100644
 --- a/widget/moz.build

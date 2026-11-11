@@ -412,7 +412,15 @@ extension Browser {
 var browser: Browser!
 
 /// GV_SELFTEST=1: drives the toolbar through its own actions and prints what happened, then exits.
+func dumpMenu(_ m: NSMenu, _ depth: Int = 0) {
+    for i in m.items {
+        print("[browser] menu \(String(repeating: "  ", count: depth))\(i.isSeparatorItem ? "---" : i.title) key=\(i.keyEquivalent) alt=\(i.isAlternate) hidden=\(i.isHidden) action=\(String(describing: i.action)) target=\(String(describing: i.target.map { type(of: $0) }))")
+        if let sub = i.submenu { dumpMenu(sub, depth + 1) }
+    }
+}
+
 func selfTest() {
+    if env["GV_DUMP_MENU"] != nil, let m = NSApp.mainMenu { dumpMenu(m) }
     func say(_ s: String) { print("[browser] \(s)") }
     func shot(_ w: NSWindow, _ name: String) {
         guard let dir = env["GV_SELFTEST_DIR"], let v = w.contentView,
