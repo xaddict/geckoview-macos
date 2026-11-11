@@ -138,6 +138,9 @@ in `<App>.app/Contents/MacOS` next to `XUL`, with the rest of the build output i
 
 All calls must be made on the **main thread**, which Gecko owns. `GeckoRuntime.main` / `gv_run` start Gecko and
 run the application event loop; they return only when Gecko quits, so open your session from the ready callback.
+Create windows and views only from `GeckoRuntime.onReady`: anything that touches AppKit earlier (even `NSWindow()`) makes a
+plain `NSApplication`, and Gecko's `GeckoNSApplication` subclass cannot take its place (symptom: `-[NSApplication didLaunch]:
+unrecognized selector` at start-up, a swallowed exception that leaves Gecko's native event handling off). `GeckoRuntime.main` prints a warning in that case.
 SwiftUI's `App` lifecycle cannot be used; host the SwiftUI view in an `NSHostingView` instead (see `examples/swiftui`).
 
 ```swift
@@ -389,6 +392,10 @@ bar that floats over the bottom left of the page and shows the link under the po
 ## Changelog
 
 Newest first. This file is updated after every step.
+
+* **2026-11-11** – Fixed the `-[NSApplication didLaunch]: unrecognized selector` exception: the browser example built its
+  windows before Gecko started, which created a plain `NSApplication`. It now creates them in `onReady`;
+  `GeckoRuntime.main` warns when `NSApplication` already exists as a plain one. The other examples never had it.
 
 * **2026-11-11** – Fixed hover, `:hover` and cursor changes for an embedded view when it is not the first responder
   (tracking area on the embedded `ChildView`); removed the unused-variable warnings in `NavigationDelegate.swift`.
