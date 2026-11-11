@@ -91,7 +91,7 @@ copies a whole engine (about 300 MB) into the app.
 | `firefox/` | A copy of Firefox's source code, with our changes added (this is the "kitchen") |
 | `patches/` | **Only our changes**, saved as a single file, so anyone can rebuild them on another Mac |
 | `tools/` | Scripts that set everything up, build the package, and sign it |
-| `examples/` | Small sample apps in Swift, SwiftUI, C, Rust and Python |
+| `examples/` | Small sample apps in Swift, SwiftUI, C, Rust and Python, plus a minimal web browser with bookmarks |
 | `bindings/` | The Rust and Python "adapters" that let those languages talk to GeckoView |
 | `docs/` | The original plan and a log of what was done |
 | `dist/` | The finished package for developers (created by a script, not stored in git) |

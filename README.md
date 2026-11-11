@@ -18,6 +18,7 @@ All examples open the bundled test page (`examples/common/test-page.html`: long 
 |---|---|---|
 | Swift (AppKit) | `GeckoRuntime`, `GeckoSession`, `GeckoView: NSView`, delegates | `examples/swift` |
 | SwiftUI | `GeckoWebView` (`NSViewRepresentable`), `GeckoBrowser` (`ObservableObject`) | `examples/swiftui` |
+| Swift (AppKit) | a minimal browser: toolbar, status bar, settings, SQLite bookmarks | `examples/browser` |
 | C | `gecko_view.h` (18 `gv_*` functions) | `examples/c` |
 | Rust | `bindings/rust/gecko-view` (safe wrapper over the C ABI) | `examples/rust` |
 | Python | `bindings/python/geckoview` (`ctypes`) | `examples/python` |
@@ -45,7 +46,7 @@ tools/
   test-package.sh          acceptance test: builds a consumer app from the package alone and checks pixels
   entitlements/            hardened-runtime entitlements for the host app and the helper processes
   MacOS-files*.txt/.in     which files go in Contents/MacOS (copied from Firefox's own bundle layout)
-examples/                  swift/ swiftui/ c/ rust/ python/ + common/ (test page, snapshot + input helpers)
+examples/                  swift/ swiftui/ browser/ c/ rust/ python/ + common/ (test page, snapshot + input helpers)
 bindings/                  rust/gecko-view, python/geckoview (+ launcher.c)
 spike/                     early experiments (headless host, Objective-C++ test host); not needed to use the API
 dist/                      packages built by tools/package.sh (git-ignored)
@@ -113,7 +114,7 @@ The changes inside `firefox/` are:
 Other examples: `examples/swiftui/build.sh`, `examples/c/build.sh`, `examples/rust/build.sh`, and
 `PYTHON=$PYTHON examples/python/build.sh` (run it as
 `<app>/Contents/MacOS/gv-python <app>/Contents/Resources/python/main.py --no-remote --profile <dir>`).
-Each build script writes a `<Name>.app` into `firefox/obj-macos/dist/`.
+`examples/browser/build.sh` builds the minimal browser (see below). Each build script writes a `<Name>.app` into `firefox/obj-macos/dist/`.
 
 ### Why a bundle?
 
@@ -362,9 +363,30 @@ To go back, restore `patches/previous/<old-base>/` over `patches/` and run `tool
 Tested on a scratch copy: the current patch applies cleanly to `main` at `33abb90` (2026-11-11, 10 files changed
 upstream in the watched paths: the Cocoa menu code, `GeckoViewContent.sys.mjs` and `tabs.json`); that tree was not built.
 
+### The minimal browser example (`examples/browser`)
+
+An AppKit app with a top bar (Home, Back, Forward, URL field, Bookmark, Bookmarks; all with SF Symbols icons), a status
+bar that floats over the bottom left of the page and shows the link under the pointer, and a **Settings…** menu item
+(Cmd+,) for the home URL (default `https://duckduckgo.com`, stored in `UserDefaults`).
+
+* Bookmarks live in SQLite: `~/Library/Application Support/GeckoViewBrowser/bookmarks.sqlite` (`GV_BROWSER_DIR`
+  overrides the folder), table `bookmarks(id, key, url, title, added)`. Uses the system `sqlite3`; no dependencies.
+* The Bookmark button is a star that is filled when the open page is bookmarked. The check is strict on the URL without
+  query and fragment (`key`), so `/a?x=1` and `/a` are the same bookmark. Clicking it again removes the bookmark.
+* The Bookmarks button opens a table with Title, URL, Added date and a trash button per row.
+* The status bar needed a new event: `ContentDelegate.onLinkHover(session:url:)` (`url` is `nil` when the pointer leaves
+  the link). It comes from a `mouseover` listener in `ContentDelegateChild.sys.mjs`.
+* Test: `GV_SELFTEST=1 GV_URL=file://.../examples/common/test-page.html GV_SELFTEST_DIR=<dir> GV_BROWSER_DIR=<dir>`
+  clicks the Bookmark button twice and prints the database state; it also writes `browser.png` and `bookmarks.png`.
+  Verified: add, query-variant match, remove, persistence. Link hover reached the status bar in one automated run, but
+  injected mouse moves are unreliable in this app, so hover is only partly verified; check it with a real mouse.
+
 ## Changelog
 
 Newest first. This file is updated after every step.
+
+* **2026-11-11** – New example `examples/browser` (minimal browser, see above) and `ContentDelegate.onLinkHover`.
+  The repository is now under git, committed in tiers (docs, patch, tools, bindings, spikes, examples one by one).
 
 * **2026-11-11** – `tools/rebase.sh` and the README section "Updating to a newer Firefox". Dry run on a scratch copy: the
   patch applies cleanly to upstream `main` (`33abb90`); not built.
