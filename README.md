@@ -393,6 +393,13 @@ bar that floats over the bottom left of the page and shows the link under the po
 
 Newest first. This file is updated after every step.
 
+* **2026-11-11** – Crash-reporter panic (`failed to acquire Glean store`): the app's `application.ini` said `Name=Firefox`, so
+  its per-user data folder was `~/Library/Application Support/Firefox/Crash Reports`, the same folder as a real Firefox
+  (macOS refused access, the crash-ping helper panicked). `mobile/macos/moz.configure` now sets `MOZ_APP_BASENAME` to
+  `GeckoView` (`Name=GeckoView`, `RemotingName=geckoview-default`), so the data folder is
+  `~/Library/Application Support/GeckoView`. Needed a reconfigure and a large rebuild; all examples rebuilt. A 30 s run on
+  nu.nl shows no panic. Host apps that want their own folder can set `MOZ_APP_BASENAME` in their build.
+
 * **2026-11-11** – Settings window: label above the input, 32 pt padding, the input is pinned between the left and right
   padding so it never leaves the window (a long home URL scrolls inside it). `GV_SELFTEST=1` renders it to `settings.png`.
 
