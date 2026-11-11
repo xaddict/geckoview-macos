@@ -378,12 +378,20 @@ bar that floats over the bottom left of the page and shows the link under the po
   the link). It comes from a `mouseover` listener in `ContentDelegateChild.sys.mjs`.
 * Test: `GV_SELFTEST=1 GV_URL=file://.../examples/common/test-page.html GV_SELFTEST_DIR=<dir> GV_BROWSER_DIR=<dir>`
   clicks the Bookmark button twice and prints the database state; it also writes `browser.png` and `bookmarks.png`.
-  Verified: add, query-variant match, remove, persistence. Link hover reached the status bar in one automated run, but
-  injected mouse moves are unreliable in this app, so hover is only partly verified; check it with a real mouse.
+  Verified: add, query-variant match, remove, persistence, and link hover into the status bar (`GV_HOVER_AT=x,y`
+  hovers a point of the page view first; 3 of 3 runs).
+* Hover bug found with this example: Gecko's mouse-tracking area lived in its hidden holder window, so hover, `:hover`
+  and cursor changes only worked while Gecko's view was the first responder (as in the other examples after a click),
+  not when the focus was in a toolbar field. `ChildView` now installs its own tracking area when embedded
+  (`updateTrackingAreas` in `widget/cocoa/nsCocoaWindow.mm`). Not re-checked with a real mouse by me; the cursor change
+  on links is the thing to confirm.
 
 ## Changelog
 
 Newest first. This file is updated after every step.
+
+* **2026-11-11** – Fixed hover, `:hover` and cursor changes for an embedded view when it is not the first responder
+  (tracking area on the embedded `ChildView`); removed the unused-variable warnings in `NavigationDelegate.swift`.
 
 * **2026-11-11** – New example `examples/browser` (minimal browser, see above) and `ContentDelegate.onLinkHover`.
   The repository is now under git, committed in tiers (docs, patch, tools, bindings, spikes, examples one by one).
