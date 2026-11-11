@@ -1,0 +1,5 @@
+module GeckoViewSupport {
+  header "GeckoViewSwiftSupport.h"
+  header "MacBootstrap.h"
+  export *
+}
