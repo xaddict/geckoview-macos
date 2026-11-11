@@ -393,6 +393,13 @@ bar that floats over the bottom left of the page and shows the link under the po
 
 Newest first. This file is updated after every step.
 
+* **2026-11-11** – Quit (Cmd+Q, app menu) did nothing: Gecko replaces `-[NSApplication terminate:]` with a stub that only
+  posts the will-terminate notification and skips `applicationShouldTerminate:`, where Gecko's shutdown starts. The
+  embedded build (`MOZ_GECKOVIEW_MACOS`) no longer replaces it, so the host quits through native AppKit; the process now
+  exits about a second after Cmd+Q. Debug aids in `examples/browser`: `GV_LOG_EVENTS=1` (key and terminate log),
+  `GV_WATCH_FRAME=1` (window, view and field sizes whenever one changes). Open: a report that a page can widen the
+  window when scrolling (nu.nl) could not be reproduced with scripted scrolling; the logs above are for catching it.
+
 * **2026-11-11** – Gecko no longer adds its own "Quit" item to the host's application menu (`nsMenuBarX.mm`, embedded
   build only); the browser example now has a single Quit (Cmd+Q). `GV_DUMP_MENU=1` with `GV_SELFTEST=1` prints the menu.
 
