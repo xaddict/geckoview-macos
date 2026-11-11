@@ -254,7 +254,7 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
         status.layer?.borderWidth = 0.5
         status.layer?.borderColor = NSColor.separatorColor.cgColor
         status.font = .systemFont(ofSize: 11)
-        status.lineBreakMode = .byTruncatingTail
+        status.lineBreakMode = .byTruncatingMiddle
         status.isHidden = true
         // A long link URL must truncate, not widen the window (priorities above 490 resize windows).
         status.setContentCompressionResistancePriority(NSLayoutConstraint.Priority(250), for: .horizontal)
