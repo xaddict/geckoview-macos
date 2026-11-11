@@ -1,0 +1,1665 @@
+1794392115075	GeckoView.Startup	DEBUG	observe: app-startup
+1794392115123	GeckoView.Startup	DEBUG	observe: profile-after-change
+1794392115124	GeckoView.RemoteDebugger	DEBUG	onInit
+1794392115124	GeckoView.RemoteDebugger	DEBUG	onEnable
+1794392115141	GeckoView.RemoteDebugger	WARN	Missing env MOZ_ANDROID_PACKAGE_NAME. Unable to get package name
+1794392115156	GeckoView.RemoteDebugger	DEBUG	USB remote debugger - listening on firefox-debugger-socket
+WARNING: A blocker encountered an error while we were waiting.
+          Blocker:  maybeInstallBuiltinAddon: default-theme@mozilla.org
+          Phase: quit-application
+          State: (none)
+WARNING: Error: File resource://default-theme/ does not contain a valid manifest
+WARNING: loadManifest@resource://gre/modules/addons/XPIInstall.sys.mjs:709:11
+
+console.error: EnvironmentAddonBuilder: "init - Exception in _updateAddons" (new Error("File resource://default-theme/ does not contain a valid manifest", "resource://gre/modules/addons/XPIInstall.sys.mjs", 709))
+JavaScript error: resource://gre/modules/addons/XPIInstall.sys.mjs, line 709: Error: File resource://default-theme/ does not contain a valid manifest
+JavaScript error: resource://gre/modules/addons/XPIInstall.sys.mjs, line 709: Error: File resource://default-theme/ does not contain a valid manifest
+JavaScript error: resource://gre/modules/addons/XPIInstall.sys.mjs, line 709: Error: File resource://default-theme/ does not contain a valid manifest
+2026-11-11 10:15:15.264 GeckoView GPU Helper[17489:446577] _LSModifyNotification(result->notificationID, keyCount, codesToSet, 0, NULL, NULL, NULL) returned error -50 on line 282 in NotificationTracker *createTrackerForMask(KeyMask, id, CFTypeRef)
+2026-11-11 10:15:15.338 GeckoView GPU Helper[17489:446577] Error received in message reply handler: Connection invalid
+2026-11-11 10:15:15.338 GeckoView GPU Helper[17489:446596] Connection Invalid error for service com.apple.hiservices-xpcservice.
+1794392115549	GeckoView.Navigation	DEBUG	sessionContextId=null
+1794392115586	GeckoView.SessionStore	DEBUG	observe browsing-context-did-set-embedder
+1794392115587	GeckoView.SessionStore	DEBUG	observe browsing-context-did-set-embedder
+1794392115587	GeckoView.Module	DEBUG	registerListener ["GeckoViewContent:ExitFullScreen","GeckoView:ClearMatches","GeckoView:DisplayMatches","GeckoView:FindInPage","GeckoView:RestoreState","GeckoView:ContainsFormData","GeckoView:ProcessBackPressed","GeckoView:ScrollBy","GeckoView:ScrollTo","GeckoView:SetActive","GeckoView:SetFocused","GeckoView:SetPriorityHint","GeckoView:UpdateInitData","GeckoView:ZoomToInput","GeckoView:IsPdfJs","GeckoView:GetBrokenSiteReport","GeckoView:GetWebCompatInfo","GeckoView:SendGleanBrokenSiteReport","GeckoView:SendMoreWebCompatInfo"]
+1794392115587	GeckoView.Navigation	DEBUG	onInit
+1794392115587	GeckoView.Module	DEBUG	registerListener ["GeckoView:GoBack","GeckoView:GoForward","GeckoView:GotoHistoryIndex","GeckoView:LoadUri","GeckoView:Reload","GeckoView:Stop","GeckoView:PurgeHistory","GeckoView:DotPrintFinish"]
+1794392115587	GeckoView.Navigation	DEBUG	onEnable
+1794392115587	GeckoView.ProcessHangMonitor	DEBUG	onInit
+1794392115588	GeckoView.Progress	DEBUG	onEnable
+1794392115589	GeckoView.Module	DEBUG	registerListener GeckoView:GetQWACStatus
+1794392115589	GeckoView.Settings	DEBUG	onInit
+1794392115589	GeckoView.Module	DEBUG	registerListener ["GeckoView:GetUserAgent"]
+1794392115589	GeckoView.Settings	DEBUG	onSettingsUpdate: {"displayMode":0,"useTrackingProtection":false,"allowJavascript":true,"sessionContextId":null,"userAgentMode":1,"unsafeSessionContextId":null,"chromeUri":null,"suspendMediaWhenInactive":false,"userAgentOverride":null,"fullAccessibilityTree":false,"screenId":0,"isPopup":false,"viewportMode":1}
+1794392115590	GeckoView.Module	DEBUG	registerListener ["GeckoView:WebExtension:SetTabActive","GeckoView:FlushSessionState"]
+1794392115590	GeckoView.Translations	DEBUG	onInit
+1794392115590	GeckoView.Module	DEBUG	registerListener ["GeckoView:Translations:Translate","GeckoView:Translations:RestorePage","GeckoView:Translations:GetNeverTranslateSite","GeckoView:Translations:SetNeverTranslateSite"]
+1794392115590	GeckoView.PageExtractor	DEBUG	onInit
+1794392115590	GeckoView.Module	DEBUG	registerListener ["GeckoView:PageExtractor:GetTextContent","GeckoView:PageExtractor:GetPageMetadata"]
+1794392115590	GeckoView.PictureInPicture	DEBUG	onInit
+1794392115590	GeckoView.Module	DEBUG	registerListener ["GeckoView:PictureInPicture:Request","GeckoView:PictureInPicture:Exit"]
+[rust] page start: about:blank
+[rust] location: about:blank
+[rust] page stop, success=true
+1794392115593	GeckoView.Module	DEBUG	dispatch GeckoView:LoadUri, data={"headerFilter":1,"uri":"https://browserbench.org/JetStream3.0/","flags":0}
+1794392115593	GeckoView.Navigation	DEBUG	onEvent: event=GeckoView:LoadUri, data={"headerFilter":1,"uri":"https://browserbench.org/JetStream3.0/","flags":0}
+sandbox_extension_issue_file_to_process failed for /Users/xaddict/Sites/geckoview-macos/firefox/obj-macos/dist/GeckoViewRustExample.app/Contents/MacOS/plugin-container.app: 1 (Operation not permitted)
+1794392115634	GeckoView.Startup	DEBUG	observe: content-process-ready-for-script
+1794392115641	GeckoView.Settings[C]	DEBUG	receiveMessage: SettingsUpdate
+1794392115643	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=true, flags=0xf0001, status=NS_OK
+1794392115643	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: uri=https://browserbench.org/JetStream3.0/
+1794392115643	GeckoView.Progress	DEBUG	ProgressTracker start https://browserbench.org/JetStream3.0/
+1794392115643	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794392115643	GeckoView.Progress	DEBUG	ProgressTracker updateProgress data={"prev":0,"uri":"https://browserbench.org/JetStream3.0/","locationChange":false,"pageStart":true,"pageStop":false,"firstPaint":false,"pageShow":false,"parsed":false} progress=15
+1794392115644	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=true, flags=0xf0001, status=NS_OK loadType=1
+1794392115645	GeckoView.Startup	DEBUG	observe: browser-idle-startup-tasks-finished
+[rust] page start: https://browserbench.org/JetStream3.0/
+1794392116162	GeckoView.XUL	DEBUG	WillChangeBrowserRemoteness
+1794392116162	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392116163	GeckoView.SessionStore	DEBUG	observe browsing-context-did-set-embedder
+1794392116163	GeckoView.SessionStore	DEBUG	observe browsing-context-did-set-embedder
+1794392116163	GeckoView.XUL	DEBUG	DidChangeBrowserRemoteness
+1794392116163	GeckoView.Navigation	DEBUG	sessionContextId=null
+1794392116164	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392116164	GeckoView.AutoFill	DEBUG	receiveMessage Clear
+1794392116219	GeckoView.Startup	DEBUG	observe: content-process-ready-for-script
+1794392116228	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392116228	GeckoView.AutoFill	DEBUG	receiveMessage Clear
+1794392116230	GeckoView.Navigation	DEBUG	onLocationChange
+1794392116235	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0
+1794392116235	GeckoView.Progress	DEBUG	ProgressTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0
+1794392116235	GeckoView.Progress	DEBUG	ProgressTracker changeLocation https://browserbench.org/JetStream3.0/
+1794392116235	GeckoView.Progress	DEBUG	onSecurityChange
+[rust] location: https://browserbench.org/JetStream3.0/
+1794392116567	GeckoView.Navigation	DEBUG	onLocationChange
+1794392116567	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392116573	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392116574	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392116575	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: DOMContentLoaded
+1794392116576	GeckoView.Progress	DEBUG	receiveMessage: DOMContentLoaded
+1794392116576	GeckoView.Progress	DEBUG	ProgressTracker handleEvent: DOMContentLoaded
+1794392116576	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794392116576	GeckoView.Progress	DEBUG	ProgressTracker updateProgress data={"prev":15,"uri":"https://browserbench.org/JetStream3.0/","locationChange":true,"pageStart":true,"pageStop":false,"firstPaint":false,"pageShow":false,"parsed":true} progress=55
+1794392116626	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392116627	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392116627	GeckoView.Progress	DEBUG	ProgressTracker handleEvent: MozAfterPaint
+1794392116627	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794392116627	GeckoView.Progress	DEBUG	ProgressTracker updateProgress data={"prev":55,"uri":"https://browserbench.org/JetStream3.0/","locationChange":true,"pageStart":true,"pageStop":false,"firstPaint":false,"pageShow":false,"parsed":true} progress=100
+1794392116744	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392116745	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: pageshow
+1794392116745	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392116751	GeckoView.Progress	DEBUG	receiveMessage: pageshow
+1794392116752	GeckoView.Progress	DEBUG	ProgressTracker handleEvent: pageshow
+1794392116752	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794392116752	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=true, flags=0xc0010, status=NS_OK
+1794392116752	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: uri=https://browserbench.org/JetStream3.0/
+1794392116752	GeckoView.Progress	DEBUG	ProgressTracker stop
+1794392116752	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794392116752	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=true, flags=0xc0010, status=NS_OK loadType=1
+1794392116758	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+[rust] page stop, success=true
+1794392116764	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392116773	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392116774	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+UNSUPPORTED (log once): POSSIBLE ISSUE: unit 1 GLD_TEXTURE_INDEX_2D is unloadable and bound to sampler type (Float) - using zero texture because texture unloadable
+1794392116924	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392116924	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392116940	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392116941	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117075	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117075	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117091	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117092	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117175	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117175	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117192	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117192	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117208	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117208	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117224	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117224	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117240	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117240	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117257	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117257	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117274	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117274	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117291	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117292	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117308	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117308	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117325	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117325	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117341	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117342	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117360	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117360	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117375	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117375	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117391	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117392	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117408	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117409	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117424	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117425	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117441	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117442	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117458	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117458	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117475	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117475	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117491	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117491	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117508	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117508	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117524	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117524	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117541	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117541	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117558	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117559	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117575	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117575	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117592	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117592	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117608	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117609	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117625	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117625	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117641	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117641	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117658	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117659	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117675	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117675	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117692	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117692	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117708	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117709	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117726	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117726	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117742	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117742	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117758	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117759	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117775	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117775	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117793	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117793	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117809	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117809	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117825	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117825	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117841	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117842	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117858	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117858	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117875	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117875	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117892	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117892	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117907	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117908	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117925	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117925	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117943	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117943	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117959	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117959	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117976	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117976	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392117992	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392117992	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118008	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118009	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118024	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118025	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118042	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118042	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118058	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118058	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118074	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118075	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118091	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118091	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118108	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118109	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118125	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118125	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118143	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118143	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118158	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118158	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118175	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118175	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118192	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118192	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118207	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118208	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118224	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118224	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118242	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118242	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118257	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118257	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118274	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118275	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118325	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118325	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118475	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118475	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118525	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118525	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118625	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118625	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118642	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118643	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118841	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118841	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118942	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118942	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392118992	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392118992	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392119092	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392119092	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392119109	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392119109	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392119259	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392119259	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392119527	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392119527	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392119559	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392119559	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392119608	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392119609	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392119708	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392119708	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392119859	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392119859	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392119893	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392119893	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120026	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120026	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120176	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120176	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120243	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120243	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120325	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120326	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120343	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120343	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120493	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120493	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120544	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120544	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120660	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120661	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120727	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120727	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392120810	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392120810	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392121112	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392121112	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392121513	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392121513	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392121594	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392121595	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392121913	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392121913	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392122297	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392122297	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392122378	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392122379	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392122696	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392122696	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392123080	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392123081	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392123296	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392123296	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392123495	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392123496	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392123896	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392123925	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392124029	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392124029	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392124682	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392124682	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392127171	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392127171	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392129391	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392129392	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392131208	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392131208	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392131401	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392131402	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392131534	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392131535	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392132659	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392132659	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133070	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133070	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133106	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133106	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133122	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133123	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133135	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133135	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133151	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133151	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133169	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133169	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133186	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133187	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133203	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133203	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133220	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133220	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133237	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133237	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133253	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133254	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133270	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133270	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133287	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133287	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133303	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133304	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133320	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133321	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133336	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133336	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133354	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133354	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133370	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133370	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133387	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133387	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133404	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133404	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133420	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133420	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133437	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133437	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133453	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133454	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133471	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133471	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133487	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133487	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133503	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133503	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133520	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133521	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133537	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133537	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133554	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133555	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133570	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133571	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133587	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133587	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392133603	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392133603	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+[rust] clicked at 450,242
+1794392145755	GeckoView.Prompt[C]	DEBUG	handleEvent: click
+1794392145761	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392145761	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392145761	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392145761	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392145761	GeckoView.Navigation	DEBUG	onLocationChange
+1794392145761	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392145762	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392145762	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392145762	GeckoView.Navigation	DEBUG	onLocationChange
+1794392145762	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392147199	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392147199	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392147200	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392147200	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392147201	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392147201	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392147202	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392147202	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392147202	GeckoView.Navigation	DEBUG	onLocationChange
+1794392147202	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392147202	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392147202	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392147203	GeckoView.Navigation	DEBUG	onLocationChange
+1794392147203	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392147208	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392147208	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392151238	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392151238	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392151239	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392151239	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392151239	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392151240	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392151240	GeckoView.Navigation	DEBUG	onLocationChange
+1794392151240	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392151240	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392151240	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392151240	GeckoView.Navigation	DEBUG	onLocationChange
+1794392151241	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392151807	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392151807	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392151807	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392151807	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392151808	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392151808	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392151808	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392151808	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392151808	GeckoView.Navigation	DEBUG	onLocationChange
+1794392151808	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392151809	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392151809	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392151809	GeckoView.Navigation	DEBUG	onLocationChange
+1794392151809	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392151810	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392151810	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392152186	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392152186	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392152187	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392152187	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392152187	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392152187	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392152187	GeckoView.Navigation	DEBUG	onLocationChange
+1794392152187	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392152187	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392152187	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392152188	GeckoView.Navigation	DEBUG	onLocationChange
+1794392152188	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392152188	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392152188	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392152766	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392152766	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392152767	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392152767	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392152767	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392152767	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392152767	GeckoView.Navigation	DEBUG	onLocationChange
+1794392152767	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392152767	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392152767	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392152767	GeckoView.Navigation	DEBUG	onLocationChange
+1794392152767	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392152768	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392152768	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392153479	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392153479	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392153479	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392153479	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392153480	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392153480	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392153480	GeckoView.Navigation	DEBUG	onLocationChange
+1794392153480	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392153480	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392153480	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392153480	GeckoView.Navigation	DEBUG	onLocationChange
+1794392153480	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392153481	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392153481	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392154044	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392154045	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392154045	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392154045	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392154045	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392154045	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392154045	GeckoView.Navigation	DEBUG	onLocationChange
+1794392154045	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392154046	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392154046	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392154046	GeckoView.Navigation	DEBUG	onLocationChange
+1794392154046	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392154046	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392154046	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392155253	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392155253	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392155254	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392155254	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392155254	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392155254	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392155254	GeckoView.Navigation	DEBUG	onLocationChange
+1794392155255	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392155255	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392155255	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392155255	GeckoView.Navigation	DEBUG	onLocationChange
+1794392155255	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392155259	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392155259	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392158740	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392158740	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392158741	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392158741	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392158741	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392158741	GeckoView.Navigation	DEBUG	onLocationChange
+1794392158741	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392158742	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392158742	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392158742	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392158742	GeckoView.Navigation	DEBUG	onLocationChange
+1794392158742	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392158749	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392158749	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392159736	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392159736	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392159737	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392159737	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392159737	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392159737	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392159737	GeckoView.Navigation	DEBUG	onLocationChange
+1794392159738	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392159738	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392159738	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392159738	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392159738	GeckoView.Navigation	DEBUG	onLocationChange
+1794392159738	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392159739	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392160605	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392160606	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392160606	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392160606	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392160606	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392160606	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392160606	GeckoView.Navigation	DEBUG	onLocationChange
+1794392160607	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392160607	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392160607	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392160607	GeckoView.Navigation	DEBUG	onLocationChange
+1794392160607	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392161231	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392161231	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392161232	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392161232	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392161232	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392161232	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392161232	GeckoView.Navigation	DEBUG	onLocationChange
+1794392161232	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392161232	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392161233	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392161233	GeckoView.Navigation	DEBUG	onLocationChange
+1794392161233	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392161814	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392161814	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392161815	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392161815	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392161815	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392161815	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392161815	GeckoView.Navigation	DEBUG	onLocationChange
+1794392161815	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392161815	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392161815	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392161815	GeckoView.Navigation	DEBUG	onLocationChange
+1794392161815	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392162065	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392162065	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392162065	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392162065	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392162065	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392162066	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392162066	GeckoView.Navigation	DEBUG	onLocationChange
+1794392162066	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392162066	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392162066	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392162066	GeckoView.Navigation	DEBUG	onLocationChange
+1794392162066	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392162628	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392162629	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392162629	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392162629	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392162629	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392162629	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392162630	GeckoView.Navigation	DEBUG	onLocationChange
+1794392162630	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392162630	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392162630	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392162630	GeckoView.Navigation	DEBUG	onLocationChange
+1794392162630	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392162944	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392162944	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392162945	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392162945	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392162945	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392162945	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392162945	GeckoView.Navigation	DEBUG	onLocationChange
+1794392162945	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392162946	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392162946	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392162946	GeckoView.Navigation	DEBUG	onLocationChange
+1794392162946	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392163415	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392163416	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392163416	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392163416	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392163416	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392163416	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392163416	GeckoView.Navigation	DEBUG	onLocationChange
+1794392163417	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392163417	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392163417	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392163417	GeckoView.Navigation	DEBUG	onLocationChange
+1794392163417	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392163671	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392163671	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392163672	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392163672	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392163672	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392163672	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392163672	GeckoView.Navigation	DEBUG	onLocationChange
+1794392163672	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392163672	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392163672	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392163672	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392163672	GeckoView.Navigation	DEBUG	onLocationChange
+1794392163672	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392163672	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392164209	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392164209	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392164209	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392164209	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392164209	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392164209	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392164210	GeckoView.Navigation	DEBUG	onLocationChange
+1794392164210	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392164210	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392164210	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392164210	GeckoView.Navigation	DEBUG	onLocationChange
+1794392164210	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392164635	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392164636	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392164636	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392164636	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392164636	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392164636	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392164637	GeckoView.Navigation	DEBUG	onLocationChange
+1794392164637	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392164637	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392164637	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392164637	GeckoView.Navigation	DEBUG	onLocationChange
+1794392164637	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392165317	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392165317	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392165318	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392165318	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392165318	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392165318	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392165318	GeckoView.Navigation	DEBUG	onLocationChange
+1794392165318	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392165319	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392165319	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392165319	GeckoView.Navigation	DEBUG	onLocationChange
+1794392165319	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392166469	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392166470	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392166470	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392166470	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392166470	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392166470	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392166470	GeckoView.Navigation	DEBUG	onLocationChange
+1794392166471	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392166471	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392166471	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392166471	GeckoView.Navigation	DEBUG	onLocationChange
+1794392166471	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392166890	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392166890	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392166890	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392166891	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392166891	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392166892	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392166892	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392166892	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392166892	GeckoView.Navigation	DEBUG	onLocationChange
+1794392166892	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392166892	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392166892	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392166892	GeckoView.Navigation	DEBUG	onLocationChange
+1794392166892	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392166893	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392166894	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392167366	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392167366	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392167367	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392167367	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392167367	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392167367	GeckoView.Navigation	DEBUG	onLocationChange
+1794392167367	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392167368	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392167368	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392167368	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392167368	GeckoView.Navigation	DEBUG	onLocationChange
+1794392167368	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392167369	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392167369	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392167981	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392167981	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392167981	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392167982	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392167982	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392167982	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392167982	GeckoView.Navigation	DEBUG	onLocationChange
+1794392167982	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392167982	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392167982	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392167982	GeckoView.Navigation	DEBUG	onLocationChange
+1794392167982	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392167982	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392167982	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392168874	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392168874	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392168874	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392168874	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392168875	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392168875	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392168875	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392168875	GeckoView.Navigation	DEBUG	onLocationChange
+1794392168875	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392168875	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392168875	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392168875	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392168876	GeckoView.Navigation	DEBUG	onLocationChange
+1794392168876	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392170203	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392170204	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392170205	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392170205	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392170205	GeckoView.Navigation	DEBUG	onLocationChange
+1794392170205	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392170205	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392170205	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392170205	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392170205	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392170205	GeckoView.Navigation	DEBUG	onLocationChange
+1794392170205	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392170209	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392170209	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392170315	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392170315	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392170316	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392170316	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392170316	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392170316	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392170316	GeckoView.Navigation	DEBUG	onLocationChange
+1794392170316	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392170316	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392170316	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392170316	GeckoView.Navigation	DEBUG	onLocationChange
+1794392170316	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392170327	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392170327	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392171395	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392171396	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392171397	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392171397	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392171397	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392171397	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392171398	GeckoView.Navigation	DEBUG	onLocationChange
+1794392171398	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392171398	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392171398	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392171398	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392171398	GeckoView.Navigation	DEBUG	onLocationChange
+1794392171398	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392171398	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392172064	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392172064	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392172064	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392172064	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392172064	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392172065	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392172065	GeckoView.Navigation	DEBUG	onLocationChange
+1794392172065	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392172065	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392172065	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392172065	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392172065	GeckoView.Navigation	DEBUG	onLocationChange
+1794392172065	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392172065	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+console.error: (new NotAllowedError("Could not get children of `/Users/xaddict/Library/Application Support/Firefox/Crash Reports/events' (NS_ERROR_FILE_ACCESS_DENIED)", (void 0)))
+
+thread 'main' (451843) panicked at toolkit/crashreporter/client/app/src/send_ping.rs:65:10:
+failed to acquire Glean store: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+1794392172609	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392172609	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392172610	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392172610	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392172610	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392172610	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392172610	GeckoView.Navigation	DEBUG	onLocationChange
+1794392172610	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392172611	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392172611	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392172611	GeckoView.Navigation	DEBUG	onLocationChange
+1794392172611	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392172611	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392172611	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392173265	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392173265	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392173266	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392173266	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392173266	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392173266	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392173266	GeckoView.Navigation	DEBUG	onLocationChange
+1794392173266	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392173266	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392173266	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392173266	GeckoView.Navigation	DEBUG	onLocationChange
+1794392173267	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392174062	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392174063	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392174063	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392174063	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392174063	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392174064	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392174064	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392174064	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392174064	GeckoView.Navigation	DEBUG	onLocationChange
+1794392174064	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392174064	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392174064	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392174064	GeckoView.Navigation	DEBUG	onLocationChange
+1794392174064	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392174065	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392174065	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392175196	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392175197	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392175197	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392175197	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392175197	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392175197	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392175198	GeckoView.Navigation	DEBUG	onLocationChange
+1794392175198	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392175198	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392175198	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392175198	GeckoView.Navigation	DEBUG	onLocationChange
+1794392175198	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392175970	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392175970	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392175971	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392175971	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392175971	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392175971	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392175971	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392175971	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392175972	GeckoView.Navigation	DEBUG	onLocationChange
+1794392175972	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392175972	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392175972	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392175972	GeckoView.Navigation	DEBUG	onLocationChange
+1794392175972	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392175978	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392175978	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392176268	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392176268	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392176269	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392176269	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392176269	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392176269	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392176269	GeckoView.Navigation	DEBUG	onLocationChange
+1794392176269	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392176269	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392176269	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392176269	GeckoView.Navigation	DEBUG	onLocationChange
+1794392176270	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392176270	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392176270	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392176680	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392176680	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392176681	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392176681	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392176681	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392176681	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392176681	GeckoView.Navigation	DEBUG	onLocationChange
+1794392176681	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392176681	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392176681	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392176682	GeckoView.Navigation	DEBUG	onLocationChange
+1794392176682	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392176682	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392176682	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392177351	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392177351	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392177352	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392177352	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392177352	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392177352	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392177352	GeckoView.Navigation	DEBUG	onLocationChange
+1794392177352	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392177352	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392177352	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392177352	GeckoView.Navigation	DEBUG	onLocationChange
+1794392177352	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392177353	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392177353	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392177991	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392177991	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392177992	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392177992	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392177992	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392177992	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392177992	GeckoView.Navigation	DEBUG	onLocationChange
+1794392177992	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392177992	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392177992	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392177992	GeckoView.Navigation	DEBUG	onLocationChange
+1794392177993	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392177993	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392177993	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392179191	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392179191	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392179192	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392179192	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392179192	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392179192	GeckoView.Navigation	DEBUG	onLocationChange
+1794392179192	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392179192	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392179193	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392179193	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392179193	GeckoView.Navigation	DEBUG	onLocationChange
+1794392179193	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392179197	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392179197	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392180343	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392180343	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392180344	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392180344	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392180344	GeckoView.Navigation	DEBUG	onLocationChange
+1794392180344	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392180344	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392180344	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392180344	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392180344	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392180344	GeckoView.Navigation	DEBUG	onLocationChange
+1794392180345	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392181220	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392181220	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392181225	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392181225	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392181226	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392181226	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392181226	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392181226	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392181226	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392181226	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392181227	GeckoView.Navigation	DEBUG	onLocationChange
+1794392181227	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392181227	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392181227	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392181227	GeckoView.Navigation	DEBUG	onLocationChange
+1794392181227	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392181506	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392181506	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392181507	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392181507	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392181507	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392181507	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392181507	GeckoView.Navigation	DEBUG	onLocationChange
+1794392181507	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392181507	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392181507	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392181507	GeckoView.Navigation	DEBUG	onLocationChange
+1794392181507	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392181507	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392181507	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392181973	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392181974	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392181974	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392181974	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392181974	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392181974	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392181974	GeckoView.Navigation	DEBUG	onLocationChange
+1794392181975	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392181975	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392181975	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392181975	GeckoView.Navigation	DEBUG	onLocationChange
+1794392181975	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392181975	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392181976	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392183926	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392183926	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392183927	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392183927	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392183927	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392183927	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392183927	GeckoView.Navigation	DEBUG	onLocationChange
+1794392183927	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392183927	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392183927	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392183927	GeckoView.Navigation	DEBUG	onLocationChange
+1794392183928	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392183933	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392183934	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392184621	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392184621	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392184622	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392184622	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392184622	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392184622	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392184622	GeckoView.Navigation	DEBUG	onLocationChange
+1794392184622	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392184623	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392184623	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392184623	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392184623	GeckoView.Navigation	DEBUG	onLocationChange
+1794392184623	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392184623	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392187514	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392187515	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392187516	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392187516	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392187516	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392187516	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392187516	GeckoView.Navigation	DEBUG	onLocationChange
+1794392187516	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392187516	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392187516	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392187516	GeckoView.Navigation	DEBUG	onLocationChange
+1794392187516	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392187523	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392187523	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392189424	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392189424	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392189425	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392189425	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392189425	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392189425	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392189425	GeckoView.Navigation	DEBUG	onLocationChange
+1794392189425	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392189425	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392189425	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392189426	GeckoView.Navigation	DEBUG	onLocationChange
+1794392189426	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392190534	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392190534	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392190535	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392190535	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392190535	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392190535	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392190535	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392190536	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392190536	GeckoView.Navigation	DEBUG	onLocationChange
+1794392190536	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392190536	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392190536	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392190536	GeckoView.Navigation	DEBUG	onLocationChange
+1794392190536	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392190536	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392190536	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: WebAssembly module validated with warning: in the 'name' custom section: at offset 5311267: out of order field index
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+1794392191947	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392191947	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392193231	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392193232	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392193232	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392193232	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392193232	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392193233	GeckoView.Navigation	DEBUG	onLocationChange
+1794392193233	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392193233	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392193233	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392193233	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392193233	GeckoView.Navigation	DEBUG	onLocationChange
+1794392193233	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392193244	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392193244	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392193555	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392193556	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392193556	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392193556	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392193557	GeckoView.Navigation	DEBUG	onLocationChange
+1794392193557	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392193557	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392193557	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392193557	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392193557	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392193557	GeckoView.Navigation	DEBUG	onLocationChange
+1794392193557	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392193558	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392193558	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392193932	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392193933	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392193933	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392193933	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392193933	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392193934	GeckoView.Navigation	DEBUG	onLocationChange
+1794392193934	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392193934	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392193934	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392193934	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392193934	GeckoView.Navigation	DEBUG	onLocationChange
+1794392193934	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392193934	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392193934	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392197275	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392197275	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392197276	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392197276	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392197276	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392197276	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392197276	GeckoView.Navigation	DEBUG	onLocationChange
+1794392197277	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392197277	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392197277	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392197277	GeckoView.Navigation	DEBUG	onLocationChange
+1794392197277	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392197281	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392197281	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392198638	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392198638	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392198639	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392198639	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392198639	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392198639	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392198639	GeckoView.Navigation	DEBUG	onLocationChange
+1794392198639	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392198639	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392198639	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392198639	GeckoView.Navigation	DEBUG	onLocationChange
+1794392198639	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392198644	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392198644	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392199302	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392199302	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392199303	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392199303	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392199303	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392199303	GeckoView.Navigation	DEBUG	onLocationChange
+1794392199303	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392199303	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392199303	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392199303	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392199303	GeckoView.Navigation	DEBUG	onLocationChange
+1794392199303	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392199303	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392199303	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392199941	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392199941	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392199942	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392199942	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392199942	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392199942	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392199942	GeckoView.Navigation	DEBUG	onLocationChange
+1794392199942	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392199942	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392199942	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392199942	GeckoView.Navigation	DEBUG	onLocationChange
+1794392199942	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392199943	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392199943	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392201250	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392201250	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392201251	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392201251	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392201251	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392201251	GeckoView.Navigation	DEBUG	onLocationChange
+1794392201251	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392201251	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392201251	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392201251	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392201251	GeckoView.Navigation	DEBUG	onLocationChange
+1794392201251	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392201924	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392201924	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392201924	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392201924	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392201925	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392201925	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392201925	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392201925	GeckoView.Navigation	DEBUG	onLocationChange
+1794392201925	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392201925	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392201925	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392201925	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392201926	GeckoView.Navigation	DEBUG	onLocationChange
+1794392201926	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392201926	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392201926	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392202377	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392202377	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392202378	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392202378	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392202378	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392202378	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392202378	GeckoView.Navigation	DEBUG	onLocationChange
+1794392202378	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392202378	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392202378	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392202378	GeckoView.Navigation	DEBUG	onLocationChange
+1794392202378	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392202379	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392202379	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392204301	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392204302	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392204302	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392204302	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392204302	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392204302	GeckoView.Navigation	DEBUG	onLocationChange
+1794392204302	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392204302	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392204303	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392204303	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392204303	GeckoView.Navigation	DEBUG	onLocationChange
+1794392204303	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392204307	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392204307	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392204837	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392204837	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392204837	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392204838	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392204838	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392204838	GeckoView.Navigation	DEBUG	onLocationChange
+1794392204838	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392204838	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392204838	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392204838	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392204838	GeckoView.Navigation	DEBUG	onLocationChange
+1794392204838	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392204838	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392204838	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392205663	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392205664	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392205665	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392205665	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392205665	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392205665	GeckoView.Navigation	DEBUG	onLocationChange
+1794392205665	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392205665	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392205665	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392205665	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392205665	GeckoView.Navigation	DEBUG	onLocationChange
+1794392205665	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392205667	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392205667	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392206066	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392206066	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392206066	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392206066	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392206067	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392206067	GeckoView.Navigation	DEBUG	onLocationChange
+1794392206067	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392206067	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392206067	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392206067	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392206067	GeckoView.Navigation	DEBUG	onLocationChange
+1794392206067	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392206067	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392206067	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392213148	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392213148	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392213149	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392213149	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392213149	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392213149	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392213149	GeckoView.Navigation	DEBUG	onLocationChange
+1794392213149	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392213150	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392213150	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392213150	GeckoView.Navigation	DEBUG	onLocationChange
+1794392213150	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392215992	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392215992	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392215992	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392215992	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392215993	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392215993	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392215993	GeckoView.Navigation	DEBUG	onLocationChange
+1794392215993	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392215993	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392215993	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392215993	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392215993	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392215993	GeckoView.Navigation	DEBUG	onLocationChange
+1794392215993	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392216006	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392216006	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392218217	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392218218	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392218219	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392218219	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392218219	GeckoView.Navigation	DEBUG	onLocationChange
+1794392218219	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392218219	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392218219	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392218219	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392218219	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392218220	GeckoView.Navigation	DEBUG	onLocationChange
+1794392218220	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392218224	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392218224	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392219787	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392219787	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392219788	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392219788	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392219790	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392219790	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392219791	GeckoView.Navigation	DEBUG	onLocationChange
+1794392219792	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392219793	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392219793	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392219794	GeckoView.Navigation	DEBUG	onLocationChange
+1794392219794	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392219821	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392219822	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392220977	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392220977	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392220978	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392220978	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392220978	GeckoView.Navigation	DEBUG	onLocationChange
+1794392220978	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392220978	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392220978	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392220979	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392220979	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392220979	GeckoView.Navigation	DEBUG	onLocationChange
+1794392220979	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392220980	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392220980	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+JavaScript warning: , line 0: WebAssembly module validated with warning: in the 'name' custom section: at offset 1592659: out of order field index
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+JavaScript warning: , line 0: The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.
+1794392224156	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392224157	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392224158	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392224158	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392224158	GeckoView.Navigation	DEBUG	onLocationChange
+1794392224158	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392224158	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392224158	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392224158	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392224158	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392224158	GeckoView.Navigation	DEBUG	onLocationChange
+1794392224158	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392224452	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392224453	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392224453	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392224453	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392224454	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392224454	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392224454	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392224454	GeckoView.Navigation	DEBUG	onLocationChange
+1794392224454	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392224454	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392224454	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392224454	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392224454	GeckoView.Navigation	DEBUG	onLocationChange
+1794392224454	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392224455	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392224455	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392224638	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392224638	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392224639	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392224639	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392224639	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392224639	GeckoView.Navigation	DEBUG	onLocationChange
+1794392224639	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392224639	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392224639	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392224640	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392224640	GeckoView.Navigation	DEBUG	onLocationChange
+1794392224640	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392227214	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392227215	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392227215	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392227215	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392227216	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392227216	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392227216	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392227216	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392227216	GeckoView.Navigation	DEBUG	onLocationChange
+1794392227216	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392227216	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392227216	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392227217	GeckoView.Navigation	DEBUG	onLocationChange
+1794392227217	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392227221	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392227221	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392227710	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392227710	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392227711	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392227711	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392227711	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392227711	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392227711	GeckoView.Navigation	DEBUG	onLocationChange
+1794392227711	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392227711	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392227711	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392227711	GeckoView.Navigation	DEBUG	onLocationChange
+1794392227712	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392227712	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392227712	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392230677	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392230678	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392231369	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392231370	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392231371	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392231371	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392231371	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392231371	GeckoView.Navigation	DEBUG	onLocationChange
+1794392231371	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392231371	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392231371	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392231371	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392231371	GeckoView.Navigation	DEBUG	onLocationChange
+1794392231372	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392231372	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392231372	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392232697	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392232697	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392232698	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392232698	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392232698	GeckoView.Navigation	DEBUG	onLocationChange
+1794392232698	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392232698	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392232698	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392232698	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392232698	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392232698	GeckoView.Navigation	DEBUG	onLocationChange
+1794392232699	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392233031	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392233032	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392233032	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392233032	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392233033	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392233033	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392233033	GeckoView.Navigation	DEBUG	onLocationChange
+1794392233033	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392233033	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392233033	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392233033	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392233033	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392233033	GeckoView.Navigation	DEBUG	onLocationChange
+1794392233034	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392233034	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392233034	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392235070	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392235070	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392235071	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392235071	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392235071	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392235071	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392235071	GeckoView.Navigation	DEBUG	onLocationChange
+1794392235071	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392235071	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392235071	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392235072	GeckoView.Navigation	DEBUG	onLocationChange
+1794392235072	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392235075	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392235075	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392235545	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392235545	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392235546	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392235546	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392235546	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392235546	GeckoView.Navigation	DEBUG	onLocationChange
+1794392235546	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392235546	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392235546	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392235547	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392235547	GeckoView.Navigation	DEBUG	onLocationChange
+1794392235547	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392235547	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392235547	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392236131	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392236131	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392236132	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392236132	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392236132	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392236132	GeckoView.Navigation	DEBUG	onLocationChange
+1794392236132	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392236132	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392236132	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392236132	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392236132	GeckoView.Navigation	DEBUG	onLocationChange
+1794392236132	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392236133	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392236133	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392236380	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392236380	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392236381	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392236381	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392236381	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392236381	GeckoView.Navigation	DEBUG	onLocationChange
+1794392236381	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392236381	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392236381	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392236381	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392236381	GeckoView.Navigation	DEBUG	onLocationChange
+1794392236381	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392236381	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392236382	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392236827	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392236827	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392236827	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392236828	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392236828	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392236828	GeckoView.Navigation	DEBUG	onLocationChange
+1794392236828	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392236828	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392236828	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392236828	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392236828	GeckoView.Navigation	DEBUG	onLocationChange
+1794392236828	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392236828	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392236828	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392237367	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392237367	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392237368	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392237368	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392237368	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392237368	GeckoView.Navigation	DEBUG	onLocationChange
+1794392237368	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392237368	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392237368	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392237368	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392237368	GeckoView.Navigation	DEBUG	onLocationChange
+1794392237368	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392237368	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392237369	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392241201	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392241202	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392241202	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392241202	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392241202	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392241202	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392241202	GeckoView.Navigation	DEBUG	onLocationChange
+1794392241203	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392241203	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392241203	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392241203	GeckoView.Navigation	DEBUG	onLocationChange
+1794392241203	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392241777	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392241777	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392241778	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392241778	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392241778	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392241778	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392241779	GeckoView.Navigation	DEBUG	onLocationChange
+1794392241779	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392241779	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392241779	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392241779	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392241779	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392241779	GeckoView.Navigation	DEBUG	onLocationChange
+1794392241779	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392241779	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392241779	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392242101	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392242102	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392242102	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392242103	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392242103	GeckoView.Navigation	DEBUG	onLocationChange
+1794392242103	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392242103	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392242103	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392242103	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392242103	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392242103	GeckoView.Navigation	DEBUG	onLocationChange
+1794392242103	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392242104	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392242104	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392242616	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392242616	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392242616	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392242617	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392242617	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392242617	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392242617	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392242617	GeckoView.Navigation	DEBUG	onLocationChange
+1794392242617	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392242618	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392242618	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392242618	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392242618	GeckoView.Navigation	DEBUG	onLocationChange
+1794392242618	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392243593	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794392243594	GeckoView.SessionStore	DEBUG	observe browsing-context-discarded
+1794392243595	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK
+1794392243595	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xf0001, status=NS_OK loadType=1
+1794392243595	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794392243595	GeckoView.Navigation	DEBUG	onLocationChange
+1794392243595	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=about:blank, flags=0
+1794392243595	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794392243595	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK
+1794392243595	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=false, flags=0xc0010, status=NS_OK loadType=1
+1794392243595	GeckoView.Navigation	DEBUG	onLocationChange
+1794392243595	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://browserbench.org/JetStream3.0/, flags=0x1
+1794392243596	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392243596	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392245320	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392245321	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392248439	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392248439	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794392305927	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794392305929	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+[rust] snapshot saved: /Users/xaddict/Sites/geckoview-macos/examples/results/jetstream/run2/rust.png
+Exiting due to channel error.

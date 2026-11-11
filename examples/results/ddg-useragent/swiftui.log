@@ -1,0 +1,196 @@
+1794327555753	GeckoView.Startup	DEBUG	observe: app-startup
+1794327555816	GeckoView.Startup	DEBUG	observe: profile-after-change
+1794327555816	GeckoView.RemoteDebugger	DEBUG	onInit
+1794327555817	GeckoView.RemoteDebugger	DEBUG	onEnable
+1794327555838	GeckoView.RemoteDebugger	WARN	Missing env MOZ_ANDROID_PACKAGE_NAME. Unable to get package name
+1794327555859	GeckoView.RemoteDebugger	DEBUG	USB remote debugger - listening on firefox-debugger-socket
+WARNING: A blocker encountered an error while we were waiting.
+          Blocker:  maybeInstallBuiltinAddon: default-theme@mozilla.org
+          Phase: quit-application
+          State: (none)
+WARNING: Error: File resource://default-theme/ does not contain a valid manifest
+WARNING: loadManifest@resource://gre/modules/addons/XPIInstall.sys.mjs:709:11
+
+console.error: EnvironmentAddonBuilder: "init - Exception in _updateAddons" (new Error("File resource://default-theme/ does not contain a valid manifest", "resource://gre/modules/addons/XPIInstall.sys.mjs", 709))
+JavaScript error: resource://gre/modules/addons/XPIInstall.sys.mjs, line 709: Error: File resource://default-theme/ does not contain a valid manifest
+JavaScript error: resource://gre/modules/addons/XPIInstall.sys.mjs, line 709: Error: File resource://default-theme/ does not contain a valid manifest
+JavaScript error: resource://gre/modules/addons/XPIInstall.sys.mjs, line 709: Error: File resource://default-theme/ does not contain a valid manifest
+2026-11-10 16:19:16.010 GeckoView GPU Helper[7632:26202178] _LSModifyNotification(result->notificationID, keyCount, codesToSet, 0, NULL, NULL, NULL) returned error -50 on line 282 in NotificationTracker *createTrackerForMask(KeyMask, id, CFTypeRef)
+1794327556105	GeckoView.Navigation	DEBUG	sessionContextId=null
+2026-11-10 16:19:16.124 GeckoView GPU Helper[7632:26202178] Error received in message reply handler: Connection invalid
+2026-11-10 16:19:16.124 GeckoView GPU Helper[7632:26202200] Connection Invalid error for service com.apple.hiservices-xpcservice.
+1794327556147	GeckoView.SessionStore	DEBUG	observe browsing-context-did-set-embedder
+1794327556148	GeckoView.SessionStore	DEBUG	observe browsing-context-did-set-embedder
+sandbox_extension_issue_file_to_process failed for /Users/xaddict/Sites/geckoview-macos/firefox/obj-macos/dist/GeckoViewSwiftUIExample.app/Contents/MacOS/plugin-container.app: 1 (Operation not permitted)
+1794327556204	GeckoView.Startup	DEBUG	observe: content-process-ready-for-script
+1794327556210	GeckoView.Module	DEBUG	registerListener ["GeckoViewContent:ExitFullScreen","GeckoView:ClearMatches","GeckoView:DisplayMatches","GeckoView:FindInPage","GeckoView:RestoreState","GeckoView:ContainsFormData","GeckoView:ProcessBackPressed","GeckoView:ScrollBy","GeckoView:ScrollTo","GeckoView:SetActive","GeckoView:SetFocused","GeckoView:SetPriorityHint","GeckoView:UpdateInitData","GeckoView:ZoomToInput","GeckoView:IsPdfJs","GeckoView:GetBrokenSiteReport","GeckoView:GetWebCompatInfo","GeckoView:SendGleanBrokenSiteReport","GeckoView:SendMoreWebCompatInfo"]
+1794327556210	GeckoView.Navigation	DEBUG	onInit
+1794327556210	GeckoView.Module	DEBUG	registerListener ["GeckoView:GoBack","GeckoView:GoForward","GeckoView:GotoHistoryIndex","GeckoView:LoadUri","GeckoView:Reload","GeckoView:Stop","GeckoView:PurgeHistory","GeckoView:DotPrintFinish"]
+1794327556211	GeckoView.Navigation	DEBUG	onEnable
+1794327556211	GeckoView.ProcessHangMonitor	DEBUG	onInit
+1794327556212	GeckoView.Progress	DEBUG	onEnable
+1794327556212	GeckoView.Module	DEBUG	registerListener GeckoView:GetQWACStatus
+1794327556212	GeckoView.Settings	DEBUG	onInit
+1794327556212	GeckoView.Module	DEBUG	registerListener ["GeckoView:GetUserAgent"]
+1794327556212	GeckoView.Settings	DEBUG	onSettingsUpdate: {"displayMode":0,"isPopup":false,"sessionContextId":null,"viewportMode":1,"useTrackingProtection":false,"unsafeSessionContextId":null,"fullAccessibilityTree":false,"screenId":0,"chromeUri":null,"userAgentMode":1,"suspendMediaWhenInactive":false,"allowJavascript":true,"userAgentOverride":null}
+1794327556213	GeckoView.Module	DEBUG	registerListener ["GeckoView:WebExtension:SetTabActive","GeckoView:FlushSessionState"]
+1794327556213	GeckoView.Translations	DEBUG	onInit
+1794327556213	GeckoView.Module	DEBUG	registerListener ["GeckoView:Translations:Translate","GeckoView:Translations:RestorePage","GeckoView:Translations:GetNeverTranslateSite","GeckoView:Translations:SetNeverTranslateSite"]
+1794327556213	GeckoView.PageExtractor	DEBUG	onInit
+1794327556213	GeckoView.Module	DEBUG	registerListener ["GeckoView:PageExtractor:GetTextContent","GeckoView:PageExtractor:GetPageMetadata"]
+1794327556213	GeckoView.PictureInPicture	DEBUG	onInit
+1794327556213	GeckoView.Module	DEBUG	registerListener ["GeckoView:PictureInPicture:Request","GeckoView:PictureInPicture:Exit"]
+1794327556214	GeckoView.Settings[C]	DEBUG	receiveMessage: SettingsUpdate
+1794327556220	GeckoView.Module	DEBUG	dispatch GeckoView:LoadUri, data={"uri":"https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer","flags":0,"headerFilter":1}
+1794327556221	GeckoView.Navigation	DEBUG	onEvent: event=GeckoView:LoadUri, data={"uri":"https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer","flags":0,"headerFilter":1}
+1794327556298	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=true, flags=0xf0001, status=NS_OK
+1794327556298	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: uri=https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer
+1794327556298	GeckoView.Progress	DEBUG	ProgressTracker start https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer
+1794327556298	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794327556298	GeckoView.Progress	DEBUG	ProgressTracker updateProgress data={"prev":0,"uri":"https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer","locationChange":false,"pageStart":true,"pageStop":false,"firstPaint":false,"pageShow":false,"parsed":false} progress=15
+1794327556298	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=true, flags=0xf0001, status=NS_OK loadType=1
+1794327556432	GeckoView.Startup	DEBUG	observe: browser-idle-startup-tasks-finished
+1794327556451	GeckoView.XUL	DEBUG	WillChangeBrowserRemoteness
+1794327556451	GeckoView.SessionStore	DEBUG	observe browsing-context-did-set-embedder
+1794327556451	GeckoView.SessionStore	DEBUG	observe browsing-context-did-set-embedder
+1794327556451	GeckoView.XUL	DEBUG	DidChangeBrowserRemoteness
+1794327556451	GeckoView.Navigation	DEBUG	sessionContextId=null
+1794327556454	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794327556460	GeckoView.AutoFill	DEBUG	receiveMessage Clear
+1794327556515	GeckoView.Startup	DEBUG	observe: content-process-ready-for-script
+1794327556524	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794327556525	GeckoView.AutoFill	DEBUG	receiveMessage Clear
+1794327556526	GeckoView.Navigation	DEBUG	onLocationChange
+1794327556531	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer, flags=0
+1794327556532	GeckoView.Progress	DEBUG	ProgressTracker onLocationChange: location=https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer, flags=0
+1794327556532	GeckoView.Progress	DEBUG	ProgressTracker changeLocation https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer
+1794327556532	GeckoView.Progress	DEBUG	onSecurityChange
+1794327556752	GeckoView.Navigation	DEBUG	onLocationChange
+1794327556752	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer, flags=0x1
+1794327556752	GeckoView.Progress	DEBUG	ProgressTracker onLocationChange: location=https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer, flags=0x1
+1794327556752	GeckoView.Progress	DEBUG	ProgressTracker changeLocation https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer
+1794327556774	GeckoView.Navigation	DEBUG	onLocationChange
+1794327556774	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer, flags=0x1
+1794327556774	GeckoView.Progress	DEBUG	ProgressTracker onLocationChange: location=https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer, flags=0x1
+1794327556774	GeckoView.Progress	DEBUG	ProgressTracker changeLocation https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer
+1794327556774	GeckoView.Navigation	DEBUG	onLocationChange
+1794327556774	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer, flags=0x1
+1794327556774	GeckoView.Progress	DEBUG	ProgressTracker onLocationChange: location=https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer, flags=0x1
+1794327556774	GeckoView.Progress	DEBUG	ProgressTracker changeLocation https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer
+1794327556810	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: DOMContentLoaded
+1794327556811	GeckoView.Progress	DEBUG	receiveMessage: DOMContentLoaded
+1794327556811	GeckoView.Progress	DEBUG	ProgressTracker handleEvent: DOMContentLoaded
+1794327556811	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794327556811	GeckoView.Progress	DEBUG	ProgressTracker updateProgress data={"prev":15,"uri":"https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer","locationChange":true,"pageStart":true,"pageStop":false,"firstPaint":false,"pageShow":false,"parsed":true} progress=55
+1794327556903	GeckoView.Navigation	DEBUG	onLocationChange
+1794327556903	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer, flags=0x1
+1794327556904	GeckoView.Progress	DEBUG	ProgressTracker onLocationChange: location=https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer, flags=0x1
+1794327556904	GeckoView.Progress	DEBUG	ProgressTracker changeLocation https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer
+1794327556904	GeckoView.AutoFill[C]	DEBUG	handleEvent: pagehide
+1794327556916	GeckoView.Navigation	DEBUG	onLocationChange
+1794327556916	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://duckduckgo.com/post3.html, flags=0
+1794327556945	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794327556947	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794327556965	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327556968	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327556968	GeckoView.Progress	DEBUG	ProgressTracker handleEvent: MozAfterPaint
+1794327556968	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794327556968	GeckoView.Progress	DEBUG	ProgressTracker updateProgress data={"prev":55,"uri":"https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer","locationChange":true,"pageStart":true,"pageStop":false,"firstPaint":false,"pageShow":false,"parsed":true} progress=100
+UNSUPPORTED (log once): POSSIBLE ISSUE: unit 1 GLD_TEXTURE_INDEX_2D is unloadable and bound to sampler type (Float) - using zero texture because texture unloadable
+1794327556989	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327556990	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327556999	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327556999	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557027	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557027	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557279	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557279	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557320	GeckoView.Navigation	DEBUG	onLocationChange
+1794327557320	GeckoView.Progress	DEBUG	SecurityTracker onLocationChange: location=https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer, flags=0x1
+1794327557320	GeckoView.Progress	DEBUG	ProgressTracker onLocationChange: location=https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer, flags=0x1
+1794327557320	GeckoView.Progress	DEBUG	ProgressTracker changeLocation https://duckduckgo.com/?q=user+agent&t=ffab&ia=answer
+1794327557323	GeckoView.AutoFill[C]	DEBUG	handleEvent: pageshow
+1794327557323	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: pageshow
+1794327557323	GeckoView.Content[C]	DEBUG	handleEvent: pageshow
+1794327557324	GeckoView.Progress	DEBUG	receiveMessage: pageshow
+1794327557324	GeckoView.Progress	DEBUG	ProgressTracker handleEvent: pageshow
+1794327557324	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794327557324	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: isTopLevel=true, flags=0xc0010, status=NS_OK
+1794327557324	GeckoView.Progress	DEBUG	ProgressTracker onStateChange: uri=https://duckduckgo.com/?q=user%20agent&t=ffab&ia=answer
+1794327557324	GeckoView.Progress	DEBUG	ProgressTracker stop
+1794327557324	GeckoView.Progress	DEBUG	ProgressTracker updateProgress
+1794327557324	GeckoView.Progress	DEBUG	StateTracker onStateChange: isTopLevel=true, flags=0xc0010, status=NS_OK loadType=8
+1794327557330	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557330	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557370	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557370	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557404	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557405	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557411	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557411	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557427	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557427	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557444	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557445	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557462	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557462	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557478	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557478	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557495	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557495	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557512	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557512	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557528	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557529	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557545	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557545	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557561	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557561	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557578	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557578	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557595	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557596	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557612	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557612	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557628	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557628	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557644	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557644	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557661	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557661	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557677	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557677	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557695	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557695	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557711	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557711	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557727	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557727	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327557911	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327557911	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327558111	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327558111	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327558312	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327558312	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327558535	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327558535	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327558732	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327558733	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327558930	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327558931	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327559148	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327559149	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327559368	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327559369	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327559565	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327559566	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327559763	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327559763	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327559863	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327559863	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+1794327564905	GeckoView.ProgressDelegate[C]	DEBUG	handleEvent: MozAfterPaint
+1794327564905	GeckoView.Progress	DEBUG	receiveMessage: MozAfterPaint
+[example] clicked at 800.0,300.0
+1794327568660	GeckoView.Prompt[C]	DEBUG	handleEvent: click
+[example] snapshot saved: /Users/xaddict/Sites/geckoview-macos/examples/results/ddg-useragent/swiftui.png
+Exiting due to channel error.
