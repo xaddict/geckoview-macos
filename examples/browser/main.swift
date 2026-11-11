@@ -256,6 +256,8 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
         status.font = .systemFont(ofSize: 11)
         status.lineBreakMode = .byTruncatingMiddle
         status.isHidden = true
+        // A long link URL must truncate, not widen the window (priorities above 490 resize windows).
+        status.setContentCompressionResistancePriority(NSLayoutConstraint.Priority(250), for: .horizontal)
 
         let content = NSView()
         let sep = NSBox()
@@ -492,6 +494,15 @@ GeckoRuntime.onReady = {
     }
     if env["GV_SELFTEST"] != nil {
         DispatchQueue.main.asyncAfter(deadline: .now() + (Double(env["GV_SELFTEST_AFTER"] ?? "") ?? 8)) { selfTest() }
+    }
+    for (n, spec) in (env["GV_CLICK_AT"] ?? "").split(separator: ";").enumerated() {  // "x,y@seconds;x,y@seconds"
+        let parts = spec.split(separator: "@")
+        let at = parts[0].split(separator: ",").compactMap { Double($0) }
+        guard at.count == 2 else { continue }
+        DispatchQueue.main.asyncAfter(deadline: .now() + (parts.count > 1 ? Double(parts[1]) ?? 6 : 6)) {
+            browser.session.click(atX: at[0], y: at[1])
+            print("[browser] click #\(n + 1) at \(at[0]),\(at[1])")
+        }
     }
     if let snapshot = env["GV_SNAPSHOT"] {
         DispatchQueue.main.asyncAfter(deadline: .now() + (Double(env["GV_SNAPSHOT_AFTER"] ?? "") ?? 10)) {
