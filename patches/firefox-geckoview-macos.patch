@@ -197,6 +197,25 @@ index ffb56bbb41..0edf09905b 100644
 +
 +if CONFIG["MOZ_BUILD_APP"] == "mobile/macos":
 +    DIRS += ["geckoview"]
+diff --git a/widget/cocoa/nsAppShell.mm b/widget/cocoa/nsAppShell.mm
+index 13ceec440e..ec342f1b37 100644
+--- a/widget/cocoa/nsAppShell.mm
++++ b/widget/cocoa/nsAppShell.mm
+@@ -558,7 +558,14 @@ void RunLoopObserverCallback(CFRunLoopObserverRef aObserver,
+   if (isNSApplicationProcessType && !gAppShellMethodsSwizzled) {
+     // We should only replace the original terminate: method if we're not
+     // running in a Cocoa embedder. See bug 604901.
++#ifdef MOZ_GECKOVIEW_MACOS
++    // The host app quits through the native -[NSApplication terminate:], which
++    // calls the delegate's applicationShouldTerminate: and so starts Gecko's
++    // shutdown. The replacement below skips that.
++    if (false) {
++#else
+     if (!mRunningCocoaEmbedded) {
++#endif
+       nsToolkit::SwizzleMethods([NSApplication class], @selector(terminate:),
+                                 @selector(nsAppShell_NSApplication_terminate:));
+     }
 diff --git a/widget/cocoa/nsCocoaWindow.h b/widget/cocoa/nsCocoaWindow.h
 index fb8d92c59f..fd9f5b02cd 100644
 --- a/widget/cocoa/nsCocoaWindow.h

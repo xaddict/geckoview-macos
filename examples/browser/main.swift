@@ -475,6 +475,21 @@ GeckoRuntime.onReady = {
     browser = Browser()
     buildMenu(browser)
     browser.start()
+    if env["GV_LOG_EVENTS"] != nil {
+        NSEvent.addLocalMonitorForEvents(matching: [.keyDown]) { e in
+            print("[browser] keyDown \(e.charactersIgnoringModifiers ?? "?") flags=\(e.modifierFlags.rawValue)")
+            return e
+        }
+        NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification, object: nil, queue: nil) { _ in print("[browser] willTerminate") }
+    }
+    if env["GV_WATCH_FRAME"] != nil {
+        var last = ""
+        Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { _ in
+            let b = browser!
+            let line = "window=\(b.window.frame.size) fitting=\(b.window.contentView!.fittingSize) gecko=\(b.geckoView.frame.size) child=\(b.geckoView.subviews.first?.frame.size ?? .zero) url=\(b.urlField.frame.size) urlIntrinsic=\(b.urlField.intrinsicContentSize) status=\(b.status.frame.size) minSize=\(b.window.minSize) contentMin=\(b.window.contentMinSize)"
+            if line != last { print("[browser] frame \(line)"); last = line }
+        }
+    }
     if env["GV_SELFTEST"] != nil {
         DispatchQueue.main.asyncAfter(deadline: .now() + (Double(env["GV_SELFTEST_AFTER"] ?? "") ?? 8)) { selfTest() }
     }
