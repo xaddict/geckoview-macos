@@ -393,6 +393,9 @@ bar that floats over the bottom left of the page and shows the link under the po
 
 Newest first. This file is updated after every step.
 
+* **2026-11-11** – Settings window: label above the input, 32 pt padding, the input is pinned between the left and right
+  padding so it never leaves the window (a long home URL scrolls inside it). `GV_SELFTEST=1` renders it to `settings.png`.
+
 * **2026-11-11** – Quit (Cmd+Q, app menu) did nothing: Gecko replaces `-[NSApplication terminate:]` with a stub that only
   posts the will-terminate notification and skips `applicationShouldTerminate:`, where Gecko's shutdown starts. The
   embedded build (`MOZ_GECKOVIEW_MACOS`) no longer replaces it, so the host quits through native AppKit; the process now

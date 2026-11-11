@@ -323,7 +323,7 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
     // Settings
     @objc func showSettings() {
         if settings == nil {
-            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 440, height: 110),
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 440, height: 148),
                              styleMask: [.titled, .closable], backing: .buffered, defer: false)
             w.title = "Settings"
             w.isReleasedWhenClosed = false
@@ -332,15 +332,23 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
             field.placeholderString = defaultHome
             let save = NSButton(title: "Save", target: self, action: #selector(saveSettings))
             save.keyEquivalent = "\r"
-            let row = NSStackView(views: [label, field])
-            row.spacing = 8
-            let col = NSStackView(views: [row, save])
-            col.orientation = .vertical
-            col.alignment = .trailing
-            col.spacing = 14
-            col.edgeInsets = NSEdgeInsets(top: 20, left: 20, bottom: 20, right: 20)
-            row.widthAnchor.constraint(equalTo: col.widthAnchor, constant: -40).isActive = true
-            w.contentView = col
+            let pad: CGFloat = 32
+            let content = NSView()
+            for v in [label, field, save] {
+                v.translatesAutoresizingMaskIntoConstraints = false
+                content.addSubview(v)
+            }
+            NSLayoutConstraint.activate([
+                label.topAnchor.constraint(equalTo: content.topAnchor, constant: pad),
+                label.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: pad),
+                field.topAnchor.constraint(equalTo: label.bottomAnchor, constant: 6),
+                field.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: pad),
+                field.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -pad),
+                save.topAnchor.constraint(equalTo: field.bottomAnchor, constant: 14),
+                save.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -pad),
+                save.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -pad),
+            ])
+            w.contentView = content
             settings = w
             homeField = field
         }
@@ -462,6 +470,11 @@ func runChecks() {
     browser.bookmarkButton.performClick(nil)
     say("after click 1: in db=\(browser.store.contains(url)), query variant matches=\(browser.store.contains(url + "?a=1#x")), rows=\(browser.store.all().count)")
     shot(browser.window, "browser.png")
+    browser.showSettings()
+    browser.homeField?.stringValue = "https://example.com/" + String(repeating: "long-path/", count: 20)
+    browser.settings?.contentView?.layoutSubtreeIfNeeded()
+    if let w = browser.settings { shot(w, "settings.png"); say("settings window=\(w.frame.size) field=\(browser.homeField!.frame) label=\(browser.settings!.contentView!.subviews.map { ($0 as? NSTextField)?.stringValue ?? "?" }) frames=\(browser.settings!.contentView!.subviews.map { $0.frame })") }
+    browser.settings?.close()
     browser.bookmarksButton.performClick(nil)
     shot(browser.bookmarksWindow.window, "bookmarks.png")
     browser.bookmarkButton.performClick(nil)
