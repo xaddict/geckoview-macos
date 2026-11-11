@@ -1,0 +1,33 @@
+<!doctype html>
+<title>ready</title>
+<body style="margin:0;font:20px sans-serif">
+<input id="field" style="position:absolute;left:20px;top:20px;width:300px;font-size:20px" autofocus>
+<div id="box" style="position:absolute;left:20px;top:120px;width:300px;height:200px;background:#c00;color:#fff">click me</div>
+<div id="pointer" style="position:absolute;left:360px;top:120px;width:160px;height:60px;background:#06c;cursor:pointer"></div>
+<button id="b" style="position:absolute;left:360px;top:200px;font-size:18px">button</button>
+<a id="link" href="https://example.org/" style="position:absolute;left:360px;top:260px;font-size:22px">a link</a>
+<p id="text" style="position:absolute;left:20px;top:340px;margin:0;font-size:24px;white-space:nowrap">select this text please</p>
+<pre id="log" style="position:fixed;right:8px;bottom:8px;margin:0;font:12px monospace;background:#eee;padding:6px;max-width:45%;overflow:hidden">events appear here</pre>
+<div style="height:3000px"></div>
+<script>
+const log = [];
+function note(s) {
+  log.push(s);
+  document.title = log.join(" ");
+  document.getElementById("log").textContent = log.slice(-12).join("\n");
+}
+addEventListener("mousedown", e => note(`down@${e.clientX},${e.clientY}`));
+addEventListener("click", e => note(`click@${e.clientX},${e.clientY}`));
+addEventListener("keydown", e => note(`key:${e.key}`));
+addEventListener("wheel", e => note(`wheel:${Math.round(e.deltaY)}`), { passive: true });
+addEventListener("compositionstart", e => note("compstart"));
+addEventListener("compositionupdate", e => note(`compupdate=${e.data}`));
+addEventListener("compositionend", e => note(`compend=${e.data}`));
+addEventListener("input", e => note(`input=${e.target.value}:${e.inputType}`));
+addEventListener("mouseover", e => note(`over:${e.target.id || e.target.tagName}`));
+addEventListener("focusin", e => note(`focus:${e.target.id}`));
+addEventListener("contextmenu", e => note(`contextmenu@${e.clientX},${e.clientY}`));
+document.addEventListener("selectionchange", () => { const t = getSelection().toString(); if (t) note(`sel=${t}`); });
+addEventListener("scroll", () => note(`scrollY=${Math.round(scrollY)}`), { passive: true });
+document.getElementById("field").focus();
+</script>

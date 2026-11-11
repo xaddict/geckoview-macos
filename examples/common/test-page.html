@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeckoView test page</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 200vh; font: 16px/1.5 -apple-system, "Helvetica Neue", sans-serif; }
+  #header { position: sticky; top: 0; z-index: 10; background: #1f2933; color: #fff; padding: 8px; box-sizing: border-box; height: 96px; }
+  /* Fixed geometry: button i is centred at x = 8 + i*118 + 55, y = 24; link i at the same x, y = 64. */
+  #header .row { display: flex; gap: 8px; height: 32px; margin-bottom: 8px; }
+  #header button, #header a { white-space: nowrap; overflow: hidden; box-sizing: border-box; width: 110px; height: 32px; font: 14px sans-serif; text-align: center; line-height: 30px; }
+  #header a { display: block; color: #9cf; border: 1px solid #456; border-radius: 6px; text-decoration: none; }
+  main, footer { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  section { padding-top: 24px; border-top: 1px solid #8884; margin-top: 24px; }
+  #status { font: 13px monospace; background: #8882; padding: 6px 8px; border-radius: 6px; white-space: pre-wrap; }
+  fieldset { margin: 12px 0; }
+  label { display: inline-block; min-width: 150px; margin: 4px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 16px; }
+  dialog::backdrop { background: #0006; }
+  [popover] { padding: 16px; border: 2px solid #468; border-radius: 8px; }
+  table { border-collapse: collapse; } th, td { border: 1px solid #8886; padding: 4px 10px; }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div class="row">
+    <button id="b-alert">alert()</button>
+    <button id="b-confirm">confirm()</button>
+    <button id="b-prompt">prompt()</button>
+    <button id="b-dialog">modal dialog</button>
+    <button id="b-dialog2">plain dialog</button>
+    <button id="b-popover" popovertarget="pop">popover</button>
+    <button id="b-popup">window.open()</button>
+  </div>
+  <div class="row">
+    <a href="#top">Top</a><a href="#text">Text</a><a href="#html5">HTML5</a><a href="#forms">Forms</a>
+    <a href="#media">Media</a><a href="#links">Links</a><a href="#bottom">Bottom</a>
+  </div>
+</div>
+
+<div id="pop" popover>
+  <strong>Popover</strong><p>This is a <code>popover</code> element. Press Esc or click outside to close it.</p>
+  <button popovertarget="pop" popovertargetaction="hide">Close</button>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h3>In-page &lt;dialog&gt;</h3>
+    <p>A modal dialog rendered by the page itself.</p>
+    <button value="ok">OK</button> <button value="cancel">Cancel</button>
+  </form>
+</dialog>
+<dialog id="dlg2"><p>A non-modal dialog.</p><button onclick="dlg2.close('closed')">Close</button></dialog>
+
+<main id="top">
+  <h1>GeckoView test page</h1>
+  <p>This page exists to try out an embedded Gecko view: text, links, HTML5 elements, every kind of form
+  field, and buttons that open system dialogs and in-page dialogs. It is at least twice the height of the
+  window, so scrolling can be tried too.</p>
+  <p id="status">status: ready</p>
+
+  <section id="text">
+    <h2>Text</h2>
+    <h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><h4>Heading 4</h4><h5>Heading 5</h5><h6>Heading 6</h6>
+    <p>Lorem ipsum dolor sit amet, <strong>consectetur</strong> adipiscing <em>elit</em>, sed do eiusmod tempor
+    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+    laboris nisi ut aliquip ex ea commodo consequat. <mark>Highlighted text</mark>, <small>small print</small>,
+    <del>deleted</del>, <ins>inserted</ins>, <s>struck</s>, <u>underlined</u>, H<sub>2</sub>O and E=mc<sup>2</sup>.</p>
+    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
+    laborum. Non-latin text: 日本語のテキスト, 한국어, العربية, עברית, Ελληνικά, Русский, emoji 🦊🌍✨.</p>
+    <blockquote>“A quotation, set apart as a block.” <cite>— Someone Wise</cite></blockquote>
+    <p>Inline quote: <q>short quotation</q>. Abbreviation: <abbr title="HyperText Markup Language">HTML</abbr>.
+    Time: <time datetime="2026-11-10T12:00">10 November 2026</time>. Keyboard: <kbd>⌘</kbd>+<kbd>C</kbd>.
+    Code: <code>let x = 1</code>, variable <var>n</var>, sample <samp>output</samp>.</p>
+    <pre>preformatted    text
+   keeps   its   spacing</pre>
+    <address>Address element<br>Example Street 1<br>1234 AB Amsterdam</address>
+    <hr>
+    <ul><li>Unordered one</li><li>Unordered two<ul><li>Nested</li></ul></li></ul>
+    <ol><li>Ordered one</li><li>Ordered two</li><li>Ordered three</li></ol>
+    <dl><dt>Term</dt><dd>Definition of the term.</dd><dt>Another</dt><dd>Another definition.</dd></dl>
+    <p><ruby>漢<rp>(</rp><rt>kan</rt><rp>)</rp></ruby><ruby>字<rp>(</rp><rt>ji</rt><rp>)</rp></ruby>
+    and bidirectional text: <bdi>إيان</bdi> / <bdo dir="rtl">reversed</bdo>.</p>
+  </section>
+
+  <section id="html5">
+    <h2>HTML5 elements</h2>
+    <article><header><h3>Article</h3></header><p>An <code>article</code> with header and footer.</p><footer>article footer</footer></article>
+    <aside><p>An <code>aside</code> element.</p></aside>
+    <nav aria-label="demo"><a href="#top">nav link</a> · <a href="#bottom">another</a></nav>
+    <figure>
+      <svg width="220" height="90" viewBox="0 0 220 90" role="img" aria-label="Inline SVG"><rect x="2" y="2" width="216" height="86" rx="10" fill="#fc6" stroke="#963"/><circle cx="60" cy="45" r="28" fill="#c33"/><text x="110" y="52" font-size="20">Inline SVG</text></svg>
+      <figcaption>Figure caption for an inline SVG.</figcaption>
+    </figure>
+    <details open><summary>details / summary (open)</summary><p>Hidden content that can be toggled.</p></details>
+    <details><summary>details (closed)</summary><p>Now you see me.</p></details>
+    <p>Progress: <progress value="40" max="100">40%</progress> Meter: <meter value="0.6" low="0.3" high="0.8" optimum="0.9">60%</meter></p>
+    <table>
+      <caption>Table caption</caption>
+      <thead><tr><th>Name</th><th>Type</th><th>Value</th></tr></thead>
+      <tbody><tr><td>alpha</td><td>string</td><td>1</td></tr><tr><td>beta</td><td>number</td><td>2</td></tr></tbody>
+      <tfoot><tr><td colspan="3">table footer</td></tr></tfoot>
+    </table>
+    <p>Canvas: <canvas id="cv" width="220" height="60" style="border:1px solid #888"></canvas></p>
+    <p>iframe: <iframe title="frame" width="260" height="70" srcdoc="<body style='font:14px sans-serif'>Content of an <b>iframe</b> (srcdoc)</body>"></iframe></p>
+    <template id="tpl"><p>Template content</p></template>
+    <p><picture><source media="(min-width: 2000px)" srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='red'/%3E%3C/svg%3E"><img alt="picture element" width="40" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%2336c'/%3E%3C/svg%3E"></picture> picture / img</p>
+  </section>
+
+  <section id="forms">
+    <h2>Forms</h2>
+    <form id="form" autocomplete="off">
+      <fieldset><legend>Text-like inputs</legend><div class="grid">
+        <label>text <input type="text" name="text" value="text value" placeholder="text" required pattern="[a-z ]+" maxlength="30"></label>
+        <label>search <input type="search" name="search" placeholder="search"></label>
+        <label>password <input type="password" name="password" value="secret"></label>
+        <label>email <input type="email" name="email" placeholder="you@example.org"></label>
+        <label>url <input type="url" name="url" placeholder="https://example.org"></label>
+        <label>tel <input type="tel" name="tel" placeholder="+31 20 123 4567"></label>
+        <label>number <input type="number" name="number" min="0" max="10" step="1" value="3"></label>
+        <label>range <input type="range" name="range" min="0" max="100" value="40"></label>
+        <label>hidden <input type="hidden" name="hidden" value="x">(hidden field)</label>
+        <label>readonly <input type="text" value="read only" readonly></label>
+        <label>disabled <input type="text" value="disabled" disabled></label>
+        <label>datalist <input type="text" list="fruits" placeholder="apple, pear…"><datalist id="fruits"><option value="apple"><option value="pear"><option value="plum"></datalist></label>
+      </div></fieldset>
+
+      <fieldset><legend>Date and time</legend><div class="grid">
+        <label>date <input type="date" name="date" value="2026-01-02"></label>
+        <label>time <input type="time" name="time" value="12:30"></label>
+        <label>datetime-local <input type="datetime-local" name="dtl" value="2026-01-02T12:30"></label>
+        <label>month <input type="month" name="month" value="2026-01"></label>
+        <label>week <input type="week" name="week" value="2026-W02"></label>
+        <label>color <input type="color" name="color" value="#336699"></label>
+      </div></fieldset>
+
+      <fieldset><legend>Choices</legend>
+        <label><input type="checkbox" name="c1" checked> checkbox (checked)</label>
+        <label><input type="checkbox" name="c2"> checkbox</label>
+        <label><input type="checkbox" name="c3" disabled> disabled</label><br>
+        <label><input type="radio" name="r" value="1" checked> radio one</label>
+        <label><input type="radio" name="r" value="2"> radio two</label>
+        <label><input type="radio" name="r" value="3"> radio three</label>
+      </fieldset>
+
+      <fieldset><legend>Select, textarea, files</legend><div class="grid">
+        <label>select <select name="sel"><option>one</option><option selected>two</option><option>three</option></select></label>
+        <label>select + optgroup <select name="sel2"><optgroup label="Fruit"><option>apple</option><option>pear</option></optgroup><optgroup label="Veg"><option>leek</option><option disabled>kale (disabled)</option></optgroup></select></label>
+        <label>select multiple <select name="sel3" multiple size="6"><option>alpha</option><option>beta</option><option>gamma</option><option>delta</option></select></label>
+        <label>textarea <textarea name="ta" rows="3" cols="28">Some multi-line
+text goes here.</textarea></label>
+        <label>file <input type="file" name="file"></label>
+        <label>file multiple <input type="file" name="files" multiple accept="image/*,.pdf"></label>
+        <label>folder <input type="file" name="dir" webkitdirectory></label>
+        <label>contenteditable <span contenteditable="true" style="border:1px solid #888;padding:2px 8px">edit me</span></label>
+        <label>output <output name="out">2 + 3 = 5</output></label>
+      </div></fieldset>
+
+      <fieldset><legend>Buttons</legend>
+        <button type="submit">submit</button>
+        <button type="reset">reset</button>
+        <button type="button" id="b-plain">button</button>
+        <input type="submit" value="input submit">
+        <input type="reset" value="input reset">
+        <input type="button" value="input button">
+        <input type="image" alt="input image" width="32" height="32" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23c63'/%3E%3C/svg%3E">
+        <button type="button" disabled>disabled</button>
+      </fieldset>
+    </form>
+  </section>
+
+  <section id="media">
+    <h2>Media</h2>
+    <p>audio: <audio controls></audio></p>
+    <p>video: <video controls width="260" height="90" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='90'%3E%3Crect width='260' height='90' fill='%23234'/%3E%3Ctext x='20' y='50' fill='white' font-size='18'%3Evideo (no source)%3C/text%3E%3C/svg%3E"></video></p>
+  </section>
+
+  <section id="links">
+    <h2>Links</h2>
+    <ul>
+      <li><a href="test-page-2.html">Another page of this test (test-page-2.html)</a></li>
+      <li><a href="test-page-2.html#second">Another page, anchor #second</a></li>
+      <li><a href="https://example.org/">External: example.org</a></li>
+      <li><a href="https://example.org/" target="_blank" rel="noopener">External in a new window (target=_blank)</a></li>
+      <li><a href="#forms">Same page: Forms</a> · <a href="#html5">HTML5</a> · <a href="#top">Top</a> · <a href="#bottom">Bottom</a></li>
+      <li><a href="mailto:test@example.org">mailto link</a> · <a href="tel:+31201234567">tel link</a></li>
+      <li><a href="data:text/plain,hello%20from%20a%20data%20url" download="hello.txt">download a data: URL</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer id="bottom"><hr><p>End of the test page. <a href="#top">Back to top</a></p></footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const log = [];
+  function note(text) {
+    log.push(text);
+    document.title = "GeckoView test page | " + log.join(" | ");
+    $("status").textContent = "status: " + log.slice(-6).join("\n        ");
+  }
+  const tests = {
+    alert()   { alert("Hello from alert()"); note("alert=done"); },
+    confirm() { note("confirm=" + confirm("Do you confirm?")); },
+    prompt()  { note("prompt=" + prompt("Your name?", "Ada")); },
+    popup()   { note("popup=" + (window.open("test-page-2.html") ? "opened" : "blocked")); },
+  };
+  $("b-alert").onclick = tests.alert;
+  $("b-confirm").onclick = tests.confirm;
+  $("b-prompt").onclick = tests.prompt;
+  $("b-popup").onclick = tests.popup;
+  $("b-dialog").onclick = () => $("dlg").showModal();
+  $("b-dialog2").onclick = () => $("dlg2").show();
+  $("dlg").addEventListener("close", () => note("dialog=" + $("dlg").returnValue));
+  $("dlg2").addEventListener("close", () => note("dialog2=" + $("dlg2").returnValue));
+  $("pop").addEventListener("toggle", e => note("popover=" + e.newState));
+  $("form").addEventListener("submit", e => { e.preventDefault(); note("submitted"); });
+  $("b-plain").onclick = () => note("button-clicked");
+  addEventListener("hashchange", () => note("hash=" + location.hash + " scrollY=" + Math.round(scrollY)));
+
+  // Canvas drawing.
+  const g = $("cv").getContext("2d");
+  g.fillStyle = "#36c"; g.fillRect(0, 0, 220, 60); g.fillStyle = "#fc3"; g.beginPath(); g.arc(40, 30, 20, 0, 7); g.fill();
+  g.fillStyle = "#fff"; g.font = "16px sans-serif"; g.fillText("canvas 2d", 80, 36);
+
+  // Layout self-check, reported in the title.
+  addEventListener("load", () => {
+    const tall = document.documentElement.scrollHeight >= 2 * innerHeight * 0.99;
+    note("layout=" + (tall ? "ok" : "short") + " (" + document.documentElement.scrollHeight + "/" + innerHeight + ")");
+    // ?auto=alert,confirm,prompt,dialog,popover runs those demos in order, for automated tests.
+    const auto = new URLSearchParams(location.search).get("auto");
+    if (!auto) return;
+    setTimeout(async () => {
+      for (const step of auto.split(",")) {
+        if (tests[step]) tests[step]();
+        if (step === "dialog") { $("dlg").showModal(); await new Promise(r => setTimeout(r, 200)); $("dlg").close("ok"); }
+        if (step === "popover") { $("pop").showPopover(); await new Promise(r => setTimeout(r, 200)); $("pop").hidePopover(); }
+        await new Promise(r => setTimeout(r, 200));
+      }
+      note("auto=finished");
+    }, 500);
+  });
+</script>
+</body>
+</html>

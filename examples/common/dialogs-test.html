@@ -1,0 +1,28 @@
+<!doctype html>
+<title>dialogs</title>
+<body style="margin:0;font:18px sans-serif">
+<select id="multi" multiple size="6" style="position:absolute;left:20px;top:100px;width:200px;font-size:18px">
+  <option value="a">alpha</option><option value="b">beta</option><option value="c">gamma</option><option value="d">delta</option>
+</select>
+<input id="date" type="date" value="2026-01-02" style="position:absolute;left:300px;top:100px;font-size:18px">
+<input id="color" type="color" value="#336699" style="position:absolute;left:300px;top:160px;width:80px;height:36px">
+<input id="file" type="file" style="position:absolute;left:20px;top:240px;font-size:18px">
+<select id="sel" style="position:absolute;left:300px;top:240px;width:200px;font-size:18px">
+  <option value="a">one</option><option value="b">two</option><option value="c">three</option>
+</select>
+<button id="datebtn" style="position:absolute;left:20px;top:320px;font-size:18px" onclick="date.showPicker()">pick date</button>
+<button id="colorbtn" style="position:absolute;left:150px;top:320px;font-size:18px" onclick="color.showPicker()">pick color</button>
+<script>
+const log = [];
+function note(s) { log.push(s); document.title = log.join(" | "); }
+multi.addEventListener("change", () => note("multi=" + [...multi.selectedOptions].map(o => o.value).join(",")));
+date.addEventListener("change", () => note("date=" + date.value));
+color.addEventListener("input", () => note("color=" + color.value));
+sel.addEventListener("change", () => note("sel=" + sel.value));
+file.addEventListener("change", () => note("file=" + file.files[0].name));
+// No user gesture, so the popup blocker fires and the prompt asks the embedder.
+setTimeout(() => {
+  note("t800");
+  note("popup=" + (window.open("https://example.org/popup") ? "opened" : "blocked"));
+}, 800);
+</script>

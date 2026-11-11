@@ -1,0 +1,21 @@
+<!doctype html>
+<title>prompts</title>
+<body style="margin:0;font:20px sans-serif">
+<select id="sel" style="position:absolute;left:20px;top:100px;width:220px;font-size:20px">
+  <option value="a">one</option><option value="b">two</option><option value="c">three</option>
+</select>
+<input id="file" type="file" style="position:absolute;left:20px;top:200px;font-size:20px">
+<input id="color" type="color" value="#336699" style="position:absolute;left:20px;top:300px">
+<script>
+const log = [];
+function note(s) { log.push(s); document.title = log.join(" | "); }
+sel.addEventListener("change", () => note("select=" + sel.value));
+file.addEventListener("change", () => note("file=" + file.files[0].name));
+color.addEventListener("input", () => note("color=" + color.value));
+setTimeout(() => {
+  alert("hello alert");
+  note("alert-done");
+  note("confirm=" + confirm("really?"));
+  note("prompt=" + prompt("your name?", "default"));
+}, 1500);
+</script>
