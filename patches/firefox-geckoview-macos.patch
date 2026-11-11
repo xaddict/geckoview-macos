@@ -2992,10 +2992,10 @@ index 0000000000..28e4eb428e
 +]
 diff --git a/mobile/macos/moz.configure b/mobile/macos/moz.configure
 new file mode 100644
-index 0000000000..a6da7bb5d6
+index 0000000000..3f487c5802
 --- /dev/null
 +++ b/mobile/macos/moz.configure
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,21 @@
 +# This Source Code Form is subject to the terms of the Mozilla Public
 +# License, v. 2.0. If a copy of the MPL was not distributed with this
 +# file, You can obtain one at http://mozilla.org/MPL/2.0/.
@@ -3005,6 +3005,7 @@ index 0000000000..a6da7bb5d6
 +set_define("MOZ_GECKOVIEW_MACOS", True)
 +
 +imply_option("MOZ_APP_VENDOR", "Mozilla")
++imply_option("MOZ_APP_BASENAME", "GeckoView")
 +imply_option("MOZ_APP_ID", "{8e3ba928-3798-4bcd-9b64-c788f2d954d3}")
 +
 +
