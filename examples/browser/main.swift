@@ -408,7 +408,8 @@ extension Browser {
     @objc func focusURL() { window.makeFirstResponder(urlField) }
 }
 
-let browser = Browser()
+// Created in GeckoRuntime.onReady: building windows earlier would create a plain NSApplication before Gecko's own.
+var browser: Browser!
 
 /// GV_SELFTEST=1: drives the toolbar through its own actions and prints what happened, then exits.
 func selfTest() {
@@ -463,6 +464,7 @@ func runChecks() {
 }
 
 GeckoRuntime.onReady = {
+    browser = Browser()
     buildMenu(browser)
     browser.start()
     if env["GV_SELFTEST"] != nil {

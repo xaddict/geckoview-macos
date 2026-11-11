@@ -1437,10 +1437,10 @@ index 0000000000..17adbc5e26
 +}
 diff --git a/mobile/macos/GeckoView/GeckoRuntime.swift b/mobile/macos/GeckoView/GeckoRuntime.swift
 new file mode 100644
-index 0000000000..5aa9ca1c5a
+index 0000000000..0804a5e0c4
 --- /dev/null
 +++ b/mobile/macos/GeckoView/GeckoRuntime.swift
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,33 @@
 +// This Source Code Form is subject to the terms of the Mozilla Public
 +// License, v. 2.0. If a copy of the MPL was not distributed with this
 +// file, You can obtain one at http://mozilla.org/MPL/2.0/.
@@ -1468,6 +1468,9 @@ index 0000000000..5aa9ca1c5a
 +        argc: Int32,
 +        argv: UnsafeMutablePointer<UnsafeMutablePointer<Int8>?>
 +    ) {
++        if NSApp != nil && !NSApp.responds(to: NSSelectorFromString("didLaunch")) {
++            print("GeckoRuntime.main: NSApplication already exists as a plain NSApplication. Create windows and views in GeckoRuntime.onReady, not before.")
++        }
 +        _ = MainProcessInit(argc, argv, runtime)
 +    }
 +}
