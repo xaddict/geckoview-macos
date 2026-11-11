@@ -1,0 +1,17 @@
+// swift-tools-version:5.9
+import PackageDescription
+
+// GeckoView for macOS. Add this directory (unpacked, ideally as "GeckoView") as a local package dependency
+// and depend on the "GeckoView" product. After building, put your executable in MyApp.app/Contents/MacOS and
+// run bin/embed.sh and bin/sign.sh on the app: Gecko needs its runtime merged into your bundle.
+let package = Package(
+    name: "GeckoView",
+    platforms: [.macOS(.v11)],
+    products: [.library(name: "GeckoView", targets: ["GeckoView"])],
+    targets: [
+        .binaryTarget(name: "XUL", path: "XUL.xcframework"),
+        .target(name: "GeckoViewSupport", path: "Sources/GeckoViewSupport"),
+        .target(name: "GeckoView", dependencies: ["GeckoViewSupport", "XUL"], path: "Sources/GeckoView"),
+    ],
+    swiftLanguageVersions: [.v5]
+)

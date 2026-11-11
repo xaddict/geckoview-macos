@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Content and GPU helper processes: JIT. Library validation is off so that ad-hoc signed packages run;
+     with a single Developer ID team it can be removed (Firefox production builds do not need it here). Based on Firefox's security/mac/hardenedruntime/production entitlements. -->
+<plist version="1.0">
+  <dict>
+    <key>com.apple.security.cs.allow-jit</key><true/>
+    <key>com.apple.security.cs.disable-library-validation</key><true/>
+  </dict>
+</plist>

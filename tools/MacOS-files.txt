@@ -1,0 +1,12 @@
+/*.app/***
+/certutil
+/geckodriver
+/gtest/***
+/http3server
+/crashhelper
+/nmhproxy
+/pingsender
+/pk12util
+/ssltunnel
+/xpcshell
+/XUL
