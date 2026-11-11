@@ -1,0 +1,17 @@
+# Upstream Firefox checkout and its build output; recreated by tools/setup.sh
+firefox/
+# Build products
+examples/build/
+examples/rust/target/
+build.log
+*.pyc
+__pycache__/
+.DS_Store
+dist/
+
+# Large benchmark screenshots (reproducible with examples/run-all.sh)
+examples/results/motionmark/
+examples/*/target/
+*.dSYM/
+spike/host
+spike/host
