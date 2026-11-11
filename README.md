@@ -397,8 +397,14 @@ Newest first. This file is updated after every step.
   posts the will-terminate notification and skips `applicationShouldTerminate:`, where Gecko's shutdown starts. The
   embedded build (`MOZ_GECKOVIEW_MACOS`) no longer replaces it, so the host quits through native AppKit; the process now
   exits about a second after Cmd+Q. Debug aids in `examples/browser`: `GV_LOG_EVENTS=1` (key and terminate log),
-  `GV_WATCH_FRAME=1` (window, view and field sizes whenever one changes). Open: a report that a page can widen the
-  window when scrolling (nu.nl) could not be reproduced with scripted scrolling; the logs above are for catching it.
+  `GV_WATCH_FRAME=1` (window, view and field sizes whenever one changes), `GV_CLICK_AT="x,y@seconds;..."` (clicks in the
+  page view).
+
+* **2026-11-11** – The browser window widened while scrolling nu.nl (after accepting its cookie banner). Not a Gecko
+  resize: the floating status label had its default compression resistance (750), which is above the 490 that lets
+  AutoLayout grow a window, so every long link URL under the pointer raised the window's minimum width. The label now has
+  compression resistance 250 and truncates. Reproduced with scripted scrolling and `GV_WATCH_FRAME=1`; after the fix the
+  window stays at its size while the status text still follows the links.
 
 * **2026-11-11** – Gecko no longer adds its own "Quit" item to the host's application menu (`nsMenuBarX.mm`, embedded
   build only); the browser example now has a single Quit (Cmd+Q). `GV_DUMP_MENU=1` with `GV_SELFTEST=1` prints the menu.
