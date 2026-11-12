@@ -363,8 +363,9 @@ to `patches/BASE_COMMIT`. Then, by hand:
 5. Update this README (changelog, versions such as the user agent) and `docs/PLAN.md`.
 
 To go back, restore `patches/previous/<old-base>/` over `patches/` and run `tools/setup.sh` in a fresh checkout.
-Tested on a scratch copy: the current patch applies cleanly to `main` at `33abb90` (2026-11-11, 10 files changed
-upstream in the watched paths: the Cocoa menu code, `GeckoViewContent.sys.mjs` and `tabs.json`); that tree was not built.
+Done once for real: the project was moved from `d4a9923` to `main` at `622cf82` (162.0a1, 2026-11-11). The patch applied
+cleanly (no conflicts); 10 files changed upstream in the watched paths (Cocoa menu code, `tabs.json`,
+`GeckoViewContent.sys.mjs`); the old patch and base are kept in `patches/previous/d4a992332269/`.
 
 ### The minimal browser example (`examples/browser`)
 
@@ -392,6 +393,13 @@ bar that floats over the bottom left of the page and shows the link under the po
 ## Changelog
 
 Newest first. This file is updated after every step.
+
+* **2026-11-11** – Rebased onto upstream `main` (`622cf82`, 162.0a1) with `tools/rebase.sh`: clean apply, full rebuild
+  (about 12 min), all six examples rebuild; the Swift, SwiftUI, C and Rust examples render the test page and save a
+  snapshot; the browser self-test (bookmarks, settings) passes. Not re-checked on the new base, because the screen was
+  locked while testing: link hover and the status bar, Cmd+Q, the benchmarks, and `tools/test-package.sh`,
+  `test-swiftpm.sh`, `test-rust-crate.sh`, `test-wheel.sh` (these need a fresh `tools/package.sh`).
+  Upstream changed how `GeckoViewContent` tracks active/focused sessions (`primary` now follows `SetActive`).
 
 * **2026-11-11** – Crash-reporter panic (`failed to acquire Glean store`): the app's `application.ini` said `Name=Firefox`, so
   its per-user data folder was `~/Library/Application Support/Firefox/Crash Reports`, the same folder as a real Firefox
