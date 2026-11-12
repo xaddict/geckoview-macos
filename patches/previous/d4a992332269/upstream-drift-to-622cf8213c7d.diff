@@ -1,0 +1,521 @@
+diff --git a/mobile/shared/components/extensions/schemas/tabs.json b/mobile/shared/components/extensions/schemas/tabs.json
+index 2a6d74c269..5df2cf3d5a 100644
+--- a/mobile/shared/components/extensions/schemas/tabs.json
++++ b/mobile/shared/components/extensions/schemas/tabs.json
+@@ -914,7 +914,7 @@
+         "type": "function",
+         "description": "Captures an area of a specified tab. You must have $(topic:declare_permissions)[&lt;all_urls&gt;] permission to use this method.",
+         "permissions": ["<all_urls>"],
+-        "async": true,
++        "async": "callback",
+         "parameters": [
+           {
+             "type": "integer",
+@@ -927,6 +927,17 @@
+             "$ref": "extensionTypes.ImageDetails",
+             "name": "options",
+             "optional": true
++          },
++          {
++            "type": "function",
++            "name": "callback",
++            "parameters": [
++              {
++                "type": "string",
++                "name": "dataUrl",
++                "description": "A data URL which encodes an image of the captured area of the tab."
++              }
++            ]
+           }
+         ]
+       },
+diff --git a/mobile/shared/modules/geckoview/GeckoViewContent.sys.mjs b/mobile/shared/modules/geckoview/GeckoViewContent.sys.mjs
+index 635806ea17..5880712795 100644
+--- a/mobile/shared/modules/geckoview/GeckoViewContent.sys.mjs
++++ b/mobile/shared/modules/geckoview/GeckoViewContent.sys.mjs
+@@ -6,6 +6,9 @@ import { GeckoViewModule } from "resource://gre/modules/GeckoViewModule.sys.mjs"
+ 
+ export class GeckoViewContent extends GeckoViewModule {
+   onInit() {
++    // Tracks whether the embedder has focused this session (GeckoView:SetFocused).
++    // Kept separate from the "primary" attribute, which tracks activeness.
++    this._focused = false;
+     this.registerListener([
+       "GeckoViewContent:ExitFullScreen",
+       "GeckoView:ClearMatches",
+@@ -250,13 +253,24 @@ export class GeckoViewContent extends GeckoViewModule {
+         break;
+       case "GeckoView:SetActive":
+         this.browser.docShellIsActive = !!aData.active;
++        // Toggle "primary" to re-register this browser as the primary tab. The
++        // registration (RemoteTabRemoved/RemoteTabAdded via
++        // nsFrameLoader::AttributeChanged) only re-runs on an actual mutation,
++        // and setAttribute with an unchanged value fires no notification, so the
++        // attribute must be removed first. Do not simplify the removal away.
++        // The tree owner tracks the primary tab per AppWindow and each GeckoView
++        // session has its own window, so this only re-registers this browser in
++        // its own window; it does not affect another session's primary tab.
++        this.browser.removeAttribute("primary");
++        if (aData.active) {
++          this.browser.setAttribute("primary", "true");
++        }
+         break;
+       case "GeckoView:SetFocused":
++        this._focused = !!aData.focused;
+         if (aData.focused) {
+           this.browser.focus();
+-          this.browser.setAttribute("primary", "true");
+         } else {
+-          this.browser.removeAttribute("primary");
+           this.browser.blur();
+         }
+         break;
+@@ -304,11 +318,13 @@ export class GeckoViewContent extends GeckoViewModule {
+         if (this.browser != aEvent.target) {
+           return;
+         }
+-        if (this.browser.hasAttribute("primary")) {
++        if (this._focused) {
+           return;
+         }
+         this.eventDispatcher.sendRequest("GeckoView:FocusRequest");
+-        aEvent.preventDefault();
++        if (!this.browser.docShellIsActive) {
++          aEvent.preventDefault();
++        }
+         break;
+       case "MozDOMFullscreen:Entered":
+         if (this.browser == aEvent.target) {
+diff --git a/widget/cocoa/nsMenuBarX.mm b/widget/cocoa/nsMenuBarX.mm
+index 95ebf87586..6582932303 100644
+--- a/widget/cocoa/nsMenuBarX.mm
++++ b/widget/cocoa/nsMenuBarX.mm
+@@ -714,6 +714,21 @@ static bool RemoveProblematicMenuItems(NSMenu* aMenu) {
+   NS_OBJC_END_TRY_ABORT_BLOCK;
+ }
+ 
++// The nsMenuItemX that aItem belongs to, or nullptr for an item without one,
++// such as an application menu item.
++static nsMenuItemX* MenuItemForNativeMenuItem(NSMenuItem* aItem) {
++  MOZMenuItemRepresentedObject* representedObject = aItem.representedObject;
++  if (![representedObject isKindOfClass:[MOZMenuItemRepresentedObject class]]) {
++    return nullptr;
++  }
++  nsMenuGroupOwnerX* menuGroupOwner = representedObject.menuGroupOwner;
++  if (!menuGroupOwner) {
++    return nullptr;
++  }
++  return menuGroupOwner->GetMenuItemForCommandID(
++      static_cast<uint32_t>(aItem.tag));
++}
++
+ /* static */
+ void nsMenuBarX::CopyUserKeyEquivalentOfItemToKeyElements(NSMenuItem* aItem) {
+   NS_OBJC_BEGIN_TRY_ABORT_BLOCK;
+@@ -735,16 +750,7 @@ static bool RemoveProblematicMenuItems(NSMenu* aMenu) {
+     return;
+   }
+ 
+-  MOZMenuItemRepresentedObject* representedObject = aItem.representedObject;
+-  if (![representedObject isKindOfClass:[MOZMenuItemRepresentedObject class]]) {
+-    return;
+-  }
+-  nsMenuGroupOwnerX* menuGroupOwner = representedObject.menuGroupOwner;
+-  if (!menuGroupOwner) {
+-    return;
+-  }
+-  if (RefPtr<nsMenuItemX> menuItem = menuGroupOwner->GetMenuItemForCommandID(
+-          static_cast<uint32_t>(aItem.tag))) {
++  if (RefPtr<nsMenuItemX> menuItem = MenuItemForNativeMenuItem(aItem)) {
+     menuItem->CopyUserKeyEquivalentToKeyElement();
+   }
+ 
+@@ -1266,20 +1272,19 @@ - (void)_doNothing:(id)aSender {
+ // that needs Shift, such as "@", as that character. So the pressed key is
+ // compared through what it produces on the current layout with and without
+ // Shift, and Option and Control never change the character that counts.
+-static bool EventMatchesKeyEquivalent(NSEvent* aEvent, NSMenuItem* aItem) {
+-  NSString* keyEquivalent = aItem.keyEquivalent;
+-  if (keyEquivalent.length != 1) {
++static bool EventMatchesKeyEquivalent(NSEvent* aEvent, NSString* aKeyEquivalent,
++                                      NSEventModifierFlags aModifierMask) {
++  if (aKeyEquivalent.length != 1) {
+     return false;
+   }
+-  uint32_t key = [keyEquivalent characterAtIndex:0];
++  uint32_t key = [aKeyEquivalent characterAtIndex:0];
+   uint32_t lowercaseKey = ToLowerCase(key);
+ 
+   const NSEventModifierFlags relevantFlags =
+       NSEventModifierFlagCommand | NSEventModifierFlagOption |
+       NSEventModifierFlagControl | NSEventModifierFlagShift;
+   NSEventModifierFlags eventFlags = aEvent.modifierFlags & relevantFlags;
+-  NSEventModifierFlags requiredFlags =
+-      aItem.keyEquivalentModifierMask & relevantFlags;
++  NSEventModifierFlags requiredFlags = aModifierMask & relevantFlags;
+   if (lowercaseKey != key) {
+     // AppKit expresses Shift through an uppercase key equivalent.
+     requiredFlags |= NSEventModifierFlagShift;
+@@ -1305,21 +1310,44 @@ static bool EventMatchesKeyEquivalent(NSEvent* aEvent, NSMenuItem* aItem) {
+   return false;
+ }
+ 
+-// The item in aMenu or its submenus that the user assigned aEvent's shortcut
+-// to in System Settings, or nil.
+-static NSMenuItem* UserAssignedItemMatchingEvent(NSMenu* aMenu,
+-                                                 NSEvent* aEvent) {
++// Whether the user assigned aEvent's shortcut to aItem in System Settings.
++static bool IsUserAssignedShortcut(NSEvent* aEvent, NSMenuItem* aItem) {
++  return aItem.userKeyEquivalent.length > 0 &&
++         EventMatchesKeyEquivalent(aEvent, aItem.keyEquivalent,
++                                   aItem.keyEquivalentModifierMask);
++}
++
++// Whether aEvent is the built-in shortcut of aItem, where the user assigned
++// another shortcut to aItem in System Settings and aItem's shortcut is
++// internal. Gecko handles such a built-in shortcut outside of the key element,
++// as ShortcutKeyDefinitions.cpp does for the Edit commands, so
++// CopyUserKeyEquivalentToKeyElement does not stop it.
++static bool IsReplacedInternalShortcut(NSEvent* aEvent, NSMenuItem* aItem) {
++  if (aItem.userKeyEquivalent.length == 0) {
++    return false;
++  }
++  nsMenuItemX* menuItem = MenuItemForNativeMenuItem(aItem);
++  return menuItem && menuItem->HasInternalShortcut() &&
++         EventMatchesKeyEquivalent(
++             aEvent, menuItem->BuiltInKeyEquivalent(),
++             menuItem->BuiltInKeyEquivalentModifierMask());
++}
++
++// The visible item in aMenu or its submenus for which aMatches returns true,
++// or nil.
++static NSMenuItem* VisibleItemMatchingEvent(
++    NSMenu* aMenu, NSEvent* aEvent,
++    bool (*aMatches)(NSEvent* aEvent, NSMenuItem* aItem)) {
+   for (NSMenuItem* item in aMenu.itemArray) {
+     if (item.hidden) {
+       continue;
+     }
+     if (item.submenu) {
+       if (NSMenuItem* match =
+-              UserAssignedItemMatchingEvent(item.submenu, aEvent)) {
++              VisibleItemMatchingEvent(item.submenu, aEvent, aMatches)) {
+         return match;
+       }
+-    } else if (item.userKeyEquivalent.length > 0 &&
+-               EventMatchesKeyEquivalent(aEvent, item)) {
++    } else if (aMatches(aEvent, item)) {
+       return item;
+     }
+   }
+@@ -1369,7 +1397,8 @@ - (BOOL)performKeyEquivalent:(NSEvent*)aEvent {
+     return [super performKeyEquivalent:aEvent];
+   }
+ 
+-  if (NSMenuItem* item = UserAssignedItemMatchingEvent(self, aEvent)) {
++  if (NSMenuItem* item =
++          VisibleItemMatchingEvent(self, aEvent, IsUserAssignedShortcut)) {
+     // AppKit consumes a key equivalent that matches a disabled item without
+     // running it.
+     if (item.enabled) {
+@@ -1379,6 +1408,12 @@ - (BOOL)performKeyEquivalent:(NSEvent*)aEvent {
+     return YES;
+   }
+ 
++  // The assigned shortcut replaces the built-in one, so the built-in shortcut
++  // does nothing.
++  if (VisibleItemMatchingEvent(self, aEvent, IsReplacedInternalShortcut)) {
++    return YES;
++  }
++
+   // Return NO so that the key window handles the event via NSView's
+   // "keyDown:".
+   return NO;
+diff --git a/widget/cocoa/nsMenuItemIconX.h b/widget/cocoa/nsMenuItemIconX.h
+index a6b279362b..e375cf996f 100644
+--- a/widget/cocoa/nsMenuItemIconX.h
++++ b/widget/cocoa/nsMenuItemIconX.h
+@@ -42,8 +42,12 @@ class nsMenuItemIconX final : public mozilla::widget::IconLoader::Listener {
+   // GetIconImage() will return nil. If it does have an icon, GetIconImage()
+   // will return a transparent placeholder icon during the load and the actual
+   // icon when the load is completed.
++  // While macOS opens menus without showing them, the load is deferred instead
++  // and HasDeferredLoad() returns true until SetupIcon is called again.
+   void SetupIcon(nsIContent* aContent);
+ 
++  bool HasDeferredLoad() const { return mHasDeferredLoad; }
++
+   // Implements this method for mozilla::widget::IconLoader::Listener.
+   // Called once the icon load is complete.
+   nsresult OnComplete(imgIContainer* aImage) override;
+@@ -61,6 +65,7 @@ class nsMenuItemIconX final : public mozilla::widget::IconLoader::Listener {
+   mozilla::WeakPtr<nsPresContext> mPresContext;
+   NSImage* mIconImage = nil;  // [strong]
+   RefPtr<mozilla::widget::IconLoader> mIconLoader;
++  bool mHasDeferredLoad = false;
+ };
+ 
+ #endif  // nsMenuItemIconX_h_
+diff --git a/widget/cocoa/nsMenuItemIconX.mm b/widget/cocoa/nsMenuItemIconX.mm
+index 9e31a6049b..9d861eb60f 100644
+--- a/widget/cocoa/nsMenuItemIconX.mm
++++ b/widget/cocoa/nsMenuItemIconX.mm
+@@ -18,6 +18,7 @@
+ #include "nsIContent.h"
+ #include "nsIContentPolicy.h"
+ #include "nsMenuItemX.h"
++#include "nsMenuX.h"
+ #include "nsNameSpaceManager.h"
+ #include "nsObjCExceptions.h"
+ 
+@@ -46,6 +47,11 @@
+ void nsMenuItemIconX::SetupIcon(nsIContent* aContent) {
+   NS_OBJC_BEGIN_TRY_ABORT_BLOCK;
+ 
++  mHasDeferredLoad = nsMenuX::sSimulatedOpeningLevel > 0;
++  if (mHasDeferredLoad) {
++    return;
++  }
++
+   bool shouldHaveIcon = StartIconLoad(aContent);
+   if (!shouldHaveIcon) {
+     // There is no icon for this menu item, as an error occurred while loading
+diff --git a/widget/cocoa/nsMenuItemX.h b/widget/cocoa/nsMenuItemX.h
+index 49883fb512..d6db9b3399 100644
+--- a/widget/cocoa/nsMenuItemX.h
++++ b/widget/cocoa/nsMenuItemX.h
+@@ -75,6 +75,7 @@ class nsMenuItemX final : public nsChangeObserver,
+   nsresult DispatchDOMEvent(const nsString& eventName,
+                             bool* preventDefaultCalled);
+   void SetupIcon();
++  bool HasDeferredIconLoad() const { return mIcon->HasDeferredLoad(); }
+   nsMenuX* ParentMenu() { return mMenuParent; }
+   nsIContent* Content() { return mContent; }
+   NSMenuItem* NativeNSMenuItem() { return mNativeMenuItem; }
+@@ -84,6 +85,19 @@ class nsMenuItemX final : public nsChangeObserver,
+   // once the native item is in a menu, so this runs after insertion.
+   void CopyUserKeyEquivalentToKeyElement();
+ 
++  // The shortcut the item has from its key element, underneath a shortcut the
++  // user assigned in System Settings.
++  NSString* BuiltInKeyEquivalent() { return mBuiltInKeyEquivalent; }
++  NSEventModifierFlags BuiltInKeyEquivalentModifierMask() {
++    return mBuiltInKeyEquivalentModifierMask;
++  }
++
++  // Whether the item's shortcut is internal, so that its key element never
++  // runs the command itself. As in XULKeySetGlobalKeyListener, this is the
++  // internal attribute of the command element the key element points to, or
++  // of the key element when it has no command.
++  bool HasInternalShortcut();
++
+   void Dump(uint32_t aIndent) const;
+ 
+  protected:
+@@ -112,6 +126,8 @@ class nsMenuItemX final : public nsChangeObserver,
+   // The <key> element mContent's key attribute resolves to, observed so that
+   // edits to it reach the native menu item.
+   RefPtr<mozilla::dom::Element> mKeyElement;
++  NSString* mBuiltInKeyEquivalent = @"";  // [strong]
++  NSEventModifierFlags mBuiltInKeyEquivalentModifierMask = 0;
+   RefPtr<mozilla::dom::Element> mImageElement;
+   mozilla::UniquePtr<nsMenuItemIconX> mIcon;  // always non-null
+   bool mIsChecked = false;
+diff --git a/widget/cocoa/nsMenuItemX.mm b/widget/cocoa/nsMenuItemX.mm
+index e7c89d0d59..b9c4d23be9 100644
+--- a/widget/cocoa/nsMenuItemX.mm
++++ b/widget/cocoa/nsMenuItemX.mm
+@@ -192,6 +192,7 @@ static bool IsStandardEditMenuItem(nsIContent* aContent) {
+   // autorelease the native menu item so that anything else happening to this
+   // object happens before the native menu item actually dies
+   [mNativeMenuItem autorelease];
++  [mBuiltInKeyEquivalent release];
+ 
+   DetachFromGroupOwner();
+ 
+@@ -376,6 +377,10 @@ static bool IsStandardEditMenuItem(nsIContent* aContent) {
+     }
+   }
+ 
++  [mBuiltInKeyEquivalent release];
++  mBuiltInKeyEquivalent = [keyEquivalent copy];
++  mBuiltInKeyEquivalentModifierMask = macModifiers;
++
+   // Setting these posts NSMenuDidChangeItemNotification, so only touch what
+   // changed.
+   if (mNativeMenuItem.keyEquivalentModifierMask != macModifiers) {
+@@ -419,6 +424,24 @@ static bool IsStandardEditMenuItem(nsIContent* aContent) {
+   NS_OBJC_END_TRY_ABORT_BLOCK;
+ }
+ 
++bool nsMenuItemX::HasInternalShortcut() {
++  if (!mKeyElement) {
++    return false;
++  }
++  dom::Element* handlerElement = mKeyElement;
++  nsAutoString command;
++  mKeyElement->GetAttr(nsGkAtoms::command, command);
++  if (!command.IsEmpty()) {
++    dom::Document* document = mKeyElement->GetUncomposedDoc();
++    handlerElement = document ? document->GetElementById(command) : nullptr;
++    if (!handlerElement) {
++      return false;
++    }
++  }
++  return handlerElement->AttrValueIs(kNameSpaceID_None, nsGkAtoms::internal,
++                                     nsGkAtoms::_true, eCaseMatters);
++}
++
+ void nsMenuItemX::CopyUserKeyEquivalentToKeyElement() {
+   NS_OBJC_BEGIN_TRY_ABORT_BLOCK;
+ 
+diff --git a/widget/cocoa/nsMenuUtilsX.mm b/widget/cocoa/nsMenuUtilsX.mm
+index 653dadcbf3..5330aef655 100644
+--- a/widget/cocoa/nsMenuUtilsX.mm
++++ b/widget/cocoa/nsMenuUtilsX.mm
+@@ -245,7 +245,19 @@
+   }
+ 
+   NSFont* font = [NSFont menuFontOfSize:zoom * fontSize];
+-  NSDictionary* attrs = @{NSFontAttributeName : font};
++  NSMutableParagraphStyle* paragraphStyle =
++      [[[NSMutableParagraphStyle alloc] init] autorelease];
++  if (style->StyleVisibility()->mDirection == StyleDirection::Rtl) {
++    paragraphStyle.alignment = NSTextAlignmentRight;
++  } else {
++    paragraphStyle.alignment = NSTextAlignmentLeft;
++  }
++  paragraphStyle.lineBreakMode = NSLineBreakByTruncatingTail;
++
++  NSDictionary* attrs = @{
++    NSFontAttributeName : font,
++    NSParagraphStyleAttributeName : paragraphStyle
++  };
+ 
+   return [[[NSAttributedString alloc] initWithString:aLabel
+                                           attributes:attrs] autorelease];
+diff --git a/widget/cocoa/nsMenuX.h b/widget/cocoa/nsMenuX.h
+index 2790c1195c..a2e2797bfb 100644
+--- a/widget/cocoa/nsMenuX.h
++++ b/widget/cocoa/nsMenuX.h
+@@ -75,6 +75,10 @@ class nsMenuX final : public nsMenuParentX,
+   // unsafe to do while this is happening.
+   static int32_t sIndexingMenuLevel;
+ 
++  // If > 0, macOS is opening menus without showing them, for example to
++  // collect the app's menu items for Spotlight.
++  static int32_t sSimulatedOpeningLevel;
++
+   NS_DECL_CHANGEOBSERVER
+ 
+   // nsMenuItemIconX::Listener
+@@ -170,6 +174,7 @@ class nsMenuX final : public nsMenuParentX,
+ 
+   void SetRebuild(bool aMenuEvent);
+   void SetupIcon();
++  bool HasDeferredIconLoad() const { return mIcon->HasDeferredLoad(); }
+ 
+   // Calls nsMenuItemX::CopyUserKeyEquivalentToKeyElement on every item in this
+   // menu and its submenus.
+@@ -207,6 +212,9 @@ class nsMenuX final : public nsMenuParentX,
+   virtual ~nsMenuX();
+ 
+   void RebuildMenu();
++  // Starts the icon loads that were deferred while macOS opened this menu
++  // without showing it.
++  void LoadDeferredIcons();
+   nsresult RemoveAll();
+   void SetTitle();
+   void SetAttributedTitle();
+diff --git a/widget/cocoa/nsMenuX.mm b/widget/cocoa/nsMenuX.mm
+index 4b03691e8e..9629dd1347 100644
+--- a/widget/cocoa/nsMenuX.mm
++++ b/widget/cocoa/nsMenuX.mm
+@@ -9,6 +9,7 @@
+ 
+ #include "mozilla/EventDispatcher.h"
+ #include "mozilla/MouseEvents.h"
++#include "mozilla/ScopeExit.h"
+ #include "mozilla/dom/Document.h"
+ #include "mozilla/dom/ScriptSettings.h"
+ 
+@@ -64,6 +65,7 @@
+ static const size_t kMaxMenuNestingDepth = 20;
+ 
+ int32_t nsMenuX::sIndexingMenuLevel = 0;
++int32_t nsMenuX::sSimulatedOpeningLevel = 0;
+ 
+ // TODO: It is unclear whether this is still needed.
+ static void SwizzleDynamicIndexingMethods() {
+@@ -87,6 +89,11 @@ static void SwizzleDynamicIndexingMethods() {
+       SCTGRLIndexClass, @selector(indexMenuBarDynamically),
+       @selector(nsMenuX_SCTGRLIndex_indexMenuBarDynamically));
+ 
++  if ([NSMenu instancesRespondToSelector:@selector(_simulateOpening:)]) {
++    nsToolkit::SwizzleMethods([NSMenu class], @selector(_simulateOpening:),
++                              @selector(nsMenuX_NSMenu_simulateOpening:));
++  }
++
+   Class NSServicesMenuUpdaterClass =
+       ::NSClassFromString(@"_NSServicesMenuUpdater");
+   nsToolkit::SwizzleMethods(
+@@ -498,6 +505,10 @@ static void SwizzleDynamicIndexingMethods() {
+     RebuildMenu();
+   }
+ 
++  if (sSimulatedOpeningLevel == 0) {
++    LoadDeferredIcons();
++  }
++
+   // Fire the popupshown event in MenuOpenedAsync.
+   // MenuOpened() is called during menuWillOpen, and if cancelTracking is called
+   // now, menuDidClose will not be called. The runnable object must not hold a
+@@ -1255,6 +1266,22 @@ WidgetMouseEvent event(true, eXULPopupShowing, nullptr,
+   }
+ }
+ 
++void nsMenuX::LoadDeferredIcons() {
++  for (auto& child : mMenuChildren) {
++    child.match(
++        [](const RefPtr<nsMenuX>& aMenu) {
++          if (aMenu->HasDeferredIconLoad()) {
++            aMenu->SetupIcon();
++          }
++        },
++        [](const RefPtr<nsMenuItemX>& aMenuItem) {
++          if (aMenuItem->HasDeferredIconLoad()) {
++            aMenuItem->SetupIcon();
++          }
++        });
++  }
++}
++
+ void nsMenuX::SetupIcon() {
+   mIcon->SetupIcon(mContent);
+   mNativeMenuItem.image = mIcon->GetIconImage();
+@@ -1539,6 +1566,11 @@ @interface NSMenu (MethodSwizzling)
+ + (void)nsMenuX_NSMenu_addItem:(NSMenuItem*)aItem toTable:(NSMapTable*)aTable;
+ + (void)nsMenuX_NSMenu_removeItem:(NSMenuItem*)aItem
+                         fromTable:(NSMapTable*)aTable;
++- (void)nsMenuX_NSMenu_simulateOpening:(NSUInteger)aOptions;
++@end
++
++@interface NSMenu (SimulatedOpening)
++- (void)_simulateOpening:(NSUInteger)aOptions;
+ @end
+ 
+ @implementation NSMenu (MethodSwizzling)
+@@ -1561,6 +1593,13 @@ + (void)nsMenuX_NSMenu_addItem:(NSMenuItem*)aItem toTable:(NSMapTable*)aTable {
+   [self nsMenuX_NSMenu_addItem:aItem toTable:aTable];
+ }
+ 
++- (void)nsMenuX_NSMenu_simulateOpening:(NSUInteger)aOptions {
++  ++nsMenuX::sSimulatedOpeningLevel;
++  auto decrement =
++      mozilla::MakeScopeExit([] { --nsMenuX::sSimulatedOpeningLevel; });
++  [self nsMenuX_NSMenu_simulateOpening:aOptions];
++}
++
+ + (void)nsMenuX_NSMenu_removeItem:(NSMenuItem*)aItem
+                         fromTable:(NSMapTable*)aTable {
+   [self nsMenuX_NSMenu_removeItem:aItem fromTable:aTable];

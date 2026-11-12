@@ -377,6 +377,7 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
         window.title = title.isEmpty ? "GeckoView Browser" : title
     }
     func onLinkHover(session: GeckoSession, url: String?) {
+        if env["GV_LOG_EVENTS"] != nil { print("[browser] onLinkHover \(url ?? "nil")") }
         status.stringValue = " \(url ?? "") "
         status.isHidden = url == nil
     }

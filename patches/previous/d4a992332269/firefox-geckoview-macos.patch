@@ -1,0 +1,4298 @@
+diff --git a/build/moz.configure/toolchain.configure b/build/moz.configure/toolchain.configure
+index 761e2e7693..b0ddaf00dd 100644
+--- a/build/moz.configure/toolchain.configure
++++ b/build/moz.configure/toolchain.configure
+@@ -1945,7 +1945,10 @@ def select_linker_tmpl(host_or_target):
+             # ensure consistent output.
+             env["LC_ALL"] = "C"
+             retcode, stdout, stderr = get_cmd_output(*cmd, env=env)
+-            if retcode == 1 and "Logging ld64 options" in stderr:
++            if retcode == 1 and (
++                "Logging ld64 options" in stderr
++                or "ld: unknown options: --version" in stderr
++            ):
+                 kind = "ld64"
+ 
+             elif retcode != 0:
+diff --git a/dom/push/components.conf b/dom/push/components.conf
+index c4338a4a8b..d9be46c2fa 100644
+--- a/dom/push/components.conf
++++ b/dom/push/components.conf
+@@ -20,7 +20,7 @@ Classes = [
+     },
+ ]
+ 
+-if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit'):
++if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit') and buildconfig.substs['MOZ_BUILD_APP'] != 'mobile/macos':
+     Classes += [
+         {
+             'cid': '{daaa8d73-677e-4233-8acd-2c404bd01658}',
+diff --git a/mobile/shared/actors/ContentDelegateChild.sys.mjs b/mobile/shared/actors/ContentDelegateChild.sys.mjs
+index 2bf88b9e9e..8388c178ae 100644
+--- a/mobile/shared/actors/ContentDelegateChild.sys.mjs
++++ b/mobile/shared/actors/ContentDelegateChild.sys.mjs
+@@ -246,6 +246,15 @@ export class ContentDelegateChild extends GeckoViewActorChild {
+         });
+         break;
+       }
++      case "mouseover": {
++        // macOS: report the link under the pointer (empty when none) for a status bar.
++        const link = aEvent.target?.closest?.("a[href], area[href]")?.href ?? "";
++        if (link !== this._hoverLink) {
++          this._hoverLink = link;
++          this.sendAsyncMessage("GeckoView:LinkHover", link);
++        }
++        break;
++      }
+       case "MozFirstContentfulPaint": {
+         this.sendAsyncMessage("GeckoView:FirstContentfulPaint");
+         break;
+diff --git a/mobile/shared/actors/ContentDelegateParent.sys.mjs b/mobile/shared/actors/ContentDelegateParent.sys.mjs
+index 0b34e15074..409d27af35 100644
+--- a/mobile/shared/actors/ContentDelegateParent.sys.mjs
++++ b/mobile/shared/actors/ContentDelegateParent.sys.mjs
+@@ -44,6 +44,12 @@ export class ContentDelegateParent extends GeckoViewActorParent {
+         );
+       }
+ 
++      case "GeckoView:LinkHover": {
++        return this.eventDispatcher.sendRequest("GeckoView:LinkHover", {
++          uri: aMsg.data,
++        });
++      }
++
+       case "GeckoView:WebAppManifest": {
+         return this.eventDispatcher.sendRequest("GeckoView:WebAppManifest", {
+           manifest: aMsg.data,
+diff --git a/mobile/shared/chrome/geckoview/geckoview.js b/mobile/shared/chrome/geckoview/geckoview.js
+index 8cd517c0b3..4236f77de1 100644
+--- a/mobile/shared/chrome/geckoview/geckoview.js
++++ b/mobile/shared/chrome/geckoview/geckoview.js
+@@ -515,6 +515,7 @@ function startup() {
+                 MozFirstContentfulPaint: {},
+                 MozPaintStatusReset: {},
+                 contextmenu: { mozSystemGroup: true },
++                mouseover: { mozSystemGroup: true },
+               },
+             },
+             allFrames: true,
+diff --git a/services/settings/dumps/gen_last_modified.py b/services/settings/dumps/gen_last_modified.py
+index d16eaa01e3..9f011d130f 100644
+--- a/services/settings/dumps/gen_last_modified.py
++++ b/services/settings/dumps/gen_last_modified.py
+@@ -53,6 +53,7 @@ def main(output):
+         "browser",
+         "mobile/android",
+         "mobile/ios",
++        "mobile/macos",
+         "comm/mail",
+         "comm/suite",
+     ), (
+@@ -65,7 +66,7 @@ def main(output):
+         dumps_locations += ["services/settings/dumps/"]
+     elif buildconfig.substs["MOZ_BUILD_APP"] == "mobile/android":
+         dumps_locations += ["services/settings/dumps/"]
+-    elif buildconfig.substs["MOZ_BUILD_APP"] == "mobile/ios":
++    elif buildconfig.substs["MOZ_BUILD_APP"] in ("mobile/ios", "mobile/macos"):
+         dumps_locations += ["services/settings/dumps/"]
+     elif buildconfig.substs["MOZ_BUILD_APP"] == "comm/mail":
+         dumps_locations += ["services/settings/dumps/"]
+diff --git a/toolkit/components/passwordmgr/components.conf b/toolkit/components/passwordmgr/components.conf
+index 8768ff6629..ee7156f15b 100644
+--- a/toolkit/components/passwordmgr/components.conf
++++ b/toolkit/components/passwordmgr/components.conf
+@@ -43,7 +43,7 @@ Classes = [
+     },
+ ]
+ 
+-if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit'):
++if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit') and buildconfig.substs['MOZ_BUILD_APP'] != 'mobile/macos':
+      Classes += [
+         {
+             'cid': '{c47ff942-9678-44a5-bc9b-05e0d676c79c}',
+diff --git a/toolkit/components/prompts/src/components.conf b/toolkit/components/prompts/src/components.conf
+index 3b7548fa36..c1bc1c9d71 100644
+--- a/toolkit/components/prompts/src/components.conf
++++ b/toolkit/components/prompts/src/components.conf
+@@ -12,7 +12,7 @@ Classes = [
+     },
+ ]
+ 
+-if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit'):
++if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit') and buildconfig.substs['MOZ_BUILD_APP'] != 'mobile/macos':
+     Classes += [
+         {
+             'js_name': 'prompt',
+diff --git a/toolkit/components/startup/nsAppStartup.cpp b/toolkit/components/startup/nsAppStartup.cpp
+index 7d1c1f902a..3d91a8afcc 100644
+--- a/toolkit/components/startup/nsAppStartup.cpp
++++ b/toolkit/components/startup/nsAppStartup.cpp
+@@ -294,6 +294,12 @@ nsAppStartup::Run(void) {
+   // quit, don't bother running the event loop which would probably leave us
+   // with a zombie process.
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (!mShuttingDown && mConsiderQuitStopper == 0) {
++    EnterLastWindowClosingSurvivalArea();
++  }
++#endif
++
+   if (!mShuttingDown && mConsiderQuitStopper != 0) {
+ #ifdef XP_MACOSX
+     EnterLastWindowClosingSurvivalArea();
+diff --git a/toolkit/library/libxul.symbols b/toolkit/library/libxul.symbols
+index e63e3e7442..0d64234b70 100644
+--- a/toolkit/library/libxul.symbols
++++ b/toolkit/library/libxul.symbols
+@@ -5,6 +5,11 @@ MainProcessInit
+ ChildProcessInit
+ GeckoViewOpenWindow
+ #endif
++#ifdef MOZ_GECKOVIEW_MACOS
++GeckoViewSetRuntime
++GeckoViewOpenWindow
++MainProcessInit
++#endif
+ #ifdef ANDROID
+ *ffi*
+ FT*
+diff --git a/widget/cocoa/components.conf b/widget/cocoa/components.conf
+index 8172d12075..dbe110f907 100644
+--- a/widget/cocoa/components.conf
++++ b/widget/cocoa/components.conf
+@@ -170,3 +170,25 @@ Classes = [
+         'processes': ProcessSelector.MAIN_PROCESS_ONLY,
+     },
+ ]
++
++if buildconfig.substs['MOZ_BUILD_APP'] == 'mobile/macos':
++    GeckoViewProvided = (
++        '@mozilla.org/parent/filepicker;1',
++        '@mozilla.org/parent/colorpicker;1',
++    )
++    Classes = [
++        c for c in Classes
++        if not set(c['contract_ids']) & set(GeckoViewProvided)
++    ]
++
++if buildconfig.substs['MOZ_BUILD_APP'] == 'mobile/macos':
++    Classes += [
++        {
++            'js_name': 'geckoviewBridge',
++            'cid': '{4a1d7f3c-2b0e-4c55-9d5e-6b7a1c2e8f90}',
++            'contract_ids': ['@mozilla.org/cocoa/geckoview-bridge;1'],
++            'interfaces': ['nsIGeckoViewBridge'],
++            'type': 'nsCocoaGeckoViewBridge',
++            'headers': ['/widget/cocoa/geckoview/CocoaBridge.h'],
++        },
++    ]
+diff --git a/widget/cocoa/moz.build b/widget/cocoa/moz.build
+index ffb56bbb41..0edf09905b 100644
+--- a/widget/cocoa/moz.build
++++ b/widget/cocoa/moz.build
+@@ -246,3 +246,6 @@ SOURCE_HEADERS += [
+     "VibrancyManager.h",
+     "ViewRegion.h",
+ ]
++
++if CONFIG["MOZ_BUILD_APP"] == "mobile/macos":
++    DIRS += ["geckoview"]
+diff --git a/widget/cocoa/nsAppShell.mm b/widget/cocoa/nsAppShell.mm
+index 13ceec440e..ec342f1b37 100644
+--- a/widget/cocoa/nsAppShell.mm
++++ b/widget/cocoa/nsAppShell.mm
+@@ -558,7 +558,14 @@ void RunLoopObserverCallback(CFRunLoopObserverRef aObserver,
+   if (isNSApplicationProcessType && !gAppShellMethodsSwizzled) {
+     // We should only replace the original terminate: method if we're not
+     // running in a Cocoa embedder. See bug 604901.
++#ifdef MOZ_GECKOVIEW_MACOS
++    // The host app quits through the native -[NSApplication terminate:], which
++    // calls the delegate's applicationShouldTerminate: and so starts Gecko's
++    // shutdown. The replacement below skips that.
++    if (false) {
++#else
+     if (!mRunningCocoaEmbedded) {
++#endif
+       nsToolkit::SwizzleMethods([NSApplication class], @selector(terminate:),
+                                 @selector(nsAppShell_NSApplication_terminate:));
+     }
+diff --git a/widget/cocoa/nsCocoaWindow.h b/widget/cocoa/nsCocoaWindow.h
+index fb8d92c59f..fd9f5b02cd 100644
+--- a/widget/cocoa/nsCocoaWindow.h
++++ b/widget/cocoa/nsCocoaWindow.h
+@@ -512,6 +512,11 @@ class nsCocoaWindow final : public nsIWidget {
+   void CocoaWindowWillEnterFullscreen(bool aFullscreen);
+   void CocoaWindowDidEnterFullscreen(bool aFullscreen);
+   void CocoaWindowDidResize();
++#ifdef MOZ_GECKOVIEW_MACOS
++  // The host NSWindow showing our content view, or nil if not embedded/attached.
++  NSWindow* EmbeddedHostWindow() const;
++  void EmbeddedViewMovedToWindow();
++#endif
+   void SaveRestoredBounds();
+   void CocoaSendToplevelActivateEvents();
+   void CocoaSendToplevelDeactivateEvents();
+@@ -575,6 +580,14 @@ class nsCocoaWindow final : public nsIWidget {
+       nullptr;  // our delegate for processing window msgs [STRONG]
+   RefPtr<nsMenuBarX> mMenuBar;
+   ChildView* mChildView = nullptr;  // Cocoa content view, [STRONG]
++#ifdef MOZ_GECKOVIEW_MACOS
++  // Content view is hosted by an embedder; mWindow is only a holder.
++  bool mIsEmbedded = false;
++  id mEmbeddedFrameObserver = nil;
++  bool mSyncingEmbeddedSize = false;
++  void SyncEmbeddedSize();
++  NSRect EmbeddedScreenRect() const;
++#endif
+ #ifdef ACCESSIBILITY
+   // weak ref to this childview's associated mozAccessible for speed reasons
+   // (we get queried for it *a lot* but don't want to own it)
+diff --git a/widget/cocoa/nsCocoaWindow.mm b/widget/cocoa/nsCocoaWindow.mm
+index a12d7ac381..0134be0bfb 100644
+--- a/widget/cocoa/nsCocoaWindow.mm
++++ b/widget/cocoa/nsCocoaWindow.mm
+@@ -4,6 +4,10 @@
+ 
+ #include "nsCocoaWindow.h"
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++#  include "mozilla/widget/GeckoViewEmbedding.h"
++#endif
++
+ #include "CocoaCompositorWidget.h"
+ #include "GLContextCGL.h"
+ #include "MOZDynamicCursor.h"
+@@ -3770,9 +3774,62 @@ WidgetMouseEvent geckoEvent(true, eMouseActivate, mGeckoChild,
+ 
+ // We must always call through to our superclass, even when mGeckoChild is
+ // nil -- otherwise the keyboard focus can end up in the wrong NSView.
++- (void)viewDidMoveToWindow {
++  [super viewDidMoveToWindow];
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mGeckoChild) {
++    mGeckoChild->EmbeddedViewMovedToWindow();
++  }
++#endif
++}
++
++#ifdef MOZ_GECKOVIEW_MACOS
++// The window-level tracking area belongs to Gecko's hidden holder window, so a
++// view embedded in a host window needs its own for hover and cursor updates.
++- (void)updateTrackingAreas {
++  [super updateTrackingAreas];
++  if (!mGeckoChild || !mGeckoChild->EmbeddedHostWindow()) {
++    return;
++  }
++  for (NSTrackingArea* area in self.trackingAreas) {
++    if (area.owner == self) {
++      return;
++    }
++  }
++  const NSTrackingAreaOptions options =
++      NSTrackingMouseEnteredAndExited | NSTrackingMouseMoved |
++      NSTrackingActiveAlways | NSTrackingInVisibleRect;
++  NSTrackingArea* area = [[NSTrackingArea alloc] initWithRect:self.bounds
++                                                      options:options
++                                                        owner:self
++                                                     userInfo:nil];
++  [self addTrackingArea:area];
++  [area release];
++}
++
++- (void)mouseEntered:(NSEvent*)aEvent {
++  ChildViewMouseTracker::MouseEnteredWindow(aEvent);
++}
++
++- (void)mouseExited:(NSEvent*)aEvent {
++  ChildViewMouseTracker::MouseExitedWindow(aEvent);
++}
++
++- (void)mouseMoved:(NSEvent*)aEvent {
++  ChildViewMouseTracker::MouseMoved(aEvent);
++}
++#endif
++
+ - (BOOL)becomeFirstResponder {
+   NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  // In a host window nothing else reports that Gecko's view now has the focus
++  // inside an already-key window.
++  if (mGeckoChild && mGeckoChild->EmbeddedHostWindow().isKeyWindow) {
++    [self viewsWindowDidBecomeKey];
++  }
++#endif
+   return [super becomeFirstResponder];
+ 
+   NS_OBJC_END_TRY_BLOCK_RETURN(YES);
+@@ -5090,6 +5147,14 @@ - (BOOL)wantsBestResolutionOpenGLSurface {
+ nsCocoaWindow::~nsCocoaWindow() {
+   NS_OBJC_BEGIN_TRY_IGNORE_BLOCK;
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mEmbeddedFrameObserver) {
++    [[NSNotificationCenter defaultCenter]
++        removeObserver:mEmbeddedFrameObserver];
++    mEmbeddedFrameObserver = nil;
++  }
++#endif
++
+   RemoveAllChildren();
+   if (mWindow && mWindowMadeHere) {
+     CancelAllTransitions();
+@@ -5194,6 +5259,21 @@ DesktopToLayoutDeviceScale ParentBackingScaleFactor(nsIWidget* aParent) {
+ 
+   [mWindow makeFirstResponder:mChildView];
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  mIsEmbedded = mozilla::widget::gCreateEmbeddedWindows &&
++                mWindowType == WindowType::TopLevel;
++  if (mIsEmbedded) {
++    mChildView.postsFrameChangedNotifications = YES;
++    mEmbeddedFrameObserver = [[NSNotificationCenter defaultCenter]
++        addObserverForName:NSViewFrameDidChangeNotification
++                    object:mChildView
++                     queue:nil
++                usingBlock:^(NSNotification*) {
++                  SyncEmbeddedSize();
++                }];
++  }
++#endif
++
+   return NS_OK;
+ 
+   NS_OBJC_END_TRY_BLOCK_RETURN(NS_ERROR_FAILURE);
+@@ -5663,6 +5743,14 @@ static void SyncPopoverBounds(NSPopover* aPopover,
+   }
+ 
+   mWindow.isBeingShown = aState;
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mIsEmbedded) {
++    // isBeingShown is left set so IsVisible() holds; the holder window is
++    // never ordered front.
++    mWasShown = mWasShown || aState;
++    return;
++  }
++#endif
+   // isBeingShown is a transient flag that must be cleared on every exit path.
+   // If it stays set, isVisibleOrBeingShown gets stuck reporting true, which
+   // makes IsVisible() lie and causes the early-return guard above to refuse a
+@@ -6925,6 +7013,13 @@ static bool AlwaysUsesNativeFullScreen() {
+     return;
+   }
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mIsEmbedded && mChildView.superview &&
++      mChildView.superview != mWindow.contentView) {
++    return;
++  }
++#endif
++
+   // We are able to resize a window outside of any aspect ratio contraints
+   // applied to it, but in order to "update" the aspect ratio contraint to the
+   // new window dimensions, we must re-lock the aspect ratio.
+@@ -6999,6 +7094,11 @@ static bool AlwaysUsesNativeFullScreen() {
+   if (!mWindow) {
+     return NSZeroRect;
+   }
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (EmbeddedHostWindow()) {
++    return EmbeddedScreenRect();
++  }
++#endif
+   return [mWindow childViewRectForFrameRect:mWindow.frame];
+ }
+ 
+@@ -7014,6 +7114,11 @@ static bool AlwaysUsesNativeFullScreen() {
+ 
+ void nsCocoaWindow::UpdateBounds() {
+   NSRect frame = mWindow ? mWindow.frame : NSZeroRect;
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (EmbeddedHostWindow()) {
++    frame = EmbeddedScreenRect();
++  }
++#endif
+   mBounds =
+       nsCocoaUtils::CocoaRectToGeckoRectDevPix(frame, BackingScaleFactor());
+ }
+@@ -7021,6 +7126,13 @@ static bool AlwaysUsesNativeFullScreen() {
+ LayoutDeviceIntRect nsCocoaWindow::GetScreenBounds() {
+   NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (EmbeddedHostWindow()) {
++    UpdateBounds();
++    return mBounds;
++  }
++#endif
++
+ #ifdef DEBUG
+   LayoutDeviceIntRect r = nsCocoaUtils::CocoaRectToGeckoRectDevPix(
+       mWindow.frame, BackingScaleFactor());
+@@ -7047,6 +7159,11 @@ static bool AlwaysUsesNativeFullScreen() {
+ double nsCocoaWindow::GetDefaultScaleInternal() { return BackingScaleFactor(); }
+ 
+ CGFloat nsCocoaWindow::ComputeBackingScaleFactor() const {
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (NSWindow* host = EmbeddedHostWindow(); host) {
++    return nsCocoaUtils::GetBackingScaleFactor(host);
++  }
++#endif
+   if (nsIWidget* parent = GetParent()) {
+     return parent->GetDesktopToDeviceScale().scale;
+   }
+@@ -7305,6 +7422,11 @@ static bool IsOcclusionTrackingDisabledByEnv() {
+                            !keyOrMainNonFullscreen &&
+                            !(mHasStartedNativeFullscreen ||
+                              mIsWaitingForFullscreenVisibility || isVisible);
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mIsEmbedded) {
++    newOcclusionState = false;
++  }
++#endif
+ 
+   // Don't dispatch if the new occlustion state is the same as the current
+   // state.
+@@ -7879,6 +8001,48 @@ - (NSRect)windowWillUseStandardFrame:(NSWindow*)window
+   }
+ }
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++NSWindow* nsCocoaWindow::EmbeddedHostWindow() const {
++  NSWindow* host = mChildView.window;
++  return mIsEmbedded && host && host != mWindow ? host : nil;
++}
++
++NSRect nsCocoaWindow::EmbeddedScreenRect() const {
++  NSWindow* host = EmbeddedHostWindow();
++  return [host convertRectToScreen:[mChildView convertRect:mChildView.bounds
++                                                    toView:nil]];
++}
++
++void nsCocoaWindow::EmbeddedViewMovedToWindow() {
++  NSWindow* host = EmbeddedHostWindow();
++  if (!host) {
++    return;
++  }
++  // Lets Gecko follow the host window's key state.
++  [WindowDataMap.sharedWindowDataMap ensureDataForWindow:host];
++  BackingScaleFactorChanged();
++  SyncEmbeddedSize();
++  if (host.isKeyWindow) {
++    [mChildView viewsWindowDidBecomeKey];
++  }
++}
++
++void nsCocoaWindow::SyncEmbeddedSize() {
++  if (!mWindow || !mChildView) {
++    return;
++  }
++  NSSize size = mChildView.frame.size;
++  if (mSyncingEmbeddedSize || size.width < 1 || size.height < 1 ||
++      NSEqualSizes(size, mWindow.contentLayoutRect.size)) {
++    return;
++  }
++  mSyncingEmbeddedSize = true;
++  [mWindow setContentSize:size];
++  CocoaWindowDidResize();
++  mSyncingEmbeddedSize = false;
++}
++#endif
++
+ void nsCocoaWindow::CocoaWindowDidResize() {
+   // It's important to update our bounds before we trigger any listeners. This
+   // ensures that our bounds are correct when GetScreenBounds is called.
+diff --git a/widget/cocoa/nsMenuBarX.mm b/widget/cocoa/nsMenuBarX.mm
+index 95ebf87586..6a95a94c48 100644
+--- a/widget/cocoa/nsMenuBarX.mm
++++ b/widget/cocoa/nsMenuBarX.mm
+@@ -28,7 +28,9 @@
+ #include "mozilla/dom/Document.h"
+ #include "nsIAppStartup.h"
+ #include "nsIContent.h"
+-#include "nsIShellService.h"
++#ifdef MOZ_BUILD_APP_IS_BROWSER
++#  include "nsIShellService.h"
++#endif
+ #include "nsIStringBundle.h"
+ #include "nsToolkitCompsCID.h"
+ 
+@@ -248,6 +250,7 @@ - (void)menuDidClose:(NSMenu*)menu {
+         [[ApplicationMenuDelegate alloc] initWithApplicationMenu:this];
+   }
+   sApplicationMenu.delegate = mApplicationMenuDelegate;
++#ifndef MOZ_GECKOVIEW_MACOS
+   NSMenuItem* quitMenuItem =
+       [[[GeckoNSMenuItem alloc] initWithTitle:labelStr
+                                        action:@selector(menuItemHit:)
+@@ -255,6 +258,7 @@ - (void)menuDidClose:(NSMenu*)menu {
+   quitMenuItem.target = nsMenuBarX::sNativeEventTarget;
+   quitMenuItem.tag = eCommand_ID_Quit;
+   [sApplicationMenu addItem:quitMenuItem];
++#endif  // the embedding app owns its Quit item
+   sApplicationMenuIsFallback = YES;
+ 
+   NS_OBJC_END_TRY_ABORT_BLOCK;
+@@ -1208,6 +1212,7 @@ developers need only add each node with a label and a key equivalent (if
+       [sApplicationMenu addItem:[NSMenuItem separatorItem]];
+     }
+ 
++#ifndef MOZ_GECKOVIEW_MACOS
+     // Add quit menu item
+     itemBeingAdded = CreateNativeAppMenuItem(
+         aMenu, u"menu_FileQuitItem"_ns, @selector(menuItemHit:),
+@@ -1227,6 +1232,7 @@ developers need only add each node with a label and a key equivalent (if
+       defaultQuitItem.tag = eCommand_ID_Quit;
+       [sApplicationMenu addItem:defaultQuitItem];
+     }
++#endif  // the embedding app owns its Quit item
+   }
+ 
+   NS_OBJC_END_TRY_ABORT_BLOCK;
+diff --git a/widget/moz.build b/widget/moz.build
+index bde6bfdabe..c291495f2d 100644
+--- a/widget/moz.build
++++ b/widget/moz.build
+@@ -102,6 +102,18 @@ elif toolkit in ("android", "uikit"):
+         "EventDispatcherBase.cpp",
+     ]
+ 
++if CONFIG["MOZ_BUILD_APP"] == "mobile/macos":
++    XPIDL_SOURCES += [
++        "nsIGeckoViewBridge.idl",
++    ]
++
++    EXPORTS.mozilla.widget += [
++        "EventDispatcherBase.h",
++    ]
++    UNIFIED_SOURCES += [
++        "EventDispatcherBase.cpp",
++    ]
++
+ TEST_DIRS += ["tests", "tests/gtest"]
+ 
+ DIRS += ["headless"]
+diff --git a/mobile/macos/GeckoView/AllowOrDeny.swift b/mobile/macos/GeckoView/AllowOrDeny.swift
+new file mode 100644
+index 0000000000..54df3cc436
+--- /dev/null
++++ b/mobile/macos/GeckoView/AllowOrDeny.swift
+@@ -0,0 +1,9 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import GeckoViewSupport
++
++public enum AllowOrDeny {
++    case allow, deny
++}
+diff --git a/mobile/macos/GeckoView/CAPI.swift b/mobile/macos/GeckoView/CAPI.swift
+new file mode 100644
+index 0000000000..e4f9ac5f4b
+--- /dev/null
++++ b/mobile/macos/GeckoView/CAPI.swift
+@@ -0,0 +1,158 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++// C ABI (include/gecko_view.h) implemented over the Swift API.
++
++import AppKit
++import GeckoViewSupport
++
++private final class CSession: ProgressDelegate, NavigationDelegate {
++    let session = GeckoSession()
++    var callbacks = gv_session_callbacks()
++    var window: NSWindow?
++    var view: GeckoView?
++
++    init() {
++        session.progressDelegate = self
++        session.navigationDelegate = self
++    }
++
++    var handle: OpaquePointer { OpaquePointer(Unmanaged.passUnretained(self).toOpaque()) }
++
++    func onPageStart(session: GeckoSession, url: String) {
++        url.withCString { callbacks.on_page_start?(handle, $0, callbacks.user_data) }
++    }
++    func onPageStop(session: GeckoSession, success: Bool) {
++        callbacks.on_page_stop?(handle, success, callbacks.user_data)
++    }
++    func onProgressChange(session: GeckoSession, progress: Int) {
++        callbacks.on_progress?(handle, Int32(progress), callbacks.user_data)
++    }
++    func onLocationChange(session: GeckoSession, url: String?, permissions: [ContentPermission]) {
++        (url ?? "").withCString { callbacks.on_location_change?(handle, $0, callbacks.user_data) }
++    }
++    func onCanGoBack(session: GeckoSession, canGoBack: Bool) {
++        callbacks.on_can_go_back?(handle, canGoBack, callbacks.user_data)
++    }
++    func onCanGoForward(session: GeckoSession, canGoForward: Bool) {
++        callbacks.on_can_go_forward?(handle, canGoForward, callbacks.user_data)
++    }
++}
++
++private func box(_ p: OpaquePointer?) -> CSession? {
++    p.map { Unmanaged<CSession>.fromOpaque(UnsafeRawPointer($0)).takeUnretainedValue() }
++}
++
++@_cdecl("gv_run")
++public func gv_run(
++    _ argc: Int32, _ argv: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>?,
++    _ ready: (@convention(c) (UnsafeMutableRawPointer?) -> Void)?, _ userData: UnsafeMutableRawPointer?
++) -> Int32 {
++    guard let argv else { return 1 }
++    GeckoRuntime.onReady = { ready?(userData) }
++    GeckoRuntime.main(argc: argc, argv: argv)
++    return 0
++}
++
++@_cdecl("gv_session_create")
++public func gv_session_create() -> OpaquePointer {
++    OpaquePointer(Unmanaged.passRetained(CSession()).toOpaque())
++}
++
++@_cdecl("gv_session_destroy")
++public func gv_session_destroy(_ s: OpaquePointer?) {
++    guard let s, let c = box(s) else { return }
++    c.session.close()
++    c.window?.close()
++    Unmanaged<CSession>.fromOpaque(UnsafeRawPointer(s)).release()
++}
++
++@_cdecl("gv_session_set_callbacks")
++public func gv_session_set_callbacks(_ s: OpaquePointer?, _ cb: UnsafePointer<gv_session_callbacks>?) {
++    guard let c = box(s), let cb else { return }
++    // Copy only the prefix the caller knows about, so older callers keep working.
++    var copy = gv_session_callbacks()
++    memcpy(&copy, cb, min(cb.pointee.struct_size, MemoryLayout<gv_session_callbacks>.size))
++    c.callbacks = copy
++}
++
++@_cdecl("gv_session_use_default_prompts")
++public func gv_session_use_default_prompts(_ s: OpaquePointer?) {
++    MainActor.assumeIsolated { box(s)?.session.promptDelegate = DefaultPromptDelegate() }
++}
++
++@_cdecl("gv_session_open")
++public func gv_session_open(_ s: OpaquePointer?) -> Bool {
++    guard let c = box(s) else { return false }
++    if !c.session.isOpen() { c.session.open() }
++    return c.session.isOpen()
++}
++
++@_cdecl("gv_session_close")
++public func gv_session_close(_ s: OpaquePointer?) { box(s)?.session.close() }
++
++@_cdecl("gv_session_load_uri")
++public func gv_session_load_uri(_ s: OpaquePointer?, _ uri: UnsafePointer<CChar>?) {
++    if let uri { box(s)?.session.load(String(cString: uri)) }
++}
++
++@_cdecl("gv_session_reload")
++public func gv_session_reload(_ s: OpaquePointer?) { box(s)?.session.reload() }
++
++@_cdecl("gv_session_stop")
++public func gv_session_stop(_ s: OpaquePointer?) { box(s)?.session.stop() }
++
++@_cdecl("gv_session_go_back")
++public func gv_session_go_back(_ s: OpaquePointer?) { box(s)?.session.goBack() }
++
++@_cdecl("gv_session_go_forward")
++public func gv_session_go_forward(_ s: OpaquePointer?) { box(s)?.session.goForward() }
++
++@_cdecl("gv_session_set_active")
++public func gv_session_set_active(_ s: OpaquePointer?, _ active: Bool) { box(s)?.session.setActive(active) }
++
++@_cdecl("gv_session_view")
++public func gv_session_view(_ s: OpaquePointer?) -> UnsafeMutableRawPointer? {
++    guard let c = box(s), c.session.isOpen() else { return nil }
++    if c.view == nil {
++        let v = GeckoView(frame: .zero)
++        v.session = c.session
++        c.view = v
++    }
++    return c.view.map { Unmanaged.passUnretained($0).toOpaque() }
++}
++
++@_cdecl("gv_session_show_in_window")
++public func gv_session_show_in_window(_ s: OpaquePointer?, _ width: Int32, _ height: Int32, _ title: UnsafePointer<CChar>?) {
++    guard let c = box(s), let raw = gv_session_view(s) else { return }
++    let view = Unmanaged<GeckoView>.fromOpaque(raw).takeUnretainedValue()
++    let w = NSWindow(
++        contentRect: NSRect(x: 200, y: 200, width: Int(width), height: Int(height)),
++        styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
++    w.title = title.map { String(cString: $0) } ?? "GeckoView"
++    view.autoresizingMask = [.width, .height]
++    w.contentView = view
++    w.makeKeyAndOrderFront(nil)
++    c.window = w
++}
++
++@_cdecl("gv_main_after")
++public func gv_main_after(
++    _ seconds: Double, _ fn: (@convention(c) (UnsafeMutableRawPointer?) -> Void)?, _ userData: UnsafeMutableRawPointer?
++) {
++    guard let fn else { return }
++    nonisolated(unsafe) let ctx = userData
++    DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { fn(ctx) }
++}
++
++@_cdecl("gv_session_save_snapshot")
++public func gv_session_save_snapshot(_ s: OpaquePointer?, _ path: UnsafePointer<CChar>?) -> Bool {
++    guard let c = box(s), let path else { return false }
++    return c.session.saveSnapshot(to: URL(fileURLWithPath: String(cString: path)))
++}
++
++@_cdecl("gv_session_click")
++public func gv_session_click(_ s: OpaquePointer?, _ x: Double, _ y: Double) {
++    box(s)?.session.click(atX: x, y: y)
++}
+diff --git a/mobile/macos/GeckoView/ContentDelegate.swift b/mobile/macos/GeckoView/ContentDelegate.swift
+new file mode 100644
+index 0000000000..9054d1fe0c
+--- /dev/null
++++ b/mobile/macos/GeckoView/ContentDelegate.swift
+@@ -0,0 +1,302 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import GeckoViewSupport
++
++/// Element details for onContextMenu callbacks
++public struct ContextElement {
++    public enum ElementType {
++        case none, image, video, audio
++    }
++
++    /// The base URI of the element's document.
++    public let baseUri: String?
++
++    /// The absolute link URI (href) of the element.
++    public let linkUri: String?
++
++    /// The title text of the element.
++    public let title: String?
++
++    /// The alternative text (alt) for the element.
++    public let altText: String?
++
++    /// The type of the element. One of the  flags.
++    public let type: ElementType
++
++    /// The source URI (src) of the element. Set for (nested) media elements.
++    public let srcUri: String?
++
++    /// The text content of the element
++    public let textContent: String?
++}
++
++public enum SlowScriptResponse {
++    case halt, resume
++}
++
++public protocol ContentDelegate {
++    /// A page title was discovered in the content or updated after the content
++    /// loaded.
++    func onTitleChange(session: GeckoSession, title: String)
++
++    /// A preview image was discovered in the content after the content loaded.
++    func onPreviewImage(session: GeckoSession, previewImageUrl: String)
++
++    /// A page has requested focus. Note that window.focus() in content will not
++    /// result in this being called.
++    func onFocusRequest(session: GeckoSession)
++
++    /// A page has requested to close
++    func onCloseRequest(session: GeckoSession)
++
++    /// A page has entered or exited full screen mode.
++    ///
++    /// Typically the implementation would set the GeckoView to full screen when
++    /// the page is in full screen mode.
++    func onFullScreen(session: GeckoSession, fullScreen: Bool)
++
++    /// A viewport-filt was discovered in the content or updated after the
++    /// content.
++    ///
++    /// See https://drafts.csswg.org/css-round-display/#viewport-fit-descriptor
++    func onMetaViewportFitChange(session: GeckoSession, viewportFit: String)
++
++    /// Session is on a product url.
++    func onProductUrl(session: GeckoSession)
++
++    /// A user has initiated the context menu via long-press.
++    ///
++    /// This event is fired on links, (nested) images, and (nested) media
++    /// elements.
++    func onContextMenu(session: GeckoSession, screenX: Int, screenY: Int, element: ContextElement)
++
++    /// This is fired when there is a response that cannot be handled by Gecko
++    /// (e.g. a download).
++    // FIXME: Implement onExternalResponse & WebResponse
++    // func onExternalResponse(session: GeckoSession, response: WebResponse)
++
++    /// The content process hosting this GeckoSession has crashed.
++    ///
++    /// The GeckoSession is now closed and unusable. You may call `open` to
++    /// recover the session, but no state is preserved. Most applications will
++    /// want to call `load` or `restoreState` at this point.
++    func onCrash(session: GeckoSession)
++
++    /// The content process hosting this GeckoSession has been killed.
++    ///
++    /// The GeckoSession is now closed and unusable. You may call `open` to
++    /// recover the session, but no state is preserved. Most applications will
++    /// want to call `load` or `restoreState` at this point.
++    func onKill(session: GeckoSession)
++
++    /// Notification that the first content composition has occurred.
++    ///
++    /// This callback is invoked for the first content composite after either a
++    /// start or a restart of the compositor.
++    func onFirstComposite(session: GeckoSession)
++
++    /// Notification that the first content paint has occurred.
++    ///
++    /// This callback is invoked for the first content paint after a page has
++    /// been loaded, or after a `onPaintStatusReset` event. The
++    /// `onFirstComposite` will be called once the compositor has started
++    /// rendering.
++    ///
++    /// However, it is possible for the compositor to start rendering before
++    /// there is any content to render. `onFirstContentfulPaint` is called once
++    /// some content has been rendered.  It may be nothing more than the page
++    /// background color. It is not an indication that the whole page has been
++    /// rendered.
++    func onFirstContentfulPaint(session: GeckoSession)
++
++    /// Notification that the paint status has been reset.
++    ///
++    /// This callback is invoked whenever the painted content is no longer being
++    /// displayed.  This can occur in response to the session being paused.
++    /// After this has fired the compositor may continue rendering, but may not
++    /// render the page content. This callback can therefore be used in
++    /// conjunction with `onFirstContentfulPaint` to determine when there is
++    /// valid content being rendered.
++    func onPaintStatusReset(session: GeckoSession)
++
++    /// This is fired when the loaded document has a valid Web App Manifest
++    /// present.
++    ///
++    /// The various colors (theme_color, background_color, etc.) present in the
++    /// manifest have been transformed into #AARRGGBB format.
++    ///
++    /// See https://www.w3.org/TR/appmanifest/
++    func onWebAppManifest(session: GeckoSession, manifest: Any)
++
++    /// A script has exceeded its execution timeout value
++    ///
++    /// Returning `.halt` will halt the slow script, and `.resume` will pause
++    /// notifications for a period of time before resuming.
++    func onSlowScript(session: GeckoSession, scriptFileName: String) async -> SlowScriptResponse
++
++    /// The pointer moved onto a link (`url` is its address) or off it (`nil`).
++    func onLinkHover(session: GeckoSession, url: String?)
++
++    /// The app should display its dynamic toolbar, fully expanded to the height
++    /// that was previously specified via
++    /// `GeckoView.setDynamicToolbarMaxHeight`.
++    func onShowDynamicToolbar(session: GeckoSession)
++}
++
++// All methods on ContentDelegate are optional, provide default implementations.
++extension ContentDelegate {
++    public func onTitleChange(session: GeckoSession, title: String) {}
++    public func onPreviewImage(session: GeckoSession, previewImageUrl: String) {}
++    public func onFocusRequest(session: GeckoSession) {}
++    public func onCloseRequest(session: GeckoSession) {}
++    public func onFullScreen(session: GeckoSession, fullScreen: Bool) {}
++    public func onMetaViewportFitChange(session: GeckoSession, viewportFit: String) {}
++    public func onProductUrl(session: GeckoSession) {}
++    public func onContextMenu(session: GeckoSession, screenX: Int, screenY: Int, element: ContextElement) {}
++    public func onCrash(session: GeckoSession) {}
++    public func onKill(session: GeckoSession) {}
++    public func onFirstComposite(session: GeckoSession) {}
++    public func onFirstContentfulPaint(session: GeckoSession) {}
++    public func onPaintStatusReset(session: GeckoSession) {}
++    public func onWebAppManifest(session: GeckoSession, manifest: Any) {}
++    public func onSlowScript(session: GeckoSession, scriptFileName: String) async -> SlowScriptResponse { .resume }
++    public func onLinkHover(session: GeckoSession, url: String?) {}
++    public func onShowDynamicToolbar(session: GeckoSession) {}
++}
++
++enum ContentEvents: String, CaseIterable {
++    case contentCrash = "GeckoView:ContentCrash"
++    case contentKill = "GeckoView:ContentKill"
++    case contextMenu = "GeckoView:ContextMenu"
++    case domMetaViewportFit = "GeckoView:DOMMetaViewportFit"
++    case pageTitleChanged = "GeckoView:PageTitleChanged"
++    case domWindowClose = "GeckoView:DOMWindowClose"
++    case externalResponse = "GeckoView:ExternalResponse"
++    case focusRequest = "GeckoView:FocusRequest"
++    case linkHover = "GeckoView:LinkHover"
++    case fullscreenEnter = "GeckoView:FullScreenEnter"
++    case fullscreenExit = "GeckoView:FullScreenExit"
++    case webAppManifest = "GeckoView:WebAppManifest"
++    case firstContentfulPaint = "GeckoView:FirstContentfulPaint"
++    case paintStatusReset = "GeckoView:PaintStatusReset"
++    case previewImage = "GeckoView:PreviewImage"
++    case savePdf = "GeckoView:SavePdf"
++    case onProductUrl = "GeckoView:OnProductUrl"
++}
++
++func newContentHandler(_ session: GeckoSession) -> GeckoSessionHandler<
++    ContentDelegate, ContentEvents
++> {
++    GeckoSessionHandler(moduleName: "GeckoViewContent", session: session) {
++        @MainActor session, delegate, event, message in
++        switch event {
++        case .contentCrash:
++            session.close()
++            delegate?.onCrash(session: session)
++            return nil
++        case .contentKill:
++            session.close()
++            delegate?.onKill(session: session)
++            return nil
++        case .contextMenu:
++            func parseType(type: String) -> ContextElement.ElementType {
++                switch type {
++                case "HTMLImageElement": return .image
++                case "HTMLVideoElement": return .video
++                case "HTMLAudioElement": return .audio
++                default: return .none
++                }
++            }
++
++            let contextElement = ContextElement(
++                baseUri: message!["baseUri"] as? String,
++                linkUri: message!["uri"] as? String,
++                title: message!["title"] as? String,
++                altText: message!["alt"] as? String,
++                type: parseType(type: message!["elementType"] as! String),
++                srcUri: message!["elementSrc"] as? String,
++                textContent: message!["textContent"] as? String)
++
++            delegate?.onContextMenu(
++                session: session,
++                screenX: message!["screenX"] as! Int,
++                screenY: message!["screenY"] as! Int,
++                element: contextElement)
++            return nil
++        case .domMetaViewportFit:
++            delegate?.onMetaViewportFitChange(
++                session: session, viewportFit: message!["viewportfit"] as! String)
++            return nil
++        case .pageTitleChanged:
++            delegate?.onTitleChange(session: session, title: message!["title"] as! String)
++            return nil
++        case .domWindowClose:
++            delegate?.onCloseRequest(session: session)
++            return nil
++        case .externalResponse:
++            // FIXME: implement
++            throw HandlerError("GeckoView:ExternalResponse is unimplemented")
++        case .linkHover:
++            let uri = message!["uri"] as? String
++            delegate?.onLinkHover(session: session, url: uri?.isEmpty == false ? uri : nil)
++            return nil
++        case .focusRequest:
++            delegate?.onFocusRequest(session: session)
++            return nil
++        case .fullscreenEnter:
++            delegate?.onFullScreen(session: session, fullScreen: true)
++            return nil
++        case .fullscreenExit:
++            delegate?.onFullScreen(session: session, fullScreen: false)
++            return nil
++        case .webAppManifest:
++            delegate?.onWebAppManifest(session: session, manifest: message!["manifest"]!!)
++            return nil
++        case .firstContentfulPaint:
++            delegate?.onFirstContentfulPaint(session: session)
++            return nil
++        case .paintStatusReset:
++            delegate?.onPaintStatusReset(session: session)
++            return nil
++        case .previewImage:
++            delegate?.onPreviewImage(
++                session: session, previewImageUrl: message!["previewImageUrl"] as! String)
++            return nil
++        case .savePdf:
++            // FIXME: implement
++            throw HandlerError("GeckoView:SavePdf is unimplemented")
++        case .onProductUrl:
++            delegate?.onProductUrl(session: session)
++            return nil
++        }
++    }
++}
++
++enum ProcessHangEvents: String, CaseIterable {
++    case hangReport = "GeckoView:HangReport"
++}
++
++func newProcessHangHandler(_ session: GeckoSession) -> GeckoSessionHandler<
++    ContentDelegate, ProcessHangEvents
++> {
++    GeckoSessionHandler(moduleName: "GeckoViewProcessHangMonitor", session: session) {
++        @MainActor session, delegate, event, message in
++        switch event {
++        case .hangReport:
++            let reportId = message!["hangId"] as! Int
++            let response = await delegate?.onSlowScript(
++                session: session, scriptFileName: message!["scriptFileName"] as! String)
++            switch response {
++            case .resume:
++                session.dispatcher.dispatch(
++                    type: "GeckoView:HangReportWait", message: ["hangId": reportId])
++            default:
++                session.dispatcher.dispatch(
++                    type: "GeckoView:HangReportStop", message: ["hangId": reportId])
++            }
++            return nil
++        }
++    }
++}
+diff --git a/mobile/macos/GeckoView/DefaultPromptDelegate.swift b/mobile/macos/GeckoView/DefaultPromptDelegate.swift
+new file mode 100644
+index 0000000000..4bbae56f1f
+--- /dev/null
++++ b/mobile/macos/GeckoView/DefaultPromptDelegate.swift
+@@ -0,0 +1,273 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import AppKit
++import UniformTypeIdentifiers
++
++/// A ready-made `PromptDelegate` that shows standard AppKit UI: `NSAlert` sheets on the key window for
++/// alerts, confirmations, text and authentication prompts, a pop-up menu for `<select>`, an open panel
++/// for file inputs, and small pickers for color and date/time inputs.
++/// Limitations: week inputs are declined, and very long multi-selects are not scrollable.
++@MainActor
++public final class DefaultPromptDelegate: PromptDelegate {
++    public nonisolated init() {}
++
++    /// Called with the pop-up menu just before it is shown for a `<select>` dropdown. Meant for tests.
++    public var willShowMenu: ((NSMenu) -> Void)?
++
++    // MARK: Helpers
++
++    private func makeAlert(_ title: String?, _ message: String?, check: String? = nil) -> NSAlert {
++        let alert = NSAlert()
++        alert.messageText = title ?? "This page says"
++        alert.informativeText = message ?? ""
++        if let check {
++            alert.showsSuppressionButton = true
++            alert.suppressionButton?.title = check
++        }
++        return alert
++    }
++
++    /// The window to attach sheets to: the key or main window, else any visible titled window
++    /// (a sheet can attach to a window that is not key yet, e.g. right after launch).
++    private var hostWindow: NSWindow? {
++        NSApp.keyWindow ?? NSApp.mainWindow
++            ?? NSApp.windows.first { $0.isVisible && $0.styleMask.contains(.titled) && !($0 is NSPanel) }
++    }
++
++    private func run(_ alert: NSAlert) async -> NSApplication.ModalResponse {
++        guard let window = hostWindow else { return alert.runModal() }
++        return await withCheckedContinuation { c in alert.beginSheetModal(for: window) { c.resume(returning: $0) } }
++    }
++
++    private func isChecked(_ alert: NSAlert) -> Bool { alert.suppressionButton?.state == .on }
++
++    /// Width of the dialog's text column, so accessory controls can span it.
++    private func columnWidth(_ alert: NSAlert) -> CGFloat {
++        alert.layout()
++        func texts(_ v: NSView) -> [NSTextField] { ((v as? NSTextField).map { [$0] } ?? []) + v.subviews.flatMap(texts) }
++        let widest = alert.window.contentView.map { texts($0).map(\.frame.width).max() ?? 0 } ?? 0
++        return widest > 0 ? widest : 280
++    }
++
++    /// Controls stacked vertically, each as wide as the dialog's text column. Plain frames are used because
++    /// NSAlert places its accessory view by frame and an NSStackView would not stretch the controls.
++    private func fieldStack(_ views: [NSView], for alert: NSAlert) -> NSView {
++        let width = columnWidth(alert), rowHeight: CGFloat = 24, gap: CGFloat = 8
++        let height = CGFloat(views.count) * rowHeight + CGFloat(views.count - 1) * gap
++        let container = NSView(frame: NSRect(x: 0, y: 0, width: width, height: height))
++        for (i, view) in views.enumerated() {
++            view.frame = NSRect(x: 0, y: height - CGFloat(i + 1) * rowHeight - CGFloat(i) * gap, width: width, height: rowHeight)
++            view.autoresizingMask = [.width]
++            container.addSubview(view)
++        }
++        return container
++    }
++
++    // MARK: Alerts, buttons, text, authentication
++
++    public func onAlertPrompt(session: GeckoSession, prompt: AlertPrompt) async -> Bool {
++        let alert = makeAlert(prompt.title, prompt.message, check: prompt.checkMessage)
++        alert.addButton(withTitle: "OK")
++        _ = await run(alert)
++        return isChecked(alert)
++    }
++
++    public func onButtonPrompt(session: GeckoSession, prompt: ButtonPrompt) async -> ButtonPromptResult? {
++        guard !prompt.buttons.isEmpty else { return nil }
++        let alert = makeAlert(prompt.title, prompt.message, check: prompt.checkMessage)
++        for button in prompt.buttons { alert.addButton(withTitle: button.title) }
++        let index = await run(alert).rawValue - NSApplication.ModalResponse.alertFirstButtonReturn.rawValue
++        guard prompt.buttons.indices.contains(index) else { return nil }
++        return ButtonPromptResult(role: prompt.buttons[index].role, isChecked: isChecked(alert))
++    }
++
++    public func onTextPrompt(session: GeckoSession, prompt: TextPrompt) async -> TextPromptResult? {
++        let alert = makeAlert(prompt.title, prompt.message, check: prompt.checkMessage)
++        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: columnWidth(alert), height: 24))
++        field.stringValue = prompt.defaultValue ?? ""
++        alert.accessoryView = field
++        alert.addButton(withTitle: "OK")
++        alert.addButton(withTitle: "Cancel")
++        alert.window.initialFirstResponder = field
++        guard await run(alert) == .alertFirstButtonReturn else { return nil }
++        return TextPromptResult(text: field.stringValue, isChecked: isChecked(alert))
++    }
++
++    public func onAuthPrompt(session: GeckoSession, prompt: AuthPrompt) async -> AuthPromptResult? {
++        let alert = makeAlert(prompt.title ?? "Authentication required", prompt.message ?? prompt.uri)
++        let user = NSTextField()
++        user.placeholderString = "Username"
++        user.stringValue = prompt.username ?? ""
++        let password = NSSecureTextField()
++        password.placeholderString = "Password"
++        password.stringValue = prompt.password ?? ""
++        alert.accessoryView = fieldStack(prompt.mode == .auth ? [user, password] : [password], for: alert)
++        alert.addButton(withTitle: "Sign In")
++        alert.addButton(withTitle: "Cancel")
++        alert.window.initialFirstResponder = prompt.mode == .auth ? user : password
++        guard await run(alert) == .alertFirstButtonReturn else { return nil }
++        return AuthPromptResult(
++            username: prompt.mode == .auth ? user.stringValue : nil, password: password.stringValue)
++    }
++
++    // MARK: <select>
++
++    private final class MenuTarget: NSObject {
++        var picked: String?
++        @objc func pick(_ item: NSMenuItem) { picked = item.representedObject as? String }
++    }
++
++    private func addItems(_ choices: [ChoicePrompt.Choice], to menu: NSMenu, target: MenuTarget, indent: Int) {
++        for choice in choices {
++            if choice.isSeparator {
++                menu.addItem(.separator())
++            } else if let group = choice.items {
++                let header = NSMenuItem(title: choice.label ?? "", action: nil, keyEquivalent: "")
++                header.isEnabled = false
++                header.indentationLevel = indent
++                menu.addItem(header)
++                addItems(group, to: menu, target: target, indent: indent + 1)
++            } else {
++                let item = NSMenuItem(title: choice.label ?? "", action: #selector(MenuTarget.pick(_:)), keyEquivalent: "")
++                item.target = target
++                item.representedObject = choice.id
++                item.isEnabled = !choice.isDisabled
++                item.state = choice.isSelected ? .on : .off
++                item.indentationLevel = indent
++                menu.addItem(item)
++            }
++        }
++    }
++
++    private func flatten(_ choices: [ChoicePrompt.Choice]) -> [ChoicePrompt.Choice] {
++        choices.flatMap { $0.items.map(flatten) ?? [$0] }
++    }
++
++    public func onChoicePrompt(session: GeckoSession, prompt: ChoicePrompt) async -> [String]? {
++        switch prompt.mode {
++        case .single:
++            let target = MenuTarget()
++            let menu = NSMenu()
++            menu.autoenablesItems = false
++            addItems(prompt.choices, to: menu, target: target, indent: 0)
++            willShowMenu?(menu)
++            _ = menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
++            return target.picked.map { [$0] }
++        case .multiple:
++            let alert = makeAlert(prompt.title ?? "Choose", prompt.message)
++            let options = flatten(prompt.choices).filter { !$0.isSeparator }
++            let boxes = options.map { option -> NSButton in
++                let box = NSButton(checkboxWithTitle: option.label ?? "", target: nil, action: nil)
++                box.state = option.isSelected ? .on : .off
++                box.isEnabled = !option.isDisabled
++                return box
++            }
++            let stack = NSStackView(views: boxes)
++            stack.orientation = .vertical
++            stack.alignment = .leading
++            stack.frame = NSRect(x: 0, y: 0, width: 280, height: CGFloat(boxes.count) * 22)
++            alert.accessoryView = stack
++            alert.addButton(withTitle: "OK")
++            alert.addButton(withTitle: "Cancel")
++            guard await run(alert) == .alertFirstButtonReturn else { return nil }
++            return zip(options, boxes).filter { $0.1.state == .on }.map { $0.0.id }
++        }
++    }
++
++    // MARK: Color, date and time
++
++    public func onColorPrompt(session: GeckoSession, prompt: ColorPrompt) async -> String? {
++        let alert = makeAlert(prompt.title ?? "Choose a color", nil)
++        let well = NSColorWell(frame: NSRect(x: 0, y: 0, width: 60, height: 28))
++        if let hex = prompt.value, hex.hasPrefix("#"), hex.count == 7, let rgb = Int(hex.dropFirst(), radix: 16) {
++            well.color = NSColor(
++                srgbRed: CGFloat((rgb >> 16) & 0xFF) / 255, green: CGFloat((rgb >> 8) & 0xFF) / 255,
++                blue: CGFloat(rgb & 0xFF) / 255, alpha: 1)
++        }
++        alert.accessoryView = well
++        alert.addButton(withTitle: "OK")
++        alert.addButton(withTitle: "Cancel")
++        guard await run(alert) == .alertFirstButtonReturn, let c = well.color.usingColorSpace(.sRGB) else { return nil }
++        return String(
++            format: "#%02x%02x%02x", Int((c.redComponent * 255).rounded()), Int((c.greenComponent * 255).rounded()),
++            Int((c.blueComponent * 255).rounded()))
++    }
++
++    public func onDateTimePrompt(session: GeckoSession, prompt: DateTimePrompt) async -> String? {
++        let formats = ["date": "yyyy-MM-dd", "time": "HH:mm", "datetime-local": "yyyy-MM-dd'T'HH:mm", "month": "yyyy-MM"]
++        let elements: [String: NSDatePicker.ElementFlags] = [
++            "date": [.yearMonthDay], "time": [.hourMinute], "datetime-local": [.yearMonthDay, .hourMinute],
++            "month": [.yearMonth],
++        ]
++        guard let format = formats[prompt.mode], let flags = elements[prompt.mode] else { return nil }
++        let formatter = DateFormatter()
++        formatter.locale = Locale(identifier: "en_US_POSIX")
++        formatter.dateFormat = format
++
++        let alert = makeAlert("Choose a value", nil)
++        let picker = NSDatePicker(frame: NSRect(x: 0, y: 0, width: 220, height: 28))
++        picker.datePickerStyle = .textFieldAndStepper
++        picker.datePickerElements = flags
++        picker.dateValue = prompt.value.flatMap(formatter.date(from:)) ?? Date()
++        if let min = prompt.min.flatMap(formatter.date(from:)) { picker.minDate = min }
++        if let max = prompt.max.flatMap(formatter.date(from:)) { picker.maxDate = max }
++        alert.accessoryView = picker
++        alert.addButton(withTitle: "OK")
++        alert.addButton(withTitle: "Cancel")
++        guard await run(alert) == .alertFirstButtonReturn else { return nil }
++        return formatter.string(from: picker.dateValue)
++    }
++
++    // MARK: Files
++
++    private func contentTypes(_ mimeTypes: [String]) -> [UTType] {
++        mimeTypes.compactMap { mime in
++            switch mime {
++            case "image/*": return .image
++            case "audio/*": return .audio
++            case "video/*": return .movie
++            case "text/*": return .text
++            case "*/*", "": return nil
++            default:
++                if mime.hasPrefix(".") { return UTType(filenameExtension: String(mime.dropFirst())) }
++                return UTType(mimeType: mime)
++            }
++        }
++    }
++
++    public func onFilePrompt(session: GeckoSession, prompt: FilePrompt) async -> [URL]? {
++        let panel = NSOpenPanel()
++        panel.title = prompt.title ?? ""
++        panel.canChooseFiles = prompt.mode != .folder
++        panel.canChooseDirectories = prompt.mode == .folder
++        panel.allowsMultipleSelection = prompt.mode == .multiple
++        let types = contentTypes(prompt.mimeTypes)
++        if !types.isEmpty { panel.allowedContentTypes = types }
++        let response: NSApplication.ModalResponse
++        if let window = hostWindow {
++            response = await withCheckedContinuation { c in panel.beginSheetModal(for: window) { c.resume(returning: $0) } }
++        } else {
++            response = panel.runModal()
++        }
++        return response == .OK && !panel.urls.isEmpty ? panel.urls : nil
++    }
++
++    // MARK: Popups and redirects
++
++    private func allow(_ title: String, _ uri: String) async -> Bool {
++        let alert = makeAlert(title, uri)
++        alert.addButton(withTitle: "Allow")
++        alert.addButton(withTitle: "Block")
++        return await run(alert) == .alertFirstButtonReturn
++    }
++
++    public func onPopupPrompt(session: GeckoSession, prompt: PopupPrompt) async -> Bool {
++        await allow("This page tried to open a popup window", prompt.targetUri)
++    }
++
++    public func onRedirectPrompt(session: GeckoSession, prompt: RedirectPrompt) async -> Bool {
++        await allow("This page tried to redirect", prompt.targetUri)
++    }
++}
+diff --git a/mobile/macos/GeckoView/EventDispatcher.swift b/mobile/macos/GeckoView/EventDispatcher.swift
+new file mode 100644
+index 0000000000..17adbc5e26
+--- /dev/null
++++ b/mobile/macos/GeckoView/EventDispatcher.swift
+@@ -0,0 +1,142 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import GeckoViewSupport
++
++/// Error type thrown by `EventListener` callbacks
++struct HandlerError: Error {
++    let value: Any?
++
++    init(_ value: Any?) {
++        self.value = value
++    }
++}
++
++/// Protocol implemented by objects which want to listen to messages from `EventDispatcher`.
++protocol EventListener {
++    /// Handler method for a message dispatched on the `EventDispatcher` by Gecko.
++    @MainActor
++    func handleMessage(type: String, message: [String: Any?]?) async throws -> Any?
++}
++
++extension EventListener {
++    /// Internal helper for invoking the callback from a synchronous context.
++    func handleMessage(type: String, message: [String: Any?]?, callback: EventCallback?) {
++        Task { @MainActor in
++            do {
++                let result = try await self.handleMessage(type: type, message: message)
++                callback?.sendSuccess(result)
++            } catch let error as HandlerError {
++                callback?.sendError(error.value)
++            } catch {
++                callback?.sendError("\(error)")
++            }
++        }
++    }
++}
++
++class EventDispatcher: NSObject, SwiftEventDispatcher {
++    static var runtimeInstance = EventDispatcher()
++    static var dispatchers: [String: EventDispatcher] = [:]
++
++    struct QueuedMessage {
++        let type: String
++        let message: [String: Any?]?
++        let callback: EventCallback?
++    }
++
++    var gecko: GeckoEventDispatcher?
++    var queue: [QueuedMessage]? = []
++    var listeners: [String: [EventListener]] = [:]
++    var name: String?
++
++    override init() {}
++
++    init(name: String) {
++        self.name = name
++    }
++
++    public static func lookup(byName: String) -> EventDispatcher {
++        if let dispatcher = dispatchers[byName] {
++            return dispatcher
++        }
++        let newDispatcher = EventDispatcher(name: byName)
++        dispatchers[byName] = newDispatcher
++        return newDispatcher
++    }
++
++    public func addListener(type: String, listener: EventListener) {
++        listeners[type, default: []] += [listener]
++    }
++
++    public func dispatch(
++        type: String, message: [String: Any?]? = nil, callback: EventCallback? = nil
++    ) {
++        if let eventListeners = listeners[type] {
++            for listener in eventListeners {
++                listener.handleMessage(type: type, message: message, callback: callback)
++            }
++        } else if queue != nil {
++            queue!.append(QueuedMessage(type: type, message: message, callback: callback))
++        } else {
++            gecko?.dispatch(toGecko: type, message: message, callback: callback)
++        }
++    }
++
++    public func query(type: String, message: [String: Any?]? = nil) async throws -> Any? {
++        class AsyncCallback: NSObject, EventCallback {
++            var continuation: CheckedContinuation<Any?, Error>?
++            init(_ continuation: CheckedContinuation<Any?, Error>) {
++                self.continuation = continuation
++            }
++            func sendSuccess(_ response: Any?) {
++                continuation?.resume(returning: response)
++                continuation = nil
++            }
++            func sendError(_ response: Any?) {
++                continuation?.resume(throwing: HandlerError(response))
++                continuation = nil
++            }
++            deinit {
++                continuation?.resume(throwing: HandlerError("callback never invoked"))
++                continuation = nil
++            }
++        }
++
++        return try await withCheckedThrowingContinuation({
++            dispatch(type: type, message: message, callback: AsyncCallback($0))
++        })
++    }
++
++    func attach(_ dispatcher: GeckoEventDispatcher?) {
++        gecko = dispatcher
++    }
++
++    func dispatch(toSwift type: String, message: Any?, callback: EventCallback?) {
++        let message = message as! [String: Any?]?
++        if let eventListeners = listeners[type] {
++            for listener in eventListeners {
++                listener.handleMessage(type: type, message: message, callback: callback)
++            }
++        }
++    }
++
++    func activate() {
++        if self === EventDispatcher.runtimeInstance {
++            DispatchQueue.main.async { GeckoRuntime.onReady?() }
++        }
++        // Drain the queue, then clear it out so future messages are dispatched
++        // directly.
++        if let queue = self.queue {
++            self.queue = nil
++            for event in queue {
++                gecko?.dispatch(toGecko: event.type, message: event.message, callback: event.callback)
++            }
++        }
++    }
++
++    func hasListener(_ type: String) -> Bool {
++        listeners.keys.contains(type)
++    }
++}
+diff --git a/mobile/macos/GeckoView/GeckoRuntime.swift b/mobile/macos/GeckoView/GeckoRuntime.swift
+new file mode 100644
+index 0000000000..0804a5e0c4
+--- /dev/null
++++ b/mobile/macos/GeckoView/GeckoRuntime.swift
+@@ -0,0 +1,33 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import AppKit
++import GeckoViewSupport
++
++class RuntimeImpl: NSObject, SwiftGeckoViewRuntime {
++    func runtimeDispatcher() -> any SwiftEventDispatcher {
++        return EventDispatcher.runtimeInstance
++    }
++    func dispatcher(byName name: UnsafePointer<CChar>!) -> any SwiftEventDispatcher {
++        return EventDispatcher.lookup(byName: name.map { String(cString: $0) } ?? "")
++    }
++}
++
++public class GeckoRuntime {
++    static var runtime = RuntimeImpl()
++
++    /// Called on the main thread once Gecko has started and sessions can be opened.
++    public static var onReady: (() -> Void)?
++
++    /// Starts Gecko and runs the application event loop. Does not return until Gecko quits.
++    public static func main(
++        argc: Int32,
++        argv: UnsafeMutablePointer<UnsafeMutablePointer<Int8>?>
++    ) {
++        if NSApp != nil && !NSApp.responds(to: NSSelectorFromString("didLaunch")) {
++            print("GeckoRuntime.main: NSApplication already exists as a plain NSApplication. Create windows and views in GeckoRuntime.onReady, not before.")
++        }
++        _ = MainProcessInit(argc, argv, runtime)
++    }
++}
+diff --git a/mobile/macos/GeckoView/GeckoSession.swift b/mobile/macos/GeckoView/GeckoSession.swift
+new file mode 100644
+index 0000000000..6661227c4f
+--- /dev/null
++++ b/mobile/macos/GeckoView/GeckoSession.swift
+@@ -0,0 +1,244 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import GeckoViewSupport
++
++import AppKit
++import IOSurface
++
++public class GeckoSession {
++    let dispatcher: EventDispatcher = EventDispatcher()
++    var window: GeckoViewWindow?
++    var id: String?
++
++    lazy var contentHandler = newContentHandler(self)
++    lazy var processHangHandler = newProcessHangHandler(self)
++    public var contentDelegate: ContentDelegate? {
++        get { contentHandler.delegate }
++        set {
++            contentHandler.delegate = newValue
++            processHangHandler.delegate = newValue
++        }
++    }
++
++    lazy var navigationHandler = newNavigationHandler(self)
++    public var navigationDelegate: NavigationDelegate? {
++        get { navigationHandler.delegate is NullNavigationDelegate ? nil : navigationHandler.delegate }
++        set { navigationHandler.delegate = newValue ?? NullNavigationDelegate() }
++    }
++
++    lazy var progressHandler = newProgressHandler(self)
++    public var progressDelegate: ProgressDelegate? {
++        get { progressHandler.delegate }
++        set { progressHandler.delegate = newValue }
++    }
++
++    lazy var permissionHandler = newPermissionHandler(self)
++    public var permissionDelegate: PermissionDelegate? {
++        get { permissionHandler.delegate }
++        set { permissionHandler.delegate = newValue }
++    }
++
++    lazy var promptHandler = newPromptHandler(self)
++    public var promptDelegate: PromptDelegate? {
++        get { promptHandler.delegate is NullPromptDelegate ? nil : promptHandler.delegate }
++        set { promptHandler.delegate = newValue ?? NullPromptDelegate() }
++    }
++
++    lazy var sessionHandlers: [GeckoSessionHandlerCommon] = [
++        contentHandler,
++        processHangHandler,
++        navigationHandler,
++        progressHandler,
++        permissionHandler,
++        promptHandler,
++    ]
++
++    // Handlers register their own listeners when a delegate is first set. Gecko waits for the app to
++    // answer new-window and prompt requests, so these two always have a delegate: with none installed, a page
++    // calling window.open() or alert() would block forever. The null delegates use the protocol defaults.
++    public init() {
++        navigationHandler.delegate = NullNavigationDelegate()
++        promptHandler.delegate = NullPromptDelegate()
++    }
++
++    public func open(windowId: String? = nil) {
++        if isOpen() {
++            fatalError("cannot open a GeckoSession twice")
++        }
++
++        id = windowId ?? UUID().uuidString.replacingOccurrences(of: "-", with: "")
++        let settings: [String: Any?] = [
++            "chromeUri": nil,
++            "screenId": 0,
++            "useTrackingProtection": false,
++            "userAgentMode": /* USER_AGENT_MODE_DESKTOP */ 1,
++            "userAgentOverride": nil,
++            "viewportMode": /* VIEWPORT_MODE_DESKTOP */ 1,
++            "displayMode": /* DISPLAY_MODE_BROWSER */ 0,
++            "suspendMediaWhenInactive": false,
++            "allowJavascript": true,
++            "fullAccessibilityTree": false,
++            "isPopup": false,
++            "sessionContextId": nil,
++            "unsafeSessionContextId": nil,
++        ]
++        let modules: [String: Bool] = Dictionary(
++            uniqueKeysWithValues: sessionHandlers.map {
++                ($0.moduleName, $0.enabled)
++            })
++
++        window = GeckoViewOpenWindow(
++            id, dispatcher,
++            [
++                "settings": settings,
++                "modules": modules,
++            ],
++            false)
++    }
++
++    public func isOpen() -> Bool { window != nil }
++
++    /// Sends a left click at a point of the page view, in points with the origin at the top-left. The event goes
++    /// through the host window like a real one. Meant for automation and tests.
++    public func click(atX x: Double, y: Double) {
++        guard let view = window?.view(), let host = view.window else { return }
++        let point = view.convert(NSPoint(x: x, y: view.isFlipped ? y : view.bounds.height - y), to: nil)
++        for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
++            if let event = NSEvent.mouseEvent(
++                with: type, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
++                windowNumber: host.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)
++            {
++                host.sendEvent(event)
++            }
++        }
++    }
++
++    /// Best-effort PNG of the page as currently composited: every compositor surface of the view (page tiles,
++    /// sticky and fixed elements) is drawn back to front into one image. Returns false if nothing has been
++    /// composited yet or the file cannot be written.
++    public func saveSnapshot(to url: URL) -> Bool {
++        guard isOpen(), let view = window?.view(), let root = view.layer else { return false }
++        let scale = view.window?.backingScaleFactor ?? 1
++        let width = Int(view.bounds.width * scale), height = Int(view.bounds.height * scale)
++        guard width > 0, height > 0,
++            let canvas = CGContext(
++                data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
++                space: CGColorSpace(name: CGColorSpace.sRGB)!,
++                bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
++        else { return false }
++        canvas.setFillColor(CGColor(gray: 1, alpha: 1))
++        canvas.fill(CGRect(x: 0, y: 0, width: width, height: height))
++        // The view's layer tree is flipped (origin top-left, y down); draw in that coordinate system.
++        canvas.translateBy(x: 0, y: CGFloat(height))
++        canvas.scaleBy(x: scale, y: -scale)
++
++        var surfaces = 0
++        let debug = ProcessInfo.processInfo.environment["GECKOVIEW_LOG_SNAPSHOT"] != nil
++        func walk(_ layer: CALayer, _ depth: Int = 0) {
++            if debug {
++                let c = layer.contents.map { String(describing: type(of: $0)) } ?? "nil"
++                print("[geckoview] snapshot layer \(String(repeating: " ", count: depth))\(type(of: layer)) frame=\(layer.frame) contents=\(c) mask=\(layer.masksToBounds)")
++            }
++            if let contents = layer.contents, CFGetTypeID(contents as CFTypeRef) == IOSurfaceGetTypeID() {
++                let surface = unsafeBitCast(contents as AnyObject, to: IOSurfaceRef.self)
++                IOSurfaceLock(surface, .readOnly, nil)
++                if let source = CGContext(
++                    data: IOSurfaceGetBaseAddress(surface), width: IOSurfaceGetWidth(surface),
++                    height: IOSurfaceGetHeight(surface), bitsPerComponent: 8,
++                    bytesPerRow: IOSurfaceGetBytesPerRow(surface), space: CGColorSpace(name: CGColorSpace.sRGB)!,
++                    bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue),
++                    var image = source.makeImage()
++                {
++                    let cr = layer.contentsRect
++                    if cr != CGRect(x: 0, y: 0, width: 1, height: 1) {
++                        let w = CGFloat(image.width), h = CGFloat(image.height)
++                        image = image.cropping(to: CGRect(x: cr.minX * w, y: cr.minY * h, width: cr.width * w, height: cr.height * h)) ?? image
++                    }
++                    // Gecko clips each tile with an ancestor layer (masksToBounds); honour those clips.
++                    var clip = root.bounds
++                    var up = layer.superlayer
++                    while let ancestor = up {
++                        if ancestor.masksToBounds { clip = clip.intersection(ancestor.convert(ancestor.bounds, to: root)) }
++                        up = ancestor.superlayer
++                    }
++                    let rect = layer.convert(layer.bounds, to: root)
++                    if !clip.isNull && !clip.isEmpty {
++                        canvas.saveGState()
++                        canvas.clip(to: clip)
++                        canvas.translateBy(x: rect.minX, y: rect.maxY)
++                        canvas.scaleBy(x: 1, y: -1)  // CGImage draws upright in a y-up context
++                        canvas.draw(image, in: CGRect(x: 0, y: 0, width: rect.width, height: rect.height))
++                        canvas.restoreGState()
++                        surfaces += 1
++                    }
++                }
++                IOSurfaceUnlock(surface, .readOnly, nil)
++            }
++            layer.sublayers?.forEach { walk($0, depth + 1) }
++        }
++        walk(root)
++        guard surfaces > 0, let image = canvas.makeImage(),
++            let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
++        else { return false }
++        return (try? png.write(to: url)) != nil
++    }
++
++    public func close() {
++        window?.close()
++        window = nil
++        id = nil
++    }
++
++    public func load(_ url: String) {
++        dispatcher.dispatch(
++            type: "GeckoView:LoadUri",
++            message: [
++                "uri": url,
++                "flags": 0,
++                "headerFilter": /* HEADER_FILTER_CORS_SAFELISTED */ 1,
++            ])
++    }
++
++    public func reload() {
++        dispatcher.dispatch(
++            type: "GeckoView:Reload",
++            message: [
++                "flags": 0
++            ])
++    }
++
++    public func stop() {
++        dispatcher.dispatch(type: "GeckoView:Stop")
++    }
++
++    public func goBack(userInteraction: Bool = true) {
++        dispatcher.dispatch(
++            type: "GeckoView:GoBack",
++            message: [
++                "userInteraction": userInteraction
++            ])
++    }
++
++    public func goForward(userInteraction: Bool = true) {
++        dispatcher.dispatch(
++            type: "GeckoView:GoForward",
++            message: [
++                "userInteraction": userInteraction
++            ])
++    }
++
++    public func getUserAgent() async -> String? {
++        do {
++            let result = try await dispatcher.query(type: "GeckoView:GetUserAgent")
++            return result as? String
++        } catch {
++            return nil
++        }
++    }
++
++    public func setActive(_ active: Bool) {
++        dispatcher.dispatch(type: "GeckoView:SetActive", message: ["active": active])
++    }
++}
+diff --git a/mobile/macos/GeckoView/GeckoSessionHandler.swift b/mobile/macos/GeckoView/GeckoSessionHandler.swift
+new file mode 100644
+index 0000000000..8b492b600e
+--- /dev/null
++++ b/mobile/macos/GeckoView/GeckoSessionHandler.swift
+@@ -0,0 +1,71 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import GeckoViewSupport
++
++protocol GeckoSessionHandlerCommon: EventListener {
++    var moduleName: String { get }
++    var events: [String] { get }
++    var enabled: Bool { get }
++}
++
++class GeckoSessionHandler<Delegate, Event: CaseIterable & RawRepresentable<String>>:
++    GeckoSessionHandlerCommon
++{
++    let moduleName: String
++    let handle: @MainActor (GeckoSession, Delegate?, Event, [String: Any?]?) async throws -> Any?
++
++    private(set) weak var session: GeckoSession?
++    private var registeredListeners: Bool = false
++    var delegate: Delegate? {
++        didSet {
++            if let session {
++                if !registeredListeners && delegate != nil {
++                    for event in events {
++                        session.dispatcher.addListener(type: event, listener: self)
++                    }
++                    registeredListeners = true
++                }
++
++                // If session is not open, we will update module state during session opening.
++                if !session.isOpen() {
++                    return
++                }
++
++                let message: [String: Any] = [
++                    "module": moduleName,
++                    "enabled": delegate != nil,
++                ]
++                session.dispatcher.dispatch(type: "GeckoView:UpdateModuleState", message: message)
++            }
++        }
++    }
++
++    var events: [String] {
++        Event.allCases.map { $0.rawValue }
++    }
++    var enabled: Bool {
++        delegate != nil
++    }
++
++    init(
++        moduleName: String, session: GeckoSession,
++        handle: @escaping @MainActor (GeckoSession, Delegate?, Event, [String: Any?]?) async throws
++            ->
++            Any?
++    ) {
++        self.moduleName = moduleName
++        self.session = session
++        self.handle = handle
++    }
++
++    func handleMessage(type: String, message: [String: Any?]?) async throws -> Any? {
++        guard let event = Event(rawValue: type) else {
++            throw HandlerError("unknown message \(type)")
++        }
++        guard let session else { throw HandlerError("session has been destroyed") }
++
++        return try await self.handle(session, delegate, event, message)
++    }
++}
+diff --git a/mobile/macos/GeckoView/GeckoView.swift b/mobile/macos/GeckoView/GeckoView.swift
+new file mode 100644
+index 0000000000..7a3fc6755f
+--- /dev/null
++++ b/mobile/macos/GeckoView/GeckoView.swift
+@@ -0,0 +1,52 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import GeckoViewSupport
++
++import AppKit
++
++public class GeckoView: NSView {
++    // Hover, :hover styling and cursor changes need mouse-moved events, which NSWindow only
++    // delivers when asked to. This affects every view in the host window.
++    public override func viewDidMoveToWindow() {
++        super.viewDidMoveToWindow()
++        window?.acceptsMouseMovedEvents = true
++    }
++
++    // Keyboard focus belongs to Gecko's own view inside this one.
++    public override var acceptsFirstResponder: Bool { session != nil }
++    public override func becomeFirstResponder() -> Bool {
++        guard let target = session?.window?.view() else { return false }
++        return window?.makeFirstResponder(target) ?? false
++    }
++
++    public var session: GeckoSession? {
++        didSet {
++            // FIXME: Suspend old view, unsuspend new view, etc.
++
++            // Remove all subviews from this view, to clean up any previous state.
++            for view in subviews {
++                view.removeFromSuperview()
++            }
++
++            // Add the new session's view under this GeckoView, and size it to fill this view.
++            guard let sessionView = session?.window?.view() else { return }
++
++            // The view starts inside Gecko's hidden holder window; only another GeckoView owning it is an error.
++            if let owner = sessionView.superview, owner is GeckoView, owner !== self {
++                fatalError("attempt to assign GeckoSession to multiple GeckoView instances")
++            }
++
++            sessionView.translatesAutoresizingMaskIntoConstraints = false
++            addSubview(sessionView)
++
++            NSLayoutConstraint.activate([
++                sessionView.topAnchor.constraint(equalTo: topAnchor),
++                sessionView.leadingAnchor.constraint(equalTo: leadingAnchor),
++                sessionView.bottomAnchor.constraint(equalTo: bottomAnchor),
++                sessionView.trailingAnchor.constraint(equalTo: trailingAnchor),
++            ])
++        }
++    }
++}
+diff --git a/mobile/macos/GeckoView/GeckoViewSupport/module.modulemap b/mobile/macos/GeckoView/GeckoViewSupport/module.modulemap
+new file mode 100644
+index 0000000000..a8615dbf2b
+--- /dev/null
++++ b/mobile/macos/GeckoView/GeckoViewSupport/module.modulemap
+@@ -0,0 +1,6 @@
++module GeckoViewSupport {
++  header "GeckoViewSwiftSupport.h"
++  header "MacBootstrap.h"
++  header "gecko_view_types.h"
++  export *
++}
+diff --git a/mobile/macos/GeckoView/GeckoWebView.swift b/mobile/macos/GeckoView/GeckoWebView.swift
+new file mode 100644
+index 0000000000..473e0c4286
+--- /dev/null
++++ b/mobile/macos/GeckoView/GeckoWebView.swift
+@@ -0,0 +1,62 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import AppKit
++import SwiftUI
++
++/// Hosts an open `GeckoSession` in SwiftUI.
++public struct GeckoWebView: NSViewRepresentable {
++    public let session: GeckoSession
++
++    public init(session: GeckoSession) {
++        self.session = session
++    }
++
++    public func makeNSView(context: Context) -> GeckoView {
++        let view = GeckoView(frame: .zero)
++        view.session = session
++        return view
++    }
++
++    public func updateNSView(_ view: GeckoView, context: Context) {
++        if view.session !== session {
++            view.session = session
++        }
++    }
++}
++
++/// A session plus the observable state a browser UI typically binds to.
++public final class GeckoBrowser: ObservableObject, ProgressDelegate, NavigationDelegate {
++    public let session = GeckoSession()
++
++    @Published public private(set) var url = ""
++    @Published public private(set) var isLoading = false
++    @Published public private(set) var canGoBack = false
++    @Published public private(set) var canGoForward = false
++
++    public init() {
++        session.progressDelegate = self
++        session.navigationDelegate = self
++    }
++
++    /// Opens the session. Call from `GeckoRuntime.onReady`.
++    public func open() {
++        if !session.isOpen() { session.open() }
++    }
++
++    /// Loads a URL, or a bare host such as `example.com`.
++    public func load(_ text: String) {
++        let trimmed = text.trimmingCharacters(in: .whitespaces)
++        guard !trimmed.isEmpty else { return }
++        session.load(trimmed.contains("://") || trimmed.hasPrefix("about:") ? trimmed : "https://" + trimmed)
++    }
++
++    public func onPageStart(session: GeckoSession, url: String) { isLoading = true }
++    public func onPageStop(session: GeckoSession, success: Bool) { isLoading = false }
++    public func onLocationChange(session: GeckoSession, url: String?, permissions: [ContentPermission]) {
++        self.url = url ?? ""
++    }
++    public func onCanGoBack(session: GeckoSession, canGoBack: Bool) { self.canGoBack = canGoBack }
++    public func onCanGoForward(session: GeckoSession, canGoForward: Bool) { self.canGoForward = canGoForward }
++}
+diff --git a/mobile/macos/GeckoView/NavigationDelegate.swift b/mobile/macos/GeckoView/NavigationDelegate.swift
+new file mode 100644
+index 0000000000..120fa8dab9
+--- /dev/null
++++ b/mobile/macos/GeckoView/NavigationDelegate.swift
+@@ -0,0 +1,174 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import GeckoViewSupport
++
++public enum LoadRequestTarget {
++    /// The load is targeted to complete within the current `GeckoSession`.
++    case current
++    /// The load is targeted to complete within a new `GeckoSession`.
++    case new
++}
++
++public struct LoadRequest {
++    /// The URI to be loaded.
++    public let uri: String
++
++    /// The URI of the origin page that triggered the load request.
++    ///
++    /// `nil` for initial loads, and loads originating from `data:` URIs.
++    public let triggerUri: String?
++
++    /// The target where the window has requested to open.
++    public let target: LoadRequestTarget
++
++    /// True if and only if the request was triggered by an HTTP redirect.
++    ///
++    /// If the user loads URI "a", which redirects to URI "b", then
++    /// `onLoadRequest` will be called twice, first with uri "a" and `isRedirect
++    /// = false`, then with uri "b" and `isRedirect = true`.
++    public let isRedirect: Bool
++
++    /// True if there was an active user gesture when the load was requested.
++    public let hasUserGesture: Bool
++
++    /// This load request was initiated by a direct navigation from the
++    /// application. E.g. when calling `GeckoSession.load`.
++    public let isDirectNavigation: Bool
++}
++
++public protocol NavigationDelegate {
++    /// A view has started loading content from the network.
++    func onLocationChange(session: GeckoSession, url: String?, permissions: [ContentPermission])
++
++    /// The view's ability to go back has changed.
++    func onCanGoBack(session: GeckoSession, canGoBack: Bool)
++
++    /// The view's ability to go forward has changed.
++    func onCanGoForward(session: GeckoSession, canGoForward: Bool)
++
++    /// A request to open an URI. This is called before each top-level page load
++    /// to allow custom behavior. For example, this can be used to override the
++    /// behavior of TAGET_WINDOW_NEW requests, which defaults to requesting a
++    /// new GeckoSession via onNewSession.
++    ///
++    /// Returns an `AllowOrDeny` which indicates whether or not the load was
++    /// handled. If unhandled, Gecko will continue the load as normal. If
++    /// handled (a `deny` value), Gecko will abandon the load.
++    func onLoadRequest(session: GeckoSession, request: LoadRequest) async -> AllowOrDeny
++
++    /// A request to load a URI in a non-top-level context.
++    ///
++    /// Returns an `AllowOrDeny` which indicates whether or not the load was
++    /// handled. If unhandled, Gecko will continue the load as normal. If
++    /// handled (a `deny` value), Gecko will abandon the load.
++    func onSubframeLoadRequest(session: GeckoSession, request: LoadRequest) async -> AllowOrDeny
++
++    /// A request has been made to open a new session. The URI is provided only for informational
++    /// purposes. Do not call GeckoSession.load here. Additionally, the returned GeckoSession must be
++    /// a newly-created one.
++    ///
++    /// If nil is returned, the request for the request for a new window by web
++    /// content will fail. e.g., `window.open()` will return null. The
++    /// implementation of onNewSession is responsible for maintaining a
++    /// reference to the returned object, to prevent it from being destroyed.
++    func onNewSession(session: GeckoSession, uri: String) async -> GeckoSession?
++
++    /// A load error has occurred.
++    ///
++    /// The returned string is a URI to display as an error. Returning `nil`
++    /// will halt the load entirely.
++    ///
++    /// The following special methods are made available to the URI:
++    ///
++    /// - document.addCertException(isTemporary), returns Promise
++    /// - document.getFailedCertSecurityInfo(), returns FailedCertSecurityInfo
++    /// - document.getNetErrorInfo(), returns NetErrorInfo
++    /// - document.reloadWithHttpsOnlyException()
++    // FIXME: Implement onLoadError & WebRequestError
++    // func onLoadError(session: GeckoSession, uri: String?, error: WebRequestError) -> String?
++}
++
++// All methods on NavigationDelegate are optional, provide default implementations.
++extension NavigationDelegate {
++    public func onLocationChange(session: GeckoSession, url: String?, permissions: [ContentPermission]) {}
++    public func onCanGoBack(session: GeckoSession, canGoBack: Bool) {}
++    public func onCanGoForward(session: GeckoSession, canGoForward: Bool) {}
++    public func onLoadRequest(session: GeckoSession, request: LoadRequest) async -> AllowOrDeny { .allow }
++    public func onSubframeLoadRequest(session: GeckoSession, request: LoadRequest) async -> AllowOrDeny { .allow }
++    public func onNewSession(session: GeckoSession, uri: String) async -> GeckoSession? { nil }
++}
++
++struct NullNavigationDelegate: NavigationDelegate {}
++
++enum NavigationEvents: String, CaseIterable {
++    case locationChange = "GeckoView:LocationChange"
++    case onNewSession = "GeckoView:OnNewSession"
++    case onLoadError = "GeckoView:OnLoadError"
++    case onLoadRequest = "GeckoView:OnLoadRequest"
++}
++
++func newNavigationHandler(_ session: GeckoSession) -> GeckoSessionHandler<
++    NavigationDelegate, NavigationEvents
++> {
++    GeckoSessionHandler(moduleName: "GeckoViewNavigation", session: session) {
++        @MainActor session, delegate, event, message in
++        switch event {
++        case .locationChange:
++            if message!["isTopLevel"] as! Bool {
++                let permissions = message!["permissions"] as? [[String: Any?]]
++                delegate?.onLocationChange(
++                    session: session,
++                    url: message!["uri"] as? String,
++                    permissions: permissions?.map(ContentPermission.fromDictionary) ?? [])
++            }
++            delegate?.onCanGoBack(session: session, canGoBack: message!["canGoBack"] as! Bool)
++            delegate?.onCanGoForward(
++                session: session, canGoForward: message!["canGoForward"] as! Bool)
++            return nil
++
++        case .onNewSession:
++            let newSessionId = message!["newSessionId"] as! String
++            if let result = await delegate?.onNewSession(
++                session: session, uri: message!["uri"] as! String)
++            {
++                assert(result.isOpen())
++                result.open(windowId: newSessionId)
++                return true
++            } else {
++                return false
++            }
++
++        case .onLoadError:
++            // FIXME: report the load error (uri, error, errorModule, errorClass) once WebRequestError exists.
++            return nil
++
++        case .onLoadRequest:
++            func convertTarget(_ target: Int32) -> LoadRequestTarget {
++                switch target {
++                case 0:  // OPEN_DEFAULTWINDOW
++                    return .current
++                case 1:  // OPEN_CURRENTWINDOW
++                    return .current
++                default:  // OPEN_NEWWINDOW, OPEN_NEWTAB
++                    return .new
++                }
++            }
++
++            // Match with nsIWebNavigation.idl.
++            let LOAD_REQUEST_IS_REDIRECT = 0x800000
++
++            let loadRequest = LoadRequest(
++                uri: message!["uri"] as! String,
++                triggerUri: message!["triggerUri"] as? String,
++                target: convertTarget(message!["where"] as! Int32),
++                isRedirect: ((message!["flags"] as! Int) & LOAD_REQUEST_IS_REDIRECT) != 0,
++                hasUserGesture: message!["hasUserGesture"] as! Bool,
++                isDirectNavigation: true)
++
++            let result = await delegate?.onLoadRequest(session: session, request: loadRequest)
++            return result == .allow
++        }
++    }
++}
+diff --git a/mobile/macos/GeckoView/PermissionDelegate.swift b/mobile/macos/GeckoView/PermissionDelegate.swift
+new file mode 100644
+index 0000000000..b647dc50d5
+--- /dev/null
++++ b/mobile/macos/GeckoView/PermissionDelegate.swift
+@@ -0,0 +1,224 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import GeckoViewSupport
++
++public struct ContentPermission {
++    public enum Permission: String {
++        /// Permission for using the geolocation API. See:
++        /// https://developer.mozilla.org/en-US/docs/Web/API/Geolocation
++        case geolocation = "geolocation"
++
++        /// Permission for using the notifications API. See:
++        /// https://developer.mozilla.org/en-US/docs/Web/API/notification
++        case desktopNotification = "desktop-notification"
++
++        /// Permission for using the storage API. See:
++        /// https://developer.mozilla.org/en-US/docs/Web/API/Storage_API
++        case persistentStorage = "persistent-storage"
++
++        /// Permission for using the WebXR API. See: https://www.w3.org/TR/webxr
++        case webxr = "xr"
++
++        /// Permission for allowing autoplay of inaudible (silent) video.
++        case autoplayInaudible = "autoplay-media-inaudible"
++
++        /// Permission for allowing autoplay of audible video.
++        case autoplayAudible = "autoplay-media-audible"
++
++        /// Permission for accessing system media keys used to decode DRM media.
++        case mediaKeySystemAccess = "media-key-system-access"
++
++        /// Permission for trackers to operate on the page -- disables all
++        /// tracking protection features for a given site.
++        case tracking = "trackingprotection"
++
++        /// Permission for third party frames to access first party cookies. May
++        /// be granted heuristically in some cases.
++        case storageAccess = "storage-access"
++    }
++
++    public enum Value: Int32 {
++        /// The corresponding permission is currently set to default/prompt behavior.
++        case prompt = 3
++        /// The corresponding permission is currently set to deny.
++        case deny = 2
++        /// The corresponding permission is currently set to allow.
++        case allow = 1
++    }
++
++    /// The URI associated with this content permission.
++    public let uri: String
++
++    /// The third party origin associated with the request; currently only used for storage access
++    /// permission.
++    public let thirdPartyOrigin: String?
++
++    /// A boolean indicating whether this content permission is associated with private browsing.
++    public let privateMode: Bool
++
++    /// The type of this permission.
++    public let permission: Permission?
++
++    /// The value of the permission.
++    public let value: Value
++
++    /// The context ID associated with the permission if any.
++    public let contextId: String?
++
++    let principal: String?
++
++    static func fromDictionary(_ dict: [String: Any?]) -> ContentPermission {
++        let rawPerm = dict["perm"] as! String
++
++        var permission: Permission? = Permission(rawValue: rawPerm)
++        var thirdPartyOrigin = dict["thirdPartyOrigin"] as? String
++
++        // NOTE: This weirdness with how permissions are parsed comes from the JS code,
++        // and could be cleaned up in both Java and Swift if we change how the JS code
++        // sends permissions.
++        if rawPerm.starts(with: "3rdPartyStorage^") {
++            thirdPartyOrigin = String(rawPerm.dropFirst(16))
++            permission = .storageAccess
++        } else if rawPerm.starts(with: "3rdPartyFrameStorage^") {
++            thirdPartyOrigin = String(rawPerm.dropFirst(21))
++            permission = .storageAccess
++        } else if rawPerm == "trackingprotection-pb" {
++            permission = .tracking
++        }
++
++        return ContentPermission(
++            uri: dict["uri"] as! String,
++            thirdPartyOrigin: thirdPartyOrigin,
++            privateMode: dict["privateMode"] as! Bool,
++            permission: permission,
++            value: Value(rawValue: dict["value"] as! Int32)!,
++            // FIXME: Handle ContextID
++            contextId: nil,
++            principal: dict["principal"] as? String)
++    }
++}
++
++public struct MediaSource {
++    public enum Source {
++        case camera, screen, microphone, audiocapture, other
++    }
++
++    public enum MediaType {
++        case video, audio
++    }
++
++    /// A string giving a unique source identifier.
++    public let id: String
++
++    /// A string giving the name of the video source from the system (for example, "Camera 0,
++    /// Facing back, Orientation 90"). May be empty.
++    public let name: String?
++
++    public let source: Source
++
++    public let type: MediaType
++
++    static func fromDictionary(_ dict: [String: Any?]) -> MediaSource {
++        func parseSource(_ source: String) -> Source {
++            switch source {
++            case "camera":
++                return .camera
++            case "screen":
++                return .screen
++            case "window":
++                return .screen
++            case "browser":
++                return .screen
++            case "microphone":
++                return .microphone
++            case "audioCapture":
++                return .audiocapture
++            default:
++                return .other
++            }
++        }
++
++        func parseType(_ type: String) -> MediaType {
++            switch type {
++            case "videoinput":
++                return .video
++            case "audioinput":
++                return .audio
++            default:
++                fatalError("String: " + type + " is not a valid media type string")
++            }
++        }
++        return MediaSource(
++            id: dict["id"] as! String,
++            name: dict["name"] as? String,
++            source: parseSource(dict["source"] as! String),
++            type: parseType(dict["type"] as! String))
++    }
++}
++
++public struct SelectedMediaSources {
++    public let video: MediaSource? = nil
++    public let audio: MediaSource? = nil
++}
++
++public protocol PermissionDelegate {
++    /// Request content permission.
++    ///
++    /// Note, that in the case of `persistentStorage`, once permission has
++    /// been granted for a site, it cannot be revoked. If the permission has
++    /// previously been granted, it is the responsibility of the consuming app
++    /// to remember the permission and prevent the prompt from being redisplayed
++    /// to the user.
++    func onContentPermissionRequest(session: GeckoSession, perm: ContentPermission) async
++        -> ContentPermission.Value
++
++    /// Request content media permissions, including request for which video
++    /// and/or audio source to use.
++    ///
++    /// Media permissions will still be requested if the associated device
++    /// permissions have been denied if there are video or audio sources in that
++    /// category that can still be accessed. It is the responsibility of
++    /// consumers to ensure that media permission requests are not displayed in
++    /// this case.
++    func onMediaPermissionRequest(
++        session: GeckoSession, uri: String, video: [MediaSource]?, audio: [MediaSource]?
++    ) async -> SelectedMediaSources?
++}
++
++enum PermissionEvents: String, CaseIterable {
++    // FIXME: Figure out iOS equivalent to androidPermission msg
++    // case androidPermission = "GeckoView:AndroidPermission"
++    case contentPermission = "GeckoView:ContentPermission"
++    case mediaPermission = "GeckoView:MediaPermission"
++}
++
++func newPermissionHandler(_ session: GeckoSession) -> GeckoSessionHandler<
++    PermissionDelegate, PermissionEvents
++> {
++    GeckoSessionHandler(moduleName: "GeckoViewPermission", session: session) {
++        @MainActor session, delegate, event, message in
++        switch event {
++        case .contentPermission:
++            let result = await delegate?.onContentPermissionRequest(
++                session: session, perm: ContentPermission.fromDictionary(message!))
++            return (result ?? .prompt).rawValue
++
++        case .mediaPermission:
++            let videoDicts = message!["video"] as? [[String: Any?]]
++            let audioDicts = message!["audio"] as? [[String: Any?]]
++            let result = await delegate?.onMediaPermissionRequest(
++                session: session,
++                uri: message!["uri"] as! String,
++                video: videoDicts?.map(MediaSource.fromDictionary),
++                audio: audioDicts?.map(MediaSource.fromDictionary))
++            if result != nil {
++                return ["video": result?.video?.id, "audio": result?.video?.id]
++            } else {
++                // NOTE: This appears to match the behaviour of GeckoView-android, but is strange.
++                return false
++            }
++        }
++    }
++}
+diff --git a/mobile/macos/GeckoView/ProgressDelegate.swift b/mobile/macos/GeckoView/ProgressDelegate.swift
+new file mode 100644
+index 0000000000..6af2de2e48
+--- /dev/null
++++ b/mobile/macos/GeckoView/ProgressDelegate.swift
+@@ -0,0 +1,68 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import GeckoViewSupport
++
++public protocol ProgressDelegate {
++    /// A View has started loading content from the network.
++    func onPageStart(session: GeckoSession, url: String)
++
++    /// A View has finished loading content from the network.
++    func onPageStop(session: GeckoSession, success: Bool)
++
++    /// Page loading has progressed.
++    func onProgressChange(session: GeckoSession, progress: Int)
++
++    /// The security status has been updated.
++    // FIXME: Implement onSecurityChange & SecurityInformation
++    // func onSecurityChange(session: GeckoSession, securityInfo: SecurityInformation)
++
++    /// The browser session state has changed. This can happen in response to navigation, scrolling,
++    /// or form data changes; the session state passed includes the most up to date information on
++    /// all of these.
++    // FIXME: Implement onSessionStateChange & SessionState
++    // func onSessionStateChange(session: GeckoSession, sessionState: SessionState)
++}
++
++// All methods on ProgressDelegate are optional, provide default implementations.
++extension ProgressDelegate {
++    public func onPageStart(session: GeckoSession, url: String) {}
++    public func onPageStop(session: GeckoSession, success: Bool) {}
++    public func onProgressChange(session: GeckoSession, progress: Int) {}
++    // func onSecurityChange(session: GeckoSession, securityInfo: SecurityInformation) {}
++    // func onSessionStateChange(session: GeckoSession, sessionState: SessionState) {}
++}
++
++enum ProgressEvents: String, CaseIterable {
++    case pageStart = "GeckoView:PageStart"
++    case pageStop = "GeckoView:PageStop"
++    case progressChanged = "GeckoView:ProgressChanged"
++    case securityChanged = "GeckoView:SecurityChanged"
++    case stateUpdated = "GeckoView:StateUpdated"
++}
++
++func newProgressHandler(_ session: GeckoSession) -> GeckoSessionHandler<
++    ProgressDelegate, ProgressEvents
++> {
++    GeckoSessionHandler(moduleName: "GeckoViewProgress", session: session) {
++        @MainActor session, delegate, event, message in
++        switch event {
++        case .pageStart:
++            delegate?.onPageStart(session: session, url: message!["uri"] as! String)
++            return nil
++        case .pageStop:
++            delegate?.onPageStop(session: session, success: message!["success"] as! Bool)
++            return nil
++        case .progressChanged:
++            delegate?.onProgressChange(session: session, progress: message!["progress"] as! Int)
++            return nil
++        case .securityChanged:
++            // TODO: Implement
++            return nil
++        case .stateUpdated:
++            // TODO: Implement
++            return nil
++        }
++    }
++}
+diff --git a/mobile/macos/GeckoView/PromptDelegate.swift b/mobile/macos/GeckoView/PromptDelegate.swift
+new file mode 100644
+index 0000000000..b307e0cb83
+--- /dev/null
++++ b/mobile/macos/GeckoView/PromptDelegate.swift
+@@ -0,0 +1,307 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++import Foundation
++import GeckoViewSupport
++
++// Page-initiated prompts: JavaScript alert/confirm/prompt, HTTP authentication, <select> dropdowns,
++// <input type=file|color|date|...>, and blocked popups/redirects. Gecko waits for the answer, so a
++// delegate should respond; the default implementations decline every prompt.
++
++public struct AlertPrompt {
++    public let title: String?
++    public let message: String?
++    /// Text of the "don't show again" style checkbox, if the prompt has one.
++    public let checkMessage: String?
++}
++
++public struct ButtonPrompt {
++    public struct Button {
++        public enum Role: Int {
++            case positive = 0, neutral = 1, negative = 2
++        }
++        public let role: Role
++        public let title: String
++    }
++    public let title: String?
++    public let message: String?
++    public let checkMessage: String?
++    /// Ordered positive, neutral, negative; only the buttons the page asked for.
++    public let buttons: [Button]
++}
++
++public struct ButtonPromptResult {
++    public var role: ButtonPrompt.Button.Role
++    public var isChecked: Bool
++    public init(role: ButtonPrompt.Button.Role, isChecked: Bool = false) {
++        self.role = role
++        self.isChecked = isChecked
++    }
++}
++
++public struct TextPrompt {
++    public let title: String?
++    public let message: String?
++    public let defaultValue: String?
++    public let checkMessage: String?
++}
++
++public struct TextPromptResult {
++    public var text: String
++    public var isChecked: Bool
++    public init(text: String, isChecked: Bool = false) {
++        self.text = text
++        self.isChecked = isChecked
++    }
++}
++
++public struct AuthPrompt {
++    public enum Mode {
++        /// Username and password.
++        case auth
++        /// Password only (the username is fixed).
++        case password
++    }
++    public let mode: Mode
++    public let title: String?
++    public let message: String?
++    public let uri: String?
++    public let username: String?
++    public let password: String?
++}
++
++public struct AuthPromptResult {
++    public var username: String?
++    public var password: String
++    public init(username: String?, password: String) {
++        self.username = username
++        self.password = password
++    }
++}
++
++public struct ChoicePrompt {
++    public struct Choice {
++        /// Identifier to return in the result.
++        public let id: String
++        public let label: String?
++        public let isDisabled: Bool
++        public let isSelected: Bool
++        public let isSeparator: Bool
++        /// Present for option groups.
++        public let items: [Choice]?
++    }
++    public enum Mode {
++        case single, multiple
++    }
++    public let title: String?
++    public let message: String?
++    public let mode: Mode
++    public let choices: [Choice]
++}
++
++public struct ColorPrompt {
++    public let title: String?
++    /// Initial color as `#rrggbb`.
++    public let value: String?
++}
++
++public struct DateTimePrompt {
++    /// The input type: `date`, `time`, `datetime-local`, `month` or `week`.
++    public let mode: String
++    public let value: String?
++    public let min: String?
++    public let max: String?
++    public let step: String?
++}
++
++public struct FilePrompt {
++    public enum Mode {
++        case single, multiple, folder
++    }
++    public let title: String?
++    public let mode: Mode
++    public let mimeTypes: [String]
++    /// Nonzero when the page asked for camera capture.
++    public let capture: Int
++}
++
++public struct PopupPrompt {
++    public let targetUri: String
++}
++
++public struct RedirectPrompt {
++    public let targetUri: String
++}
++
++public protocol PromptDelegate {
++    /// A JavaScript `alert`. Return the state of the checkbox, if the prompt had one.
++    func onAlertPrompt(session: GeckoSession, prompt: AlertPrompt) async -> Bool
++    /// A JavaScript `confirm` or other prompt with buttons. Return nil to dismiss.
++    func onButtonPrompt(session: GeckoSession, prompt: ButtonPrompt) async -> ButtonPromptResult?
++    /// A JavaScript `prompt`. Return nil to cancel.
++    func onTextPrompt(session: GeckoSession, prompt: TextPrompt) async -> TextPromptResult?
++    /// HTTP or proxy authentication. Return nil to cancel.
++    func onAuthPrompt(session: GeckoSession, prompt: AuthPrompt) async -> AuthPromptResult?
++    /// A `<select>`: return the ids of the chosen entries, or nil to cancel.
++    func onChoicePrompt(session: GeckoSession, prompt: ChoicePrompt) async -> [String]?
++    /// `<input type=color>`: return `#rrggbb`, or nil to cancel.
++    func onColorPrompt(session: GeckoSession, prompt: ColorPrompt) async -> String?
++    /// `<input type=date|time|...>`: return the new value in the input's format, or nil to cancel.
++    func onDateTimePrompt(session: GeckoSession, prompt: DateTimePrompt) async -> String?
++    /// `<input type=file>`: return the chosen file URLs, or nil to cancel.
++    func onFilePrompt(session: GeckoSession, prompt: FilePrompt) async -> [URL]?
++    /// A blocked popup window: return true to allow it.
++    func onPopupPrompt(session: GeckoSession, prompt: PopupPrompt) async -> Bool
++    /// A blocked redirect: return true to allow it.
++    func onRedirectPrompt(session: GeckoSession, prompt: RedirectPrompt) async -> Bool
++}
++
++// All methods on PromptDelegate are optional; unhandled prompts are declined.
++extension PromptDelegate {
++    public func onAlertPrompt(session: GeckoSession, prompt: AlertPrompt) async -> Bool { false }
++    public func onButtonPrompt(session: GeckoSession, prompt: ButtonPrompt) async -> ButtonPromptResult? { nil }
++    public func onTextPrompt(session: GeckoSession, prompt: TextPrompt) async -> TextPromptResult? { nil }
++    public func onAuthPrompt(session: GeckoSession, prompt: AuthPrompt) async -> AuthPromptResult? { nil }
++    public func onChoicePrompt(session: GeckoSession, prompt: ChoicePrompt) async -> [String]? { nil }
++    public func onColorPrompt(session: GeckoSession, prompt: ColorPrompt) async -> String? { nil }
++    public func onDateTimePrompt(session: GeckoSession, prompt: DateTimePrompt) async -> String? { nil }
++    public func onFilePrompt(session: GeckoSession, prompt: FilePrompt) async -> [URL]? { nil }
++    public func onPopupPrompt(session: GeckoSession, prompt: PopupPrompt) async -> Bool { false }
++    public func onRedirectPrompt(session: GeckoSession, prompt: RedirectPrompt) async -> Bool { false }
++}
++
++struct NullPromptDelegate: PromptDelegate {}
++
++enum PromptEvents: String, CaseIterable {
++    case prompt = "GeckoView:Prompt"
++    case dismiss = "GeckoView:Prompt:Dismiss"
++    case update = "GeckoView:Prompt:Update"
++}
++
++private typealias Dict = [String: Any?]
++
++private func string(_ d: Dict, _ key: String) -> String? { d[key] as? String ?? nil }
++private func dict(_ v: Any??) -> Dict? { (v ?? nil) as? Dict }
++
++private func parseChoice(_ d: Dict) -> ChoicePrompt.Choice {
++    ChoicePrompt.Choice(
++        id: string(d, "id") ?? "",
++        label: string(d, "label"),
++        isDisabled: d["disabled"] as? Bool ?? false,
++        isSelected: d["selected"] as? Bool ?? false,
++        isSeparator: d["separator"] as? Bool ?? false,
++        items: (d["items"] as? [Dict])?.map(parseChoice))
++}
++
++private func buttons(_ p: Dict) -> [ButtonPrompt.Button] {
++    // null entries arrive as NSNull, which does not cast to String?.
++    let titles = (p["btnTitle"] as? [Any])?.map { $0 as? String } ?? []
++    let custom = (p["btnCustomTitle"] as? [Any])?.map { $0 as? String } ?? []
++    let names = ["ok": "OK", "cancel": "Cancel", "yes": "Yes", "no": "No"]
++    return (0..<3).compactMap { i in
++        guard i < titles.count, let key = titles[i], let role = ButtonPrompt.Button.Role(rawValue: i)
++        else { return nil }
++        let title = key == "custom" ? (i < custom.count ? custom[i] : nil) ?? "" : names[key] ?? key
++        return ButtonPrompt.Button(role: role, title: title)
++    }
++}
++
++@MainActor
++private func handlePrompt(_ session: GeckoSession, _ delegate: PromptDelegate, _ p: Dict) async -> Any? {
++    if ProcessInfo.processInfo.environment["GECKOVIEW_LOG_PROMPTS"] != nil { print("[geckoview] prompt: \(p)") }
++    let title = string(p, "title"), message = string(p, "msg")
++    let checkMessage = (p["hasCheck"] as? Bool ?? false) ? string(p, "checkMsg") : nil
++
++    switch string(p, "type") {
++    case "alert":
++        let checked = await delegate.onAlertPrompt(
++            session: session, prompt: AlertPrompt(title: title, message: message, checkMessage: checkMessage))
++        return ["checkValue": checked]
++
++    case "button":
++        let r = await delegate.onButtonPrompt(
++            session: session,
++            prompt: ButtonPrompt(title: title, message: message, checkMessage: checkMessage, buttons: buttons(p)))
++        return r.map { ["button": $0.role.rawValue, "checkValue": $0.isChecked] as [String: Any] }
++
++    case "text":
++        let r = await delegate.onTextPrompt(
++            session: session,
++            prompt: TextPrompt(
++                title: title, message: message, defaultValue: string(p, "value"), checkMessage: checkMessage))
++        return r.map { ["text": $0.text, "checkValue": $0.isChecked] as [String: Any] } ?? [String: Any]()
++
++    case "auth":
++        let o = dict(p["options"]) ?? [:]
++        let r = await delegate.onAuthPrompt(
++            session: session,
++            prompt: AuthPrompt(
++                mode: string(p, "mode") == "password" ? .password : .auth, title: title, message: message,
++                uri: string(o, "uri"), username: string(o, "username"), password: string(o, "password")))
++        guard let r else { return [String: Any]() }
++        var result: [String: Any] = ["password": r.password]
++        if let username = r.username { result["username"] = username }
++        return result
++
++    case "choice":
++        let r = await delegate.onChoicePrompt(
++            session: session,
++            prompt: ChoicePrompt(
++                title: title, message: message, mode: string(p, "mode") == "multiple" ? .multiple : .single,
++                choices: (p["choices"] as? [Dict] ?? []).map(parseChoice)))
++        return r.map { ["choices": $0] as [String: Any] }
++
++    case "color":
++        let r = await delegate.onColorPrompt(session: session, prompt: ColorPrompt(title: title, value: string(p, "value")))
++        return r.map { ["color": $0] as [String: Any] }
++
++    case "datetime":
++        let r = await delegate.onDateTimePrompt(
++            session: session,
++            prompt: DateTimePrompt(
++                mode: string(p, "mode") ?? "date", value: string(p, "value"), min: string(p, "min"),
++                max: string(p, "max"), step: string(p, "step")))
++        return r.map { ["datetime": $0] as [String: Any] }
++
++    case "file":
++        let mode: FilePrompt.Mode =
++            switch string(p, "mode") {
++            case "multiple": .multiple
++            case "folder": .folder
++            default: .single
++            }
++        let r = await delegate.onFilePrompt(
++            session: session,
++            prompt: FilePrompt(
++                title: title, mode: mode, mimeTypes: p["mimeTypes"] as? [String] ?? [],
++                capture: p["capture"] as? Int ?? 0))
++        // Gecko turns these into nsIFile objects, so it needs POSIX paths, not file:// URLs.
++        return r.map { ["files": $0.map { $0.path }] as [String: Any] }
++
++    case "popup":
++        let ok = await delegate.onPopupPrompt(session: session, prompt: PopupPrompt(targetUri: string(p, "targetUri") ?? ""))
++        return ["response": ok]
++
++    case "redirect":
++        let ok = await delegate.onRedirectPrompt(
++            session: session, prompt: RedirectPrompt(targetUri: string(p, "targetUri") ?? ""))
++        return ["response": ok]
++
++    default:
++        return nil
++    }
++}
++
++func newPromptHandler(_ session: GeckoSession) -> GeckoSessionHandler<PromptDelegate, PromptEvents> {
++    GeckoSessionHandler(moduleName: "GeckoViewPrompter", session: session) {
++        @MainActor session, delegate, event, message in
++        switch event {
++        case .dismiss, .update:
++            return nil
++        case .prompt:
++            guard let delegate, let prompt = dict(message?["prompt"]) else { return nil }
++            return await handlePrompt(session, delegate, prompt)
++        }
++    }
++}
+diff --git a/mobile/macos/GeckoView/include/gecko_view.h b/mobile/macos/GeckoView/include/gecko_view.h
+new file mode 100644
+index 0000000000..1d76bf1ca1
+--- /dev/null
++++ b/mobile/macos/GeckoView/include/gecko_view.h
+@@ -0,0 +1,66 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef GECKO_VIEW_H
++#define GECKO_VIEW_H
++
++#include "gecko_view_types.h"
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/* Threading: every call must be made on the main thread, which Gecko owns. */
++
++/* Starts Gecko and runs the application event loop on the calling (main) thread.
++ * `ready` is called once, on the main thread, when sessions can be opened.
++ * Returns only when Gecko quits. argv is passed on to Gecko (e.g. --profile <dir>). */
++int gv_run(int argc, char** argv, void (*ready)(void* user_data), void* user_data);
++
++gv_session* gv_session_create(void);
++/* Closes the session if open and frees it. */
++void gv_session_destroy(gv_session* session);
++
++/* Copies the callbacks; may be called before or after gv_session_open. */
++void gv_session_set_callbacks(gv_session* session, const gv_session_callbacks* callbacks);
++
++/* Shows standard AppKit dialogs for page prompts (alert/confirm/prompt, HTTP auth, <select>, file,
++ * color and date inputs, blocked popups). Call before gv_session_open; without it prompts are declined. */
++void gv_session_use_default_prompts(gv_session* session);
++
++/* Opens the session's window. Call from `ready` or later. Returns false on failure. */
++bool gv_session_open(gv_session* session);
++void gv_session_close(gv_session* session);
++
++void gv_session_load_uri(gv_session* session, const char* uri);
++void gv_session_reload(gv_session* session);
++void gv_session_stop(gv_session* session);
++void gv_session_go_back(gv_session* session);
++void gv_session_go_forward(gv_session* session);
++void gv_session_set_active(gv_session* session, bool active);
++
++/* Returns the NSView showing the (open) session, to add to an existing NSWindow / view
++ * hierarchy. The pointer is owned by the session (not retained for the caller). */
++void* gv_session_view(gv_session* session);
++
++/* Convenience for hosts without their own UI: shows the session in a new titled window. */
++void gv_session_show_in_window(gv_session* session, int width, int height, const char* title);
++
++/* Runs fn(user_data) on the main thread after `seconds`. For bindings that have no
++ * main-thread scheduler of their own. */
++void gv_main_after(double seconds, void (*fn)(void* user_data), void* user_data);
++
++/* Best-effort: saves the currently composited page as a PNG. Returns false if nothing has
++ * been composited yet or the file cannot be written. */
++bool gv_session_save_snapshot(gv_session* session, const char* png_path);
++
++/* Sends a left click at (x, y) in points from the top-left of the page view, through the host window like
++ * a real event. For automation and tests. */
++void gv_session_click(gv_session* session, double x, double y);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* GECKO_VIEW_H */
+diff --git a/mobile/macos/GeckoView/include/gecko_view_types.h b/mobile/macos/GeckoView/include/gecko_view_types.h
+new file mode 100644
+index 0000000000..ccd26bf12d
+--- /dev/null
++++ b/mobile/macos/GeckoView/include/gecko_view_types.h
+@@ -0,0 +1,36 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef GECKO_VIEW_TYPES_H
++#define GECKO_VIEW_TYPES_H
++
++#include <stdbool.h>
++#include <stddef.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/* Opaque handle for one browsing session (one GeckoView window). */
++typedef struct gv_session gv_session;
++
++/* Session event callbacks. All are optional (NULL = ignored) and are invoked on the
++ * main thread. Strings are valid only for the duration of the call. Set
++ * struct_size = sizeof(gv_session_callbacks) so the struct can grow compatibly. */
++typedef struct gv_session_callbacks {
++  size_t struct_size;
++  void* user_data;
++  void (*on_page_start)(gv_session* session, const char* url, void* user_data);
++  void (*on_page_stop)(gv_session* session, bool success, void* user_data);
++  void (*on_progress)(gv_session* session, int percent, void* user_data);
++  void (*on_location_change)(gv_session* session, const char* url, void* user_data);
++  void (*on_can_go_back)(gv_session* session, bool can_go_back, void* user_data);
++  void (*on_can_go_forward)(gv_session* session, bool can_go_forward, void* user_data);
++} gv_session_callbacks;
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* GECKO_VIEW_TYPES_H */
+diff --git a/mobile/macos/app.mozbuild b/mobile/macos/app.mozbuild
+new file mode 100644
+index 0000000000..8c5d7b9348
+--- /dev/null
++++ b/mobile/macos/app.mozbuild
+@@ -0,0 +1,9 @@
++# This Source Code Form is subject to the terms of the Mozilla Public
++# License, v. 2.0. If a copy of the MPL was not distributed with this
++# file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++include("/toolkit/toolkit.mozbuild")
++
++DIRS += [
++    "/mobile/macos",
++]
+diff --git a/mobile/macos/app/mobile.js b/mobile/macos/app/mobile.js
+new file mode 100644
+index 0000000000..f614a834b1
+--- /dev/null
++++ b/mobile/macos/app/mobile.js
+@@ -0,0 +1,12 @@
++#filter dumbComments emptyLines substitution
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++pref("page_load.progressbar_completion", 2);
++
++pref("ui.mouse.right_click.select_under_cursor", false);
++
++pref("dom.disable_open_during_load", true);
++
++pref("dom.forms.html_color_picker.enabled", false);
+diff --git a/mobile/macos/app/moz.build b/mobile/macos/app/moz.build
+new file mode 100644
+index 0000000000..83578b6b66
+--- /dev/null
++++ b/mobile/macos/app/moz.build
+@@ -0,0 +1,10 @@
++# This Source Code Form is subject to the terms of the Mozilla Public
++# License, v. 2.0. If a copy of the MPL was not distributed with this
++# file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++with Files("**"):
++    BUG_COMPONENT = ("GeckoView", "General")
++
++JS_PREFERENCE_PP_FILES += [
++    "mobile.js",
++]
+diff --git a/mobile/macos/branding/unofficial/configure.sh b/mobile/macos/branding/unofficial/configure.sh
+new file mode 100644
+index 0000000000..843cd689b4
+--- /dev/null
++++ b/mobile/macos/branding/unofficial/configure.sh
+@@ -0,0 +1,5 @@
++# This Source Code Form is subject to the terms of the Mozilla Public
++# License, v. 2.0. If a copy of the MPL was not distributed with this
++# file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++MOZ_APP_DISPLAYNAME=GeckoView
+diff --git a/mobile/macos/confvars.sh b/mobile/macos/confvars.sh
+new file mode 100644
+index 0000000000..52a7ac2834
+--- /dev/null
++++ b/mobile/macos/confvars.sh
+@@ -0,0 +1,6 @@
++# This Source Code Form is subject to the terms of the Mozilla Public
++# License, v. 2.0. If a copy of the MPL was not distributed with this
++# file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++MOZ_BRANDING_DIRECTORY=mobile/macos/branding/unofficial
++MOZ_OFFICIAL_BRANDING_DIRECTORY=mobile/macos/branding/unofficial
+diff --git a/mobile/macos/moz.build b/mobile/macos/moz.build
+new file mode 100644
+index 0000000000..28e4eb428e
+--- /dev/null
++++ b/mobile/macos/moz.build
+@@ -0,0 +1,11 @@
++# This Source Code Form is subject to the terms of the Mozilla Public
++# License, v. 2.0. If a copy of the MPL was not distributed with this
++# file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++with Files("**"):
++    BUG_COMPONENT = ("Core", "General")
++
++DIRS += [
++    "../shared",
++    "app",
++]
+diff --git a/mobile/macos/moz.configure b/mobile/macos/moz.configure
+new file mode 100644
+index 0000000000..3f487c5802
+--- /dev/null
++++ b/mobile/macos/moz.configure
+@@ -0,0 +1,21 @@
++# This Source Code Form is subject to the terms of the Mozilla Public
++# License, v. 2.0. If a copy of the MPL was not distributed with this
++# file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++imply_option("MOZ_GECKOVIEW_HISTORY", True)
++
++set_define("MOZ_GECKOVIEW_MACOS", True)
++
++imply_option("MOZ_APP_VENDOR", "Mozilla")
++imply_option("MOZ_APP_BASENAME", "GeckoView")
++imply_option("MOZ_APP_ID", "{8e3ba928-3798-4bcd-9b64-c788f2d954d3}")
++
++
++@depends(target)
++def check_target(target):
++    if target.os != "OSX":
++        die("Cannot build mobile/macos with a target other than a macOS one")
++
++
++include("../shared/moz.configure")
++include("../../toolkit/moz.configure")
+diff --git a/widget/cocoa/geckoview/CocoaBridge.h b/widget/cocoa/geckoview/CocoaBridge.h
+new file mode 100644
+index 0000000000..fc727438c0
+--- /dev/null
++++ b/widget/cocoa/geckoview/CocoaBridge.h
+@@ -0,0 +1,26 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef CocoaBridge_h
++#define CocoaBridge_h
++
++#include "nsCOMPtr.h"
++#include "nsIGeckoViewBridge.h"
++
++class nsCocoaGeckoViewBridge final : public nsIGeckoViewBridge {
++ public:
++  NS_DECL_ISUPPORTS
++  NS_DECL_NSIGECKOVIEWBRIDGE
++
++  NS_FORWARD_SAFE_NSIGECKOVIEWEVENTDISPATCHER(mEventDispatcher)
++
++  nsCocoaGeckoViewBridge();
++
++ private:
++  ~nsCocoaGeckoViewBridge();
++
++  nsCOMPtr<nsIGeckoViewEventDispatcher> mEventDispatcher;
++};
++
++#endif  // CocoaBridge_h
+diff --git a/widget/cocoa/geckoview/CocoaBridge.mm b/widget/cocoa/geckoview/CocoaBridge.mm
+new file mode 100644
+index 0000000000..38b5d34764
+--- /dev/null
++++ b/widget/cocoa/geckoview/CocoaBridge.mm
+@@ -0,0 +1,49 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#include "CocoaBridge.h"
++
++#import "mozilla/widget/GeckoViewSupport.h"
++
++#include "mozilla/widget/EventDispatcher.h"
++
++using namespace mozilla::widget;
++
++static id<SwiftGeckoViewRuntime> gRuntime;
++
++extern "C" MOZ_EXPORT void GeckoViewSetRuntime(
++    id<SwiftGeckoViewRuntime> aRuntime) {
++  gRuntime = [aRuntime retain];
++}
++
++id<SwiftGeckoViewRuntime> mozilla::widget::GetSwiftRuntime() {
++  return gRuntime;
++}
++
++id<GeckoProcessExtension> mozilla::widget::GetCurrentProcessExtension() {
++  return nil;
++}
++
++NS_IMPL_ISUPPORTS(nsCocoaGeckoViewBridge, nsIGeckoViewEventDispatcher,
++                  nsIGeckoViewBridge)
++
++nsCocoaGeckoViewBridge::nsCocoaGeckoViewBridge() {
++  auto dispatcher = mozilla::MakeRefPtr<mozilla::widget::EventDispatcher>();
++  dispatcher->Attach([GetSwiftRuntime() runtimeDispatcher]);
++  dispatcher->Activate();
++  mEventDispatcher = dispatcher;
++}
++
++NS_IMETHODIMP
++nsCocoaGeckoViewBridge::GetDispatcherByName(
++    const char* aName, nsIGeckoViewEventDispatcher** aResult) {
++  mozilla::AssertIsOnMainThread();
++  auto dispatcher = mozilla::MakeRefPtr<mozilla::widget::EventDispatcher>();
++  dispatcher->Attach([GetSwiftRuntime() dispatcherByName:aName]);
++  dispatcher->Activate();
++  dispatcher.forget(aResult);
++  return NS_OK;
++}
++
++nsCocoaGeckoViewBridge::~nsCocoaGeckoViewBridge() = default;
+diff --git a/widget/cocoa/geckoview/EventDispatcher.h b/widget/cocoa/geckoview/EventDispatcher.h
+new file mode 100644
+index 0000000000..285e855e3d
+--- /dev/null
++++ b/widget/cocoa/geckoview/EventDispatcher.h
+@@ -0,0 +1,47 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef mozilla_widget_EventDispatcher_h
++#define mozilla_widget_EventDispatcher_h
++
++#include <CoreFoundation/CoreFoundation.h>
++#include <objc/objc.h>
++
++#include "mozilla/widget/EventDispatcherBase.h"
++
++namespace mozilla::widget {
++
++/**
++ * EventDispatcher is the Gecko counterpart to the Swift EventDispatcher class.
++ * Together, they make up a unified event bus. Events dispatched from the Swift
++ * side may notify event listeners on the Gecko side, and vice versa.
++ */
++class EventDispatcher final : public EventDispatcherBase {
++ public:
++  void Attach(id aDispatcher);
++  void Detach();
++
++  void Activate() MOZ_REQUIRES(sMainThreadCapability);
++
++  bool HasEmbedderListener(const nsAString& aEvent) override
++      MOZ_REQUIRES(sMainThreadCapability);
++  nsresult DispatchToEmbedder(JSContext* aCx, const nsAString& aEvent,
++                              JS::Handle<JS::Value> aData,
++                              nsIGeckoViewEventCallback* aCallback) override
++      MOZ_REQUIRES(sMainThreadCapability);
++
++  static nsresult UnboxBundle(JSContext* aCx, CFDictionaryRef aData,
++                              JS::MutableHandle<JS::Value> aOut);
++
++ private:
++  virtual ~EventDispatcher();
++
++  void Shutdown() MOZ_REQUIRES(sMainThreadCapability);
++
++  id mDispatcher MOZ_GUARDED_BY(sMainThreadCapability) = nullptr;
++};
++
++}  // namespace mozilla::widget
++
++#endif  // mozilla_widget_EventDispatcher_h
+diff --git a/widget/cocoa/geckoview/EventDispatcher.mm b/widget/cocoa/geckoview/EventDispatcher.mm
+new file mode 100644
+index 0000000000..b0a8b35152
+--- /dev/null
++++ b/widget/cocoa/geckoview/EventDispatcher.mm
+@@ -0,0 +1,589 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#include "EventDispatcher.h"
++
++#include "CFTypeRefPtr.h"
++#include "jsapi.h"
++#include "mozilla/MacStringHelpers.h"
++#include "mozilla/dom/ScriptSettings.h"
++#include "mozilla/dom/TypedArray.h"
++#include "mozilla/widget/GeckoViewSupport.h"
++
++using namespace mozilla;
++using namespace mozilla::widget;
++
++namespace mozilla::widget::detail {
++
++nsresult BoxValue(JSContext* aCx, JS::Handle<JS::Value> aData,
++                  CFTypeRefPtr<CFTypeRef>& aOut);
++
++nsresult BoxObject(JSContext* aCx, JS::Handle<JSObject*> aObj,
++                   CFTypeRefPtr<CFTypeRef>& aOut) {
++  JS::Rooted<JS::IdVector> ids(aCx, JS::IdVector(aCx));
++  if (!JS_Enumerate(aCx, aObj, &ids)) {
++    return NS_ERROR_FAILURE;
++  }
++
++  auto dict = CFTypeRefPtr<CFMutableDictionaryRef>::WrapUnderCreateRule(
++      CFDictionaryCreateMutable(kCFAllocatorDefault, (CFIndex)ids.length(),
++                                &kCFCopyStringDictionaryKeyCallBacks,
++                                &kCFTypeDictionaryValueCallBacks));
++  if (!dict) {
++    return NS_ERROR_OUT_OF_MEMORY;
++  }
++
++  CFTypeRefPtr<CFTypeRef> valCF;
++  JS::Rooted<JS::Value> valJS(aCx);
++  for (size_t i = 0; i < ids.length(); ++i) {
++    nsAutoJSString id;
++    if (!id.init(aCx, ids[i])) {
++      return NS_ERROR_FAILURE;
++    }
++    auto key = CFTypeRefPtr<CFStringRef>::WrapUnderCreateRule(
++        CFStringCreateWithCharacters(kCFAllocatorDefault,
++                                     (const UniChar*)id.BeginReading(),
++                                     (CFIndex)id.Length()));
++    if (!key) {
++      return NS_ERROR_OUT_OF_MEMORY;
++    }
++    if (!JS_GetPropertyById(aCx, aObj, ids[i], &valJS)) {
++      return NS_ERROR_FAILURE;
++    }
++    nsresult rv = BoxValue(aCx, valJS, valCF);
++    NS_ENSURE_SUCCESS(rv, rv);
++    CFDictionaryAddValue(dict.get(), key.get(), valCF ? valCF.get() : kCFNull);
++  }
++
++  // NOTE: A CFRetain() and CFRelease() could be avoided here if we could steal
++  // the pointer from `dict`.
++  aOut.AssignUnderGetRule(dict.get());
++  return NS_OK;
++}
++
++nsresult BoxArray(JSContext* aCx, JS::Handle<JSObject*> aArray,
++                  CFTypeRefPtr<CFTypeRef>& aOut) {
++  uint32_t length = 0;
++  if (!JS::GetArrayLength(aCx, aArray, &length)) {
++    return NS_ERROR_FAILURE;
++  }
++
++  auto array =
++      CFTypeRefPtr<CFMutableArrayRef>::WrapUnderCreateRule(CFArrayCreateMutable(
++          kCFAllocatorDefault, (CFIndex)length, &kCFTypeArrayCallBacks));
++  if (!array) {
++    return NS_ERROR_OUT_OF_MEMORY;
++  }
++
++  CFTypeRefPtr<CFTypeRef> valCF;
++  JS::Rooted<JS::Value> valJS(aCx);
++  for (size_t i = 0; i < length; ++i) {
++    if (!JS_GetElement(aCx, aArray, i, &valJS)) {
++      return NS_ERROR_FAILURE;
++    }
++    nsresult rv = BoxValue(aCx, valJS, valCF);
++    NS_ENSURE_SUCCESS(rv, rv);
++    // JS null/undefined become NSNull, as in BoxObject; a null pointer would crash CFArray.
++    CFArrayAppendValue(array.get(), valCF ? valCF.get() : kCFNull);
++  }
++
++  // NOTE: A CFRetain() and CFRelease() could be avoided here if we could steal
++  // the pointer from `array`.
++  aOut.AssignUnderGetRule(array.get());
++  return NS_OK;
++}
++
++nsresult BoxTypedArray(JSContext* aCx, JS::Handle<JSObject*> aTypedArray,
++                       CFTypeRefPtr<CFTypeRef>& aOut) {
++  dom::RootedSpiderMonkeyInterface<dom::Uint8Array> typedArray(aCx);
++  if (!typedArray.Init(aTypedArray)) {
++    return NS_ERROR_INVALID_ARG;
++  }
++  if (JS::IsArrayBufferViewShared(typedArray.Obj())) {
++    return NS_ERROR_INVALID_ARG;
++  }
++  if (JS::IsLargeArrayBufferView(typedArray.Obj())) {
++    return NS_ERROR_INVALID_ARG;
++  }
++  if (JS::IsResizableArrayBufferView(typedArray.Obj())) {
++    return NS_ERROR_INVALID_ARG;
++  }
++
++  typedArray.ProcessData(
++      [&](const Span<uint8_t>& aData, JS::AutoCheckCannotGC&&) {
++        aOut.AssignUnderCreateRule(CFDataCreate(
++            kCFAllocatorDefault, aData.data(), (CFIndex)aData.size()));
++      });
++  if (!aOut) {
++    return NS_ERROR_OUT_OF_MEMORY;
++  }
++  return NS_OK;
++}
++
++nsresult BoxValue(JSContext* aCx, JS::Handle<JS::Value> aData,
++                  CFTypeRefPtr<CFTypeRef>& aOut) {
++  if (aData.isNullOrUndefined()) {
++    aOut = nullptr;
++  } else if (aData.isBoolean()) {
++    aOut.AssignUnderGetRule(aData.toBoolean() ? kCFBooleanTrue
++                                              : kCFBooleanFalse);
++  } else if (aData.isInt32()) {
++    int32_t value = aData.toInt32();
++    aOut.AssignUnderCreateRule(
++        CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt32Type, &value));
++    return aOut ? NS_OK : NS_ERROR_OUT_OF_MEMORY;
++  } else if (aData.isNumber()) {
++    double value = aData.toDouble();
++    aOut.AssignUnderCreateRule(
++        CFNumberCreate(kCFAllocatorDefault, kCFNumberDoubleType, &value));
++    return aOut ? NS_OK : NS_ERROR_OUT_OF_MEMORY;
++  } else if (aData.isString()) {
++    nsAutoJSString str;
++    if (!str.init(aCx, aData)) {
++      return NS_ERROR_OUT_OF_MEMORY;
++    }
++    aOut.AssignUnderCreateRule(CFStringCreateWithCharacters(
++        kCFAllocatorDefault, (const UniChar*)str.BeginReading(),
++        (CFIndex)str.Length()));
++    return aOut ? NS_OK : NS_ERROR_OUT_OF_MEMORY;
++  } else if (aData.isObject()) {
++    JS::Rooted<JSObject*> obj(aCx, &aData.toObject());
++
++    // Array objects
++    bool isArray = false;
++    if (!JS::IsArrayObject(aCx, obj, &isArray)) {
++      return NS_ERROR_FAILURE;
++    }
++    if (isArray) {
++      return BoxArray(aCx, obj, aOut);
++    }
++
++    // Typed array objects
++    if (JS_IsTypedArrayObject(obj)) {
++      return BoxTypedArray(aCx, obj, aOut);
++    }
++
++    // Plain JS objects
++    return BoxObject(aCx, obj, aOut);
++  } else {
++    return NS_ERROR_INVALID_ARG;
++  }
++  return NS_OK;
++}
++
++nsresult BoxData(const nsAString& aEvent, JSContext* aCx,
++                 JS::Handle<JS::Value> aData, CFTypeRefPtr<CFTypeRef>& aOut,
++                 bool aObjectOnly) {
++  nsresult rv = NS_ERROR_INVALID_ARG;
++
++  if (!aObjectOnly) {
++    rv = BoxValue(aCx, aData, aOut);
++  } else if (aData.isNullOrUndefined()) {
++    aOut = nil;
++    rv = NS_OK;
++  } else if (aData.isObject()) {
++    JS::Rooted<JSObject*> obj(aCx, &aData.toObject());
++    rv = BoxObject(aCx, obj, aOut);
++  }
++
++  if (rv != NS_ERROR_INVALID_ARG) {
++    return rv;
++  }
++
++  NS_ConvertUTF16toUTF8 event(aEvent);
++  if (JS_IsExceptionPending(aCx)) {
++    JS::WarnUTF8(aCx, "Error dispatching %s", event.get());
++  } else {
++    JS_ReportErrorUTF8(aCx, "Invalid event data for %s", event.get());
++  }
++  return NS_ERROR_INVALID_ARG;
++}
++
++nsresult UnboxValue(JSContext* aCx, CFTypeRef aData,
++                    JS::MutableHandle<JS::Value> aOut);
++
++nsresult UnboxString(JSContext* aCx, CFStringRef aValue,
++                     JS::MutableHandle<JS::Value> aOut) {
++  CFIndex length = CFStringGetLength(aValue);
++
++  JS::UniqueTwoByteChars chars(
++      (char16_t*)JS_string_malloc(aCx, length * sizeof(char16_t)));
++  if (!chars) {
++    return NS_ERROR_OUT_OF_MEMORY;
++  }
++
++  CFStringGetCharacters(aValue, CFRangeMake(0, length), (UniChar*)chars.get());
++
++  JSString* str = JS_NewUCString(aCx, std::move(chars), length);
++  if (!str) {
++    return NS_ERROR_OUT_OF_MEMORY;
++  }
++  aOut.setString(str);
++  return NS_OK;
++}
++
++nsresult UnboxBundle(JSContext* aCx, CFDictionaryRef aData,
++                     JS::MutableHandle<JS::Value> aOut) {
++  size_t count = CFDictionaryGetCount(aData);
++
++  AutoTArray<CFTypeRef, 10> keys;
++  AutoTArray<CFTypeRef, 10> values;
++  keys.SetLength(count);
++  values.SetLength(count);
++  CFDictionaryGetKeysAndValues(aData, keys.Elements(), values.Elements());
++
++  JS::Rooted<JSObject*> obj(aCx, JS_NewPlainObject(aCx));
++  if (!obj) {
++    return NS_ERROR_OUT_OF_MEMORY;
++  }
++
++  JS::Rooted<JS::Value> key(aCx);
++  JS::Rooted<JS::Value> value(aCx);
++  JS::Rooted<jsid> id(aCx);
++  for (size_t i = 0; i < count; ++i) {
++    nsresult rv = UnboxValue(aCx, keys[i], &key);
++    NS_ENSURE_SUCCESS(rv, rv);
++    rv = UnboxValue(aCx, values[i], &value);
++    NS_ENSURE_SUCCESS(rv, rv);
++    if (!JS_ValueToId(aCx, key, &id)) {
++      return NS_ERROR_FAILURE;
++    }
++    if (!JS_DefinePropertyById(aCx, obj, id, value, JSPROP_ENUMERATE)) {
++      return NS_ERROR_FAILURE;
++    }
++  }
++
++  aOut.setObject(*obj);
++  return NS_OK;
++}
++
++nsresult UnboxArray(JSContext* aCx, CFArrayRef aData,
++                    JS::MutableHandle<JS::Value> aOut) {
++  size_t count = CFArrayGetCount(aData);
++
++  JS::Rooted<JSObject*> arr(aCx, JS::NewArrayObject(aCx, count));
++  if (!arr) {
++    return NS_ERROR_OUT_OF_MEMORY;
++  }
++
++  JS::Rooted<JS::Value> elt(aCx);
++  for (size_t i = 0; i < count; ++i) {
++    nsresult rv =
++        UnboxValue(aCx, CFArrayGetValueAtIndex(aData, (CFIndex)i), &elt);
++    NS_ENSURE_SUCCESS(rv, rv);
++    if (!JS_SetElement(aCx, arr, i, elt)) {
++      return NS_ERROR_FAILURE;
++    }
++  }
++
++  aOut.setObject(*arr);
++  return NS_OK;
++}
++
++nsresult UnboxValue(JSContext* aCx, CFTypeRef aData,
++                    JS::MutableHandle<JS::Value> aOut) {
++  CFTypeID typeID = aData ? CFGetTypeID(aData) : CFNullGetTypeID();
++
++  if (typeID == CFNullGetTypeID()) {
++    aOut.setNull();
++  } else if (typeID == CFBooleanGetTypeID()) {
++    aOut.setBoolean(CFBooleanGetValue((CFBooleanRef)aData));
++  } else if (typeID == CFNumberGetTypeID()) {
++    double numberValue = 0;
++    CFNumberGetValue((CFNumberRef)aData, kCFNumberDoubleType, &numberValue);
++    aOut.setNumber(numberValue);
++  } else if (typeID == CFStringGetTypeID()) {
++    return UnboxString(aCx, (CFStringRef)aData, aOut);
++  } else if (typeID == CFDataGetTypeID()) {
++    size_t length = CFDataGetLength((CFDataRef)aData);
++    const uint8_t* data = CFDataGetBytePtr((CFDataRef)aData);
++
++    IgnoredErrorResult error;
++    dom::Uint8Array::Create(aCx, Span{data, length}, error);
++    return error.StealNSResult();
++  } else if (typeID == CFDictionaryGetTypeID()) {
++    return UnboxBundle(aCx, (CFDictionaryRef)aData, aOut);
++  } else if (typeID == CFArrayGetTypeID()) {
++    return UnboxArray(aCx, (CFArrayRef)aData, aOut);
++  } else {
++    NS_WARNING("Invalid type");
++    return NS_ERROR_INVALID_ARG;
++  }
++  return NS_OK;
++}
++
++nsresult UnboxData(const nsAString& aEvent, JSContext* aCx, CFTypeRef aData,
++                   JS::MutableHandle<JS::Value> aOut, bool aBundleOnly) {
++  MOZ_ASSERT(NS_IsMainThread());
++
++  // NOTE: aBundleOnly is used to maintain behaviour parity with Android.
++  nsresult rv = NS_ERROR_INVALID_ARG;
++  if (!aBundleOnly) {
++    rv = UnboxValue(aCx, aData, aOut);
++  } else if (!aData || CFGetTypeID(aData) == CFNullGetTypeID()) {
++    aOut.setNull();
++    rv = NS_OK;
++  } else if (CFGetTypeID(aData) == CFDictionaryGetTypeID()) {
++    rv = UnboxBundle(aCx, (CFDictionaryRef)aData, aOut);
++  }
++  if (rv != NS_ERROR_INVALID_ARG) {
++    return rv;
++  }
++
++  if (JS_IsExceptionPending(aCx)) {
++    JS::WarnUTF8(aCx, "Error dispatching %s",
++                 NS_ConvertUTF16toUTF8(aEvent).get());
++  } else {
++    JS_ReportErrorUTF8(aCx, "Invalid event data for %s",
++                       NS_ConvertUTF16toUTF8(aEvent).get());
++  }
++  return NS_ERROR_INVALID_ARG;
++}
++
++}  // namespace mozilla::widget::detail
++
++namespace {
++class SwiftCallbackDelegate final : public nsIGeckoViewEventCallback {
++ public:
++  NS_DECL_ISUPPORTS
++
++  explicit SwiftCallbackDelegate(id<EventCallback> aCallback)
++      : mCallback(aCallback) {
++    [aCallback retain];
++  }
++
++  NS_IMETHOD OnSuccess(JS::Handle<JS::Value> aData, JSContext* aCx) override {
++    return Call(aCx, aData, [&](const CFTypeRefPtr<CFTypeRef>& data) {
++      [mCallback sendSuccess:(id)data.get()];
++    });
++  }
++
++  NS_IMETHOD OnError(JS::Handle<JS::Value> aData, JSContext* aCx) override {
++    return Call(aCx, aData, [&](const CFTypeRefPtr<CFTypeRef>& data) {
++      [mCallback sendError:(id)data.get()];
++    });
++  }
++
++ private:
++  virtual ~SwiftCallbackDelegate() { [mCallback release]; }
++
++  template <class F>
++  nsresult Call(JSContext* aCx, JS::Handle<JS::Value> aData, F aCall) {
++    MOZ_ASSERT(NS_IsMainThread());
++
++    CFTypeRefPtr<CFTypeRef> data;
++    nsresult rv =
++        mozilla::widget::detail::BoxData(u"callback"_ns, aCx, aData, data,
++                                         /* ObjectOnly */ false);
++    NS_ENSURE_SUCCESS(rv, rv);
++
++    dom::AutoNoJSAPI nojsapi;
++
++    aCall(data);
++    return NS_OK;
++  }
++
++  id<EventCallback> mCallback;
++};
++
++NS_IMPL_ISUPPORTS(SwiftCallbackDelegate, nsIGeckoViewEventCallback)
++}  // namespace
++
++static void CallbackFromSwift(nsIGeckoViewEventCallback* aCallback,
++                              CFTypeRef aData,
++                              nsresult (nsIGeckoViewEventCallback::*aCall)(
++                                  JS::Handle<JS::Value>, JSContext*)) {
++  MOZ_ASSERT(NS_IsMainThread());
++
++  // Use either the attached window's realm or a default realm.
++
++  dom::AutoJSAPI jsapi;
++  NS_ENSURE_TRUE_VOID(jsapi.Init(xpc::PrivilegedJunkScope()));
++
++  JS::Rooted<JS::Value> data(jsapi.cx());
++  nsresult rv = mozilla::widget::detail::UnboxData(u"callback"_ns, jsapi.cx(),
++                                                   aData, &data,
++                                                   /* BundleOnly */ false);
++  NS_ENSURE_SUCCESS_VOID(rv);
++
++  rv = (aCallback->*aCall)(data, jsapi.cx());
++  NS_ENSURE_SUCCESS_VOID(rv);
++}
++
++// Objective-C wrapper for a nsIGeckoViewEventCallback.
++@interface NativeCallbackDelegateSupport : NSObject <EventCallback> {
++  nsCOMPtr<nsIGeckoViewEventCallback> mCallback;
++}
++
++- (id)initWithCallback:(nsIGeckoViewEventCallback*)callback;
++- (void)sendSuccess:(id)response;
++- (void)sendError:(id)response;
++@end
++
++@implementation NativeCallbackDelegateSupport
++- (id)initWithCallback:(nsIGeckoViewEventCallback*)callback {
++  self = [super init];
++  mCallback = callback;
++  return self;
++}
++- (void)sendSuccess:(id)response {
++  AssertIsOnMainThread();
++  CallbackFromSwift(mCallback, (CFTypeRef)response,
++                    &nsIGeckoViewEventCallback::OnSuccess);
++}
++- (void)sendError:(id)response {
++  AssertIsOnMainThread();
++  CallbackFromSwift(mCallback, (CFTypeRef)response,
++                    &nsIGeckoViewEventCallback::OnError);
++}
++@end
++
++// Objective-C wrapper for an EventDispatcher.
++@interface EventDispatcherImpl : NSObject <GeckoEventDispatcher> {
++  RefPtr<EventDispatcher> mDispatcher;
++}
++
++- (id)initWithDispatcher:(EventDispatcher*)dispatcher;
++
++@end
++
++@implementation EventDispatcherImpl
++
++- (id)initWithDispatcher:(EventDispatcher*)dispatcher {
++  self = [super init];
++  self->mDispatcher = dispatcher;
++  return self;
++}
++
++- (void)dispatchToGecko:(NSString*)type
++                message:(id)message
++               callback:(id<EventCallback>)callback {
++  AssertIsOnMainThread();
++
++  nsString event;
++  CopyNSStringToXPCOMString(type, event);
++
++  nsCOMPtr<nsIGeckoViewEventCallback> geckoCb;
++  if (callback) {
++    geckoCb = new SwiftCallbackDelegate(callback);
++  }
++
++  dom::AutoJSAPI jsapi;
++  NS_ENSURE_TRUE_VOID(jsapi.Init(xpc::PrivilegedJunkScope()));
++
++  JS::Rooted<JS::Value> data(jsapi.cx());
++  nsresult rv = mozilla::widget::detail::UnboxData(
++      event, jsapi.cx(), (CFTypeRef)message, &data, /* BundleOnly */ true);
++  NS_ENSURE_SUCCESS_VOID(rv);
++
++  mDispatcher->DispatchToGecko(jsapi.cx(), event, data, geckoCb);
++}
++
++- (BOOL)hasListener:(NSString*)type {
++  nsString event;
++  CopyNSStringToXPCOMString(type, event);
++
++  return mDispatcher->HasGeckoListener(event);
++}
++
++@end
++
++namespace mozilla::widget {
++
++bool EventDispatcher::HasEmbedderListener(const nsAString& aEvent) {
++  id<SwiftEventDispatcher> dispatcher = (id<SwiftEventDispatcher>)mDispatcher;
++  return [dispatcher hasListener:XPCOMStringToNSString(aEvent)];
++}
++
++nsresult EventDispatcher::DispatchToEmbedder(
++    JSContext* aCx, const nsAString& aEvent, JS::Handle<JS::Value> aData,
++    nsIGeckoViewEventCallback* aCallback) {
++  // Convert the data payload to CoreFoundation types
++  CFTypeRefPtr<CFTypeRef> data;
++  nsresult rv =
++      detail::BoxData(aEvent, aCx, aData, data, /* ObjectOnly */ true);
++  NS_ENSURE_SUCCESS(rv, rv);
++
++  // Wrap the callback if provided into a Swift callback.
++  NativeCallbackDelegateSupport* callback = nil;
++  if (aCallback) {
++    callback = [[[NativeCallbackDelegateSupport alloc]
++        initWithCallback:aCallback] autorelease];
++  }
++
++  // Call the swift dispatcher.
++  dom::AutoNoJSAPI nojsapi;
++  id<SwiftEventDispatcher> dispatcher = (id<SwiftEventDispatcher>)mDispatcher;
++  [dispatcher dispatchToSwift:XPCOMStringToNSString(aEvent)
++                      message:(id)data.get()
++                     callback:callback];
++  return NS_OK;
++}
++
++void EventDispatcher::Attach(id aDispatcher) {
++  AssertIsOnMainThread();
++  MOZ_ASSERT(aDispatcher);
++
++  id<SwiftEventDispatcher> prevDispatcher =
++      (id<SwiftEventDispatcher>)mDispatcher;
++  id<SwiftEventDispatcher> newDispatcher =
++      (id<SwiftEventDispatcher>)aDispatcher;
++
++  if (prevDispatcher && prevDispatcher == newDispatcher) {
++    // Nothing to do if the new dispatcher is the same.
++    return;
++  }
++
++  [prevDispatcher attach:nil];
++  [prevDispatcher release];
++
++  mDispatcher = [newDispatcher retain];
++
++  EventDispatcherImpl* proxy =
++      [[EventDispatcherImpl alloc] initWithDispatcher:this];
++  [newDispatcher attach:[proxy autorelease]];
++}
++
++void EventDispatcher::Shutdown() {
++  AssertIsOnMainThread();
++
++  if (mDispatcher) {
++    [mDispatcher release];
++  }
++  mDispatcher = nullptr;
++}
++
++void EventDispatcher::Detach() {
++  AssertIsOnMainThread();
++  MOZ_ASSERT(mDispatcher);
++
++  // SetAttachedToGecko will call disposeNative for us later on the Gecko
++  // thread to make sure all pending dispatchToGecko calls have completed.
++  if (mDispatcher) {
++    [(id<SwiftEventDispatcher>)mDispatcher attach:nil];
++  }
++
++  Shutdown();
++}
++
++void EventDispatcher::Activate() {
++  if (mDispatcher) {
++    [(id<SwiftEventDispatcher>)mDispatcher activate];
++  }
++}
++
++EventDispatcher::~EventDispatcher() {
++  if (mDispatcher) {
++    [mDispatcher release];
++  }
++  mDispatcher = nullptr;
++}
++
++/* static */
++nsresult EventDispatcher::UnboxBundle(JSContext* aCx, CFDictionaryRef aData,
++                                      JS::MutableHandle<JS::Value> aOut) {
++  return detail::UnboxBundle(aCx, aData, aOut);
++}
++
++}  // namespace mozilla::widget
+diff --git a/widget/cocoa/geckoview/GeckoViewEmbedding.h b/widget/cocoa/geckoview/GeckoViewEmbedding.h
+new file mode 100644
+index 0000000000..c8fd46791e
+--- /dev/null
++++ b/widget/cocoa/geckoview/GeckoViewEmbedding.h
+@@ -0,0 +1,17 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef mozilla_widget_GeckoViewEmbedding_h
++#define mozilla_widget_GeckoViewEmbedding_h
++
++namespace mozilla::widget {
++
++// While true, top-level cocoa windows are created as embedded: their content
++// view is meant to be moved into a host-owned NSView and the holder NSWindow
++// is never shown.
++extern bool gCreateEmbeddedWindows;
++
++}  // namespace mozilla::widget
++
++#endif  // mozilla_widget_GeckoViewEmbedding_h
+diff --git a/widget/cocoa/geckoview/GeckoViewSupport.h b/widget/cocoa/geckoview/GeckoViewSupport.h
+new file mode 100644
+index 0000000000..7911e14c0a
+--- /dev/null
++++ b/widget/cocoa/geckoview/GeckoViewSupport.h
+@@ -0,0 +1,23 @@
++/* clang-format off */
++/* clang-format on */
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this file,
++ * You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef mozilla_widget_GeckoViewSupport_h
++#define mozilla_widget_GeckoViewSupport_h
++
++/* This header needs to stay valid Objective-C (not Objective-C++) when
++ * built independently because it is used for Swift bridging too. */
++
++#include <GeckoView/GeckoViewSwiftSupport.h>
++
++namespace mozilla::widget {
++
++id<SwiftGeckoViewRuntime> GetSwiftRuntime();
++
++id<GeckoProcessExtension> GetCurrentProcessExtension();
++
++}  // namespace mozilla::widget
++
++#endif /* mozilla_widget_GeckoViewSupport_h */
+diff --git a/widget/cocoa/geckoview/GeckoViewSwiftSupport.h b/widget/cocoa/geckoview/GeckoViewSwiftSupport.h
+new file mode 100644
+index 0000000000..cf02e8b54e
+--- /dev/null
++++ b/widget/cocoa/geckoview/GeckoViewSwiftSupport.h
+@@ -0,0 +1,72 @@
++/* clang-format off */
++/* clang-format on */
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this file,
++ * You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef GeckoView_GeckoViewSwiftSupport_h
++#define GeckoView_GeckoViewSwiftSupport_h
++
++/* This header needs to stay valid Objective-C (not Objective-C++) when
++ * built independently because it is used for Swift bridging too. */
++#ifdef MOZILLA_CLIENT
++#  include <mozilla/Attributes.h>
++#  include <mozilla/Types.h>
++#else
++#  define MOZ_EXPORT
++#  define MOZ_BEGIN_EXTERN_C
++#  define MOZ_END_EXTERN_C
++#  define MOZ_CAN_RUN_SCRIPT_BOUNDARY
++#endif
++
++#import <Foundation/Foundation.h>
++#import <AppKit/AppKit.h>
++#import <xpc/xpc.h>
++
++@protocol SwiftEventDispatcher;
++
++@protocol SwiftGeckoViewRuntime <NSObject>
++- (id<SwiftEventDispatcher>)runtimeDispatcher;
++- (id<SwiftEventDispatcher>)dispatcherByName:(const char*)name;
++@end
++
++@protocol GeckoProcessExtension <NSObject>
++- (void)lockdownSandbox:(NSString*)revision;
++@end
++
++@protocol EventCallback <NSObject>
++- (void)sendSuccess:(id)response;
++- (void)sendError:(id)response;
++@end
++
++@protocol GeckoEventDispatcher <NSObject>
++- (void)dispatchToGecko:(NSString*)type
++                message:(id)message
++               callback:(id<EventCallback>)callback;
++- (BOOL)hasListener:(NSString*)type;
++@end
++
++@protocol SwiftEventDispatcher <NSObject>
++- (void)attach:(id<GeckoEventDispatcher>)gecko;
++- (void)dispatchToSwift:(NSString*)type
++                message:(id)message
++               callback:(id<EventCallback>)callback;
++- (BOOL)hasListener:(NSString*)type;
++// Called when GeckoView is ready to receive dispatched events from Swift.
++- (void)activate;
++@end
++
++@protocol GeckoViewWindow <NSObject>
++- (NSView*)view;
++- (void)close;
++@end
++
++MOZ_BEGIN_EXTERN_C
++
++MOZ_EXPORT MOZ_CAN_RUN_SCRIPT_BOUNDARY id<GeckoViewWindow> GeckoViewOpenWindow(
++    NSString* aId, id<SwiftEventDispatcher> aDispatcher,
++    NSDictionary* aInitData, bool aPrivateMode);
++
++MOZ_END_EXTERN_C
++
++#endif /* GeckoView_GeckoViewSwiftSupport_h */
+diff --git a/widget/cocoa/geckoview/GeckoViewWindow.mm b/widget/cocoa/geckoview/GeckoViewWindow.mm
+new file mode 100644
+index 0000000000..d68456d54a
+--- /dev/null
++++ b/widget/cocoa/geckoview/GeckoViewWindow.mm
+@@ -0,0 +1,164 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#include "mozilla/widget/GeckoViewEmbedding.h"
++#include "mozilla/widget/GeckoViewSupport.h"
++#include "mozilla/widget/MacView.h"
++#include "mozilla/widget/nsWindow.h"
++
++#include "WidgetUtils.h"
++#include "mozilla/Services.h"
++#include "mozilla/dom/Document.h"
++#include "nsIObserver.h"
++#include "nsIObserverService.h"
++#include "mozilla/MacStringHelpers.h"
++#include "mozilla/Preferences.h"
++#include "mozilla/ProfilerLabels.h"
++#include "nsIAppWindow.h"
++#include "nsIWidget.h"
++#include "nsIWidgetListener.h"
++#include "nsIWindowWatcher.h"
++#include "nsPIDOMWindow.h"
++#include "nsServiceManagerUtils.h"
++
++using namespace mozilla;
++using namespace mozilla::widget;
++
++bool mozilla::widget::gCreateEmbeddedWindows = false;
++
++namespace {
++
++class ChromeLoadedObserver final : public nsIObserver {
++  ~ChromeLoadedObserver() = default;
++
++ public:
++  NS_DECL_ISUPPORTS
++  NS_IMETHOD Observe(nsISupports* aSubject, const char* aTopic,
++                     const char16_t* aData) override {
++    nsCOMPtr<dom::Document> doc = do_QueryInterface(aSubject);
++    if (!doc || !doc->GetWindow()) {
++      return NS_OK;
++    }
++    nsCOMPtr<nsIWidget> widget = WidgetUtils::DOMWindowToWidget(doc->GetWindow());
++    if (RefPtr<nsWindow> window = nsWindow::From(widget)) {
++      window->GetEventDispatcher()->Activate();
++    }
++    return NS_OK;
++  }
++};
++
++NS_IMPL_ISUPPORTS(ChromeLoadedObserver, nsIObserver)
++
++void EnsureChromeLoadedObserver() {
++  static bool sAdded = false;
++  if (sAdded) {
++    return;
++  }
++  if (nsCOMPtr<nsIObserverService> obs = services::GetObserverService()) {
++    obs->AddObserver(new ChromeLoadedObserver(), "chrome-document-loaded",
++                     false);
++    sAdded = true;
++  }
++}
++
++}  // namespace
++
++NS_IMPL_ISUPPORTS(MacView, nsIGeckoViewEventDispatcher, nsIGeckoViewView)
++
++nsresult MacView::GetInitData(JSContext* aCx,
++                              JS::MutableHandle<JS::Value> aOut) {
++  return EventDispatcher::UnboxBundle(aCx, mInitData.get(), aOut);
++}
++
++@interface GeckoViewWindowImpl : NSObject <GeckoViewWindow> {
++ @public
++  RefPtr<nsWindow> mWindow;
++  RefPtr<MacView> mView;
++  nsCOMPtr<nsIWidget> mWidget;
++  nsCOMPtr<nsPIDOMWindowOuter> mOuterWindow;
++}
++@end
++
++@implementation GeckoViewWindowImpl
++- (NSView*)view {
++  return mWidget ? (NSView*)mWidget->GetNativeData(NS_NATIVE_WIDGET) : nil;
++}
++
++- (void)close {
++  if (mView) {
++    mView->mEventDispatcher->Detach();
++    mView = nullptr;
++  }
++  if (mWindow) {
++    mWindow->Detach();
++    mWindow = nullptr;
++  }
++  mWidget = nullptr;
++  if (const nsCOMPtr<nsPIDOMWindowOuter> outerWin = std::move(mOuterWindow)) {
++    outerWin->ForceClose();
++  }
++}
++@end
++
++id<GeckoViewWindow> GeckoViewOpenWindow(NSString* aId,
++                                        id<SwiftEventDispatcher> aDispatcher,
++                                        NSDictionary* aInitData,
++                                        bool aPrivateMode) {
++  MOZ_ASSERT(NS_IsMainThread());
++
++  AUTO_PROFILER_LABEL("GeckoViewOpenWindow", OTHER);
++
++  nsCOMPtr<nsIWindowWatcher> ww = do_GetService(NS_WINDOWWATCHER_CONTRACTID);
++  MOZ_RELEASE_ASSERT(ww);
++
++  nsAutoCString url;
++  if (NS_FAILED(Preferences::GetCString("toolkit.defaultChromeURI", url))) {
++    url = "chrome://geckoview/content/geckoview.xhtml"_ns;
++  }
++
++  EnsureChromeLoadedObserver();
++
++  auto view = MakeRefPtr<MacView>();
++  view->mEventDispatcher->Attach(aDispatcher);
++  view->mInitData.AssignUnderGetRule((CFDictionaryRef)aInitData);
++
++  nsAutoCString chromeFlags("chrome,dialog=0,remote,resizable");
++  if (aPrivateMode) {
++    chromeFlags += ",private";
++  }
++
++  nsAutoString windowId;
++  CopyNSStringToXPCOMString(aId, windowId);
++
++  nsCOMPtr<mozIDOMWindowProxy> domWindow;
++  gCreateEmbeddedWindows = true;
++  nsresult rv = ww->OpenWindow(nullptr, url, windowId, chromeFlags, view,
++                               getter_AddRefs(domWindow));
++  gCreateEmbeddedWindows = false;
++  if (NS_FAILED(rv) || !domWindow) {
++    return nil;
++  }
++
++  nsCOMPtr<nsPIDOMWindowOuter> pdomWindow = nsPIDOMWindowOuter::From(domWindow);
++  nsCOMPtr<nsIWidget> widget = WidgetUtils::DOMWindowToWidget(pdomWindow);
++  MOZ_ASSERT(widget);
++  if (!widget) {
++    return nil;
++  }
++
++  RefPtr<nsWindow> window = nsWindow::Attach(widget, view->mEventDispatcher);
++
++  if (nsIWidgetListener* listener = widget->GetWidgetListener()) {
++    if (nsCOMPtr<nsIAppWindow> appWindow = listener->GetAppWindow()) {
++      appWindow->SetIntrinsicallySized(false);
++    }
++  }
++
++  GeckoViewWindowImpl* gvWindow = [[GeckoViewWindowImpl alloc] init];
++  gvWindow->mOuterWindow = pdomWindow;
++  gvWindow->mWidget = widget;
++  gvWindow->mWindow = window;
++  gvWindow->mView = view;
++  return [gvWindow autorelease];
++}
+diff --git a/widget/cocoa/geckoview/MacBootstrap.h b/widget/cocoa/geckoview/MacBootstrap.h
+new file mode 100644
+index 0000000000..33c6fbb61d
+--- /dev/null
++++ b/widget/cocoa/geckoview/MacBootstrap.h
+@@ -0,0 +1,22 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef GeckoView_MacBootstrap_h
++#define GeckoView_MacBootstrap_h
++
++/* This header needs to stay valid Objective-C (not Objective-C++) when
++ * built independently because it is used for Swift bridging too. */
++#import "GeckoViewSwiftSupport.h"
++
++MOZ_BEGIN_EXTERN_C
++
++/* Starts Gecko on the calling (main) thread and runs the application event
++ * loop; returns only when Gecko quits. The host bundle must contain XUL and
++ * the Gecko resources (application.ini) laid out as in a Firefox .app. */
++MOZ_EXPORT int MainProcessInit(int aArgc, char** aArgv,
++                               id<SwiftGeckoViewRuntime> aRuntime);
++
++MOZ_END_EXTERN_C
++
++#endif /* GeckoView_MacBootstrap_h */
+diff --git a/widget/cocoa/geckoview/MacBootstrap.mm b/widget/cocoa/geckoview/MacBootstrap.mm
+new file mode 100644
+index 0000000000..33f7aa0e23
+--- /dev/null
++++ b/widget/cocoa/geckoview/MacBootstrap.mm
+@@ -0,0 +1,33 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#include "GeckoView/MacBootstrap.h"
++
++#include "mozilla/Bootstrap.h"
++#include "nsDebug.h"
++
++extern "C" void GeckoViewSetRuntime(id<SwiftGeckoViewRuntime> aRuntime);
++
++int MainProcessInit(int aArgc, char** aArgv,
++                    id<SwiftGeckoViewRuntime> aRuntime) {
++  auto result = mozilla::GetBootstrap();
++  if (result.isErr()) {
++    printf_stderr("Couldn't load XPCOM.\n");
++    return 255;
++  }
++  auto bootstrap = result.unwrap();
++
++  GeckoViewSetRuntime(aRuntime);
++  bootstrap->NS_LogInit();
++
++  NSString* appIni = [NSBundle.mainBundle.resourcePath
++      stringByAppendingPathComponent:@"application.ini"];
++  mozilla::BootstrapConfig config;
++  config.appData = nullptr;
++  config.appDataPath = appIni.fileSystemRepresentation;
++
++  int rv = bootstrap->XRE_main(aArgc, aArgv, config);
++  bootstrap->NS_LogTerm();
++  return rv;
++}
+diff --git a/widget/cocoa/geckoview/MacView.h b/widget/cocoa/geckoview/MacView.h
+new file mode 100644
+index 0000000000..e807f02f0a
+--- /dev/null
++++ b/widget/cocoa/geckoview/MacView.h
+@@ -0,0 +1,32 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef mozilla_widget_MacView_h
++#define mozilla_widget_MacView_h
++
++#include "CFTypeRefPtr.h"
++#include "mozilla/widget/EventDispatcher.h"
++#include "nsIGeckoViewBridge.h"
++
++namespace mozilla::widget {
++
++class MacView final : public nsIGeckoViewView {
++  virtual ~MacView() = default;
++
++ public:
++  const RefPtr<EventDispatcher> mEventDispatcher{new EventDispatcher()};
++
++  MacView() = default;
++
++  NS_DECL_ISUPPORTS
++  NS_DECL_NSIGECKOVIEWVIEW
++
++  NS_FORWARD_NSIGECKOVIEWEVENTDISPATCHER(mEventDispatcher->)
++
++  CFTypeRefPtr<CFDictionaryRef> mInitData;
++};
++
++}  // namespace mozilla::widget
++
++#endif  // mozilla_widget_MacView_h
+diff --git a/widget/cocoa/geckoview/moz.build b/widget/cocoa/geckoview/moz.build
+new file mode 100644
+index 0000000000..29def27e6c
+--- /dev/null
++++ b/widget/cocoa/geckoview/moz.build
+@@ -0,0 +1,36 @@
++# This Source Code Form is subject to the terms of the Mozilla Public
++# License, v. 2.0. If a copy of the MPL was not distributed with this
++# file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++with Files("**"):
++    BUG_COMPONENT = ("GeckoView", "General")
++
++EXPORTS.mozilla.widget += [
++    "EventDispatcher.h",
++    "GeckoViewEmbedding.h",
++    "GeckoViewSupport.h",
++    "MacView.h",
++    "nsWindow.h",
++]
++
++EXPORTS.GeckoView += [
++    "GeckoViewSwiftSupport.h",
++    "MacBootstrap.h",
++]
++
++SOURCES += [
++    "CocoaBridge.mm",
++    "EventDispatcher.mm",
++    "GeckoViewWindow.mm",
++    "MacBootstrap.mm",
++    "nsWindow.cpp",
++]
++
++LOCAL_INCLUDES += [
++    "/widget",
++    "/widget/cocoa",
++]
++
++include("/ipc/chromium/chromium-config.mozbuild")
++
++FINAL_LIBRARY = "xul"
+diff --git a/widget/cocoa/geckoview/nsWindow.cpp b/widget/cocoa/geckoview/nsWindow.cpp
+new file mode 100644
+index 0000000000..cb1971b28e
+--- /dev/null
++++ b/widget/cocoa/geckoview/nsWindow.cpp
+@@ -0,0 +1,41 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#include "mozilla/widget/nsWindow.h"
++
++#include "mozilla/ClearOnShutdown.h"
++#include "mozilla/StaticPtr.h"
++#include "nsTHashMap.h"
++#include "nsIWidget.h"
++
++using namespace mozilla;
++
++static StaticAutoPtr<nsTHashMap<nsPtrHashKey<nsIWidget>, nsWindow*>> sWindows;
++
++already_AddRefed<nsWindow> nsWindow::Attach(
++    nsIWidget* aWidget, mozilla::widget::EventDispatcher* aDispatcher) {
++  MOZ_ASSERT(NS_IsMainThread());
++  if (!sWindows) {
++    sWindows = new nsTHashMap<nsPtrHashKey<nsIWidget>, nsWindow*>();
++    ClearOnShutdown(&sWindows);
++  }
++  RefPtr<nsWindow> window = new nsWindow(aWidget, aDispatcher);
++  sWindows->InsertOrUpdate(aWidget, window);
++  return window.forget();
++}
++
++void nsWindow::Detach() {
++  if (mWidget && sWindows) {
++    sWindows->Remove(mWidget);
++  }
++  mWidget = nullptr;
++}
++
++already_AddRefed<nsWindow> nsWindow::From(nsIWidget* aWidget) {
++  if (!aWidget || !sWindows) {
++    return nullptr;
++  }
++  RefPtr<nsWindow> window = sWindows->Get(aWidget);
++  return window.forget();
++}
+diff --git a/widget/cocoa/geckoview/nsWindow.h b/widget/cocoa/geckoview/nsWindow.h
+new file mode 100644
+index 0000000000..365b8bcd2e
+--- /dev/null
++++ b/widget/cocoa/geckoview/nsWindow.h
+@@ -0,0 +1,44 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#ifndef mozilla_widget_nsWindow_h
++#define mozilla_widget_nsWindow_h
++
++#include "mozilla/RefPtr.h"
++#include "mozilla/widget/EventDispatcher.h"
++#include "nsISupportsImpl.h"
++
++class nsIWidget;
++
++/**
++ * Embedding-side handle for a cocoa widget hosting a GeckoView session.
++ * Exposes the same nsWindow surface the shared GeckoView code uses on
++ * Android and iOS, without making nsChildView/nsCocoaWindow derive from it.
++ */
++class nsWindow final {
++ public:
++  NS_INLINE_DECL_REFCOUNTING(nsWindow)
++
++  // Creates the handle for aWidget and makes From(aWidget) return it.
++  static already_AddRefed<nsWindow> Attach(
++      nsIWidget* aWidget, mozilla::widget::EventDispatcher* aDispatcher);
++  // Removes the association; call when aWidget is destroyed.
++  void Detach();
++
++  static already_AddRefed<nsWindow> From(nsIWidget* aWidget);
++
++  mozilla::widget::EventDispatcher* GetEventDispatcher() const {
++    return mEventDispatcher;
++  }
++
++ private:
++  nsWindow(nsIWidget* aWidget, mozilla::widget::EventDispatcher* aDispatcher)
++      : mWidget(aWidget), mEventDispatcher(aDispatcher) {}
++  ~nsWindow() { Detach(); }
++
++  nsIWidget* mWidget;
++  RefPtr<mozilla::widget::EventDispatcher> mEventDispatcher;
++};
++
++#endif  // mozilla_widget_nsWindow_h

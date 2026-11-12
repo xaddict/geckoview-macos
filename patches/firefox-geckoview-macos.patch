@@ -1,8 +1,8 @@
 diff --git a/build/moz.configure/toolchain.configure b/build/moz.configure/toolchain.configure
-index 761e2e7693..b0ddaf00dd 100644
+index d7c933a8b2..a7582de6ca 100644
 --- a/build/moz.configure/toolchain.configure
 +++ b/build/moz.configure/toolchain.configure
-@@ -1945,7 +1945,10 @@ def select_linker_tmpl(host_or_target):
+@@ -1982,7 +1982,10 @@ def select_linker_tmpl(host_or_target):
              # ensure consistent output.
              env["LC_ALL"] = "C"
              retcode, stdout, stderr = get_cmd_output(*cmd, env=env)
@@ -27,551 +27,6 @@ index c4338a4a8b..d9be46c2fa 100644
      Classes += [
          {
              'cid': '{daaa8d73-677e-4233-8acd-2c404bd01658}',
-diff --git a/mobile/shared/actors/ContentDelegateChild.sys.mjs b/mobile/shared/actors/ContentDelegateChild.sys.mjs
-index 2bf88b9e9e..8388c178ae 100644
---- a/mobile/shared/actors/ContentDelegateChild.sys.mjs
-+++ b/mobile/shared/actors/ContentDelegateChild.sys.mjs
-@@ -246,6 +246,15 @@ export class ContentDelegateChild extends GeckoViewActorChild {
-         });
-         break;
-       }
-+      case "mouseover": {
-+        // macOS: report the link under the pointer (empty when none) for a status bar.
-+        const link = aEvent.target?.closest?.("a[href], area[href]")?.href ?? "";
-+        if (link !== this._hoverLink) {
-+          this._hoverLink = link;
-+          this.sendAsyncMessage("GeckoView:LinkHover", link);
-+        }
-+        break;
-+      }
-       case "MozFirstContentfulPaint": {
-         this.sendAsyncMessage("GeckoView:FirstContentfulPaint");
-         break;
-diff --git a/mobile/shared/actors/ContentDelegateParent.sys.mjs b/mobile/shared/actors/ContentDelegateParent.sys.mjs
-index 0b34e15074..409d27af35 100644
---- a/mobile/shared/actors/ContentDelegateParent.sys.mjs
-+++ b/mobile/shared/actors/ContentDelegateParent.sys.mjs
-@@ -44,6 +44,12 @@ export class ContentDelegateParent extends GeckoViewActorParent {
-         );
-       }
- 
-+      case "GeckoView:LinkHover": {
-+        return this.eventDispatcher.sendRequest("GeckoView:LinkHover", {
-+          uri: aMsg.data,
-+        });
-+      }
-+
-       case "GeckoView:WebAppManifest": {
-         return this.eventDispatcher.sendRequest("GeckoView:WebAppManifest", {
-           manifest: aMsg.data,
-diff --git a/mobile/shared/chrome/geckoview/geckoview.js b/mobile/shared/chrome/geckoview/geckoview.js
-index 8cd517c0b3..4236f77de1 100644
---- a/mobile/shared/chrome/geckoview/geckoview.js
-+++ b/mobile/shared/chrome/geckoview/geckoview.js
-@@ -515,6 +515,7 @@ function startup() {
-                 MozFirstContentfulPaint: {},
-                 MozPaintStatusReset: {},
-                 contextmenu: { mozSystemGroup: true },
-+                mouseover: { mozSystemGroup: true },
-               },
-             },
-             allFrames: true,
-diff --git a/services/settings/dumps/gen_last_modified.py b/services/settings/dumps/gen_last_modified.py
-index d16eaa01e3..9f011d130f 100644
---- a/services/settings/dumps/gen_last_modified.py
-+++ b/services/settings/dumps/gen_last_modified.py
-@@ -53,6 +53,7 @@ def main(output):
-         "browser",
-         "mobile/android",
-         "mobile/ios",
-+        "mobile/macos",
-         "comm/mail",
-         "comm/suite",
-     ), (
-@@ -65,7 +66,7 @@ def main(output):
-         dumps_locations += ["services/settings/dumps/"]
-     elif buildconfig.substs["MOZ_BUILD_APP"] == "mobile/android":
-         dumps_locations += ["services/settings/dumps/"]
--    elif buildconfig.substs["MOZ_BUILD_APP"] == "mobile/ios":
-+    elif buildconfig.substs["MOZ_BUILD_APP"] in ("mobile/ios", "mobile/macos"):
-         dumps_locations += ["services/settings/dumps/"]
-     elif buildconfig.substs["MOZ_BUILD_APP"] == "comm/mail":
-         dumps_locations += ["services/settings/dumps/"]
-diff --git a/toolkit/components/passwordmgr/components.conf b/toolkit/components/passwordmgr/components.conf
-index 8768ff6629..ee7156f15b 100644
---- a/toolkit/components/passwordmgr/components.conf
-+++ b/toolkit/components/passwordmgr/components.conf
-@@ -43,7 +43,7 @@ Classes = [
-     },
- ]
- 
--if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit'):
-+if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit') and buildconfig.substs['MOZ_BUILD_APP'] != 'mobile/macos':
-      Classes += [
-         {
-             'cid': '{c47ff942-9678-44a5-bc9b-05e0d676c79c}',
-diff --git a/toolkit/components/prompts/src/components.conf b/toolkit/components/prompts/src/components.conf
-index 3b7548fa36..c1bc1c9d71 100644
---- a/toolkit/components/prompts/src/components.conf
-+++ b/toolkit/components/prompts/src/components.conf
-@@ -12,7 +12,7 @@ Classes = [
-     },
- ]
- 
--if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit'):
-+if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit') and buildconfig.substs['MOZ_BUILD_APP'] != 'mobile/macos':
-     Classes += [
-         {
-             'js_name': 'prompt',
-diff --git a/toolkit/components/startup/nsAppStartup.cpp b/toolkit/components/startup/nsAppStartup.cpp
-index 7d1c1f902a..3d91a8afcc 100644
---- a/toolkit/components/startup/nsAppStartup.cpp
-+++ b/toolkit/components/startup/nsAppStartup.cpp
-@@ -294,6 +294,12 @@ nsAppStartup::Run(void) {
-   // quit, don't bother running the event loop which would probably leave us
-   // with a zombie process.
- 
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (!mShuttingDown && mConsiderQuitStopper == 0) {
-+    EnterLastWindowClosingSurvivalArea();
-+  }
-+#endif
-+
-   if (!mShuttingDown && mConsiderQuitStopper != 0) {
- #ifdef XP_MACOSX
-     EnterLastWindowClosingSurvivalArea();
-diff --git a/toolkit/library/libxul.symbols b/toolkit/library/libxul.symbols
-index e63e3e7442..0d64234b70 100644
---- a/toolkit/library/libxul.symbols
-+++ b/toolkit/library/libxul.symbols
-@@ -5,6 +5,11 @@ MainProcessInit
- ChildProcessInit
- GeckoViewOpenWindow
- #endif
-+#ifdef MOZ_GECKOVIEW_MACOS
-+GeckoViewSetRuntime
-+GeckoViewOpenWindow
-+MainProcessInit
-+#endif
- #ifdef ANDROID
- *ffi*
- FT*
-diff --git a/widget/cocoa/components.conf b/widget/cocoa/components.conf
-index 8172d12075..dbe110f907 100644
---- a/widget/cocoa/components.conf
-+++ b/widget/cocoa/components.conf
-@@ -170,3 +170,25 @@ Classes = [
-         'processes': ProcessSelector.MAIN_PROCESS_ONLY,
-     },
- ]
-+
-+if buildconfig.substs['MOZ_BUILD_APP'] == 'mobile/macos':
-+    GeckoViewProvided = (
-+        '@mozilla.org/parent/filepicker;1',
-+        '@mozilla.org/parent/colorpicker;1',
-+    )
-+    Classes = [
-+        c for c in Classes
-+        if not set(c['contract_ids']) & set(GeckoViewProvided)
-+    ]
-+
-+if buildconfig.substs['MOZ_BUILD_APP'] == 'mobile/macos':
-+    Classes += [
-+        {
-+            'js_name': 'geckoviewBridge',
-+            'cid': '{4a1d7f3c-2b0e-4c55-9d5e-6b7a1c2e8f90}',
-+            'contract_ids': ['@mozilla.org/cocoa/geckoview-bridge;1'],
-+            'interfaces': ['nsIGeckoViewBridge'],
-+            'type': 'nsCocoaGeckoViewBridge',
-+            'headers': ['/widget/cocoa/geckoview/CocoaBridge.h'],
-+        },
-+    ]
-diff --git a/widget/cocoa/moz.build b/widget/cocoa/moz.build
-index ffb56bbb41..0edf09905b 100644
---- a/widget/cocoa/moz.build
-+++ b/widget/cocoa/moz.build
-@@ -246,3 +246,6 @@ SOURCE_HEADERS += [
-     "VibrancyManager.h",
-     "ViewRegion.h",
- ]
-+
-+if CONFIG["MOZ_BUILD_APP"] == "mobile/macos":
-+    DIRS += ["geckoview"]
-diff --git a/widget/cocoa/nsAppShell.mm b/widget/cocoa/nsAppShell.mm
-index 13ceec440e..ec342f1b37 100644
---- a/widget/cocoa/nsAppShell.mm
-+++ b/widget/cocoa/nsAppShell.mm
-@@ -558,7 +558,14 @@ void RunLoopObserverCallback(CFRunLoopObserverRef aObserver,
-   if (isNSApplicationProcessType && !gAppShellMethodsSwizzled) {
-     // We should only replace the original terminate: method if we're not
-     // running in a Cocoa embedder. See bug 604901.
-+#ifdef MOZ_GECKOVIEW_MACOS
-+    // The host app quits through the native -[NSApplication terminate:], which
-+    // calls the delegate's applicationShouldTerminate: and so starts Gecko's
-+    // shutdown. The replacement below skips that.
-+    if (false) {
-+#else
-     if (!mRunningCocoaEmbedded) {
-+#endif
-       nsToolkit::SwizzleMethods([NSApplication class], @selector(terminate:),
-                                 @selector(nsAppShell_NSApplication_terminate:));
-     }
-diff --git a/widget/cocoa/nsCocoaWindow.h b/widget/cocoa/nsCocoaWindow.h
-index fb8d92c59f..fd9f5b02cd 100644
---- a/widget/cocoa/nsCocoaWindow.h
-+++ b/widget/cocoa/nsCocoaWindow.h
-@@ -512,6 +512,11 @@ class nsCocoaWindow final : public nsIWidget {
-   void CocoaWindowWillEnterFullscreen(bool aFullscreen);
-   void CocoaWindowDidEnterFullscreen(bool aFullscreen);
-   void CocoaWindowDidResize();
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  // The host NSWindow showing our content view, or nil if not embedded/attached.
-+  NSWindow* EmbeddedHostWindow() const;
-+  void EmbeddedViewMovedToWindow();
-+#endif
-   void SaveRestoredBounds();
-   void CocoaSendToplevelActivateEvents();
-   void CocoaSendToplevelDeactivateEvents();
-@@ -575,6 +580,14 @@ class nsCocoaWindow final : public nsIWidget {
-       nullptr;  // our delegate for processing window msgs [STRONG]
-   RefPtr<nsMenuBarX> mMenuBar;
-   ChildView* mChildView = nullptr;  // Cocoa content view, [STRONG]
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  // Content view is hosted by an embedder; mWindow is only a holder.
-+  bool mIsEmbedded = false;
-+  id mEmbeddedFrameObserver = nil;
-+  bool mSyncingEmbeddedSize = false;
-+  void SyncEmbeddedSize();
-+  NSRect EmbeddedScreenRect() const;
-+#endif
- #ifdef ACCESSIBILITY
-   // weak ref to this childview's associated mozAccessible for speed reasons
-   // (we get queried for it *a lot* but don't want to own it)
-diff --git a/widget/cocoa/nsCocoaWindow.mm b/widget/cocoa/nsCocoaWindow.mm
-index a12d7ac381..0134be0bfb 100644
---- a/widget/cocoa/nsCocoaWindow.mm
-+++ b/widget/cocoa/nsCocoaWindow.mm
-@@ -4,6 +4,10 @@
- 
- #include "nsCocoaWindow.h"
- 
-+#ifdef MOZ_GECKOVIEW_MACOS
-+#  include "mozilla/widget/GeckoViewEmbedding.h"
-+#endif
-+
- #include "CocoaCompositorWidget.h"
- #include "GLContextCGL.h"
- #include "MOZDynamicCursor.h"
-@@ -3770,9 +3774,62 @@ WidgetMouseEvent geckoEvent(true, eMouseActivate, mGeckoChild,
- 
- // We must always call through to our superclass, even when mGeckoChild is
- // nil -- otherwise the keyboard focus can end up in the wrong NSView.
-+- (void)viewDidMoveToWindow {
-+  [super viewDidMoveToWindow];
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (mGeckoChild) {
-+    mGeckoChild->EmbeddedViewMovedToWindow();
-+  }
-+#endif
-+}
-+
-+#ifdef MOZ_GECKOVIEW_MACOS
-+// The window-level tracking area belongs to Gecko's hidden holder window, so a
-+// view embedded in a host window needs its own for hover and cursor updates.
-+- (void)updateTrackingAreas {
-+  [super updateTrackingAreas];
-+  if (!mGeckoChild || !mGeckoChild->EmbeddedHostWindow()) {
-+    return;
-+  }
-+  for (NSTrackingArea* area in self.trackingAreas) {
-+    if (area.owner == self) {
-+      return;
-+    }
-+  }
-+  const NSTrackingAreaOptions options =
-+      NSTrackingMouseEnteredAndExited | NSTrackingMouseMoved |
-+      NSTrackingActiveAlways | NSTrackingInVisibleRect;
-+  NSTrackingArea* area = [[NSTrackingArea alloc] initWithRect:self.bounds
-+                                                      options:options
-+                                                        owner:self
-+                                                     userInfo:nil];
-+  [self addTrackingArea:area];
-+  [area release];
-+}
-+
-+- (void)mouseEntered:(NSEvent*)aEvent {
-+  ChildViewMouseTracker::MouseEnteredWindow(aEvent);
-+}
-+
-+- (void)mouseExited:(NSEvent*)aEvent {
-+  ChildViewMouseTracker::MouseExitedWindow(aEvent);
-+}
-+
-+- (void)mouseMoved:(NSEvent*)aEvent {
-+  ChildViewMouseTracker::MouseMoved(aEvent);
-+}
-+#endif
-+
- - (BOOL)becomeFirstResponder {
-   NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
- 
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  // In a host window nothing else reports that Gecko's view now has the focus
-+  // inside an already-key window.
-+  if (mGeckoChild && mGeckoChild->EmbeddedHostWindow().isKeyWindow) {
-+    [self viewsWindowDidBecomeKey];
-+  }
-+#endif
-   return [super becomeFirstResponder];
- 
-   NS_OBJC_END_TRY_BLOCK_RETURN(YES);
-@@ -5090,6 +5147,14 @@ - (BOOL)wantsBestResolutionOpenGLSurface {
- nsCocoaWindow::~nsCocoaWindow() {
-   NS_OBJC_BEGIN_TRY_IGNORE_BLOCK;
- 
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (mEmbeddedFrameObserver) {
-+    [[NSNotificationCenter defaultCenter]
-+        removeObserver:mEmbeddedFrameObserver];
-+    mEmbeddedFrameObserver = nil;
-+  }
-+#endif
-+
-   RemoveAllChildren();
-   if (mWindow && mWindowMadeHere) {
-     CancelAllTransitions();
-@@ -5194,6 +5259,21 @@ DesktopToLayoutDeviceScale ParentBackingScaleFactor(nsIWidget* aParent) {
- 
-   [mWindow makeFirstResponder:mChildView];
- 
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  mIsEmbedded = mozilla::widget::gCreateEmbeddedWindows &&
-+                mWindowType == WindowType::TopLevel;
-+  if (mIsEmbedded) {
-+    mChildView.postsFrameChangedNotifications = YES;
-+    mEmbeddedFrameObserver = [[NSNotificationCenter defaultCenter]
-+        addObserverForName:NSViewFrameDidChangeNotification
-+                    object:mChildView
-+                     queue:nil
-+                usingBlock:^(NSNotification*) {
-+                  SyncEmbeddedSize();
-+                }];
-+  }
-+#endif
-+
-   return NS_OK;
- 
-   NS_OBJC_END_TRY_BLOCK_RETURN(NS_ERROR_FAILURE);
-@@ -5663,6 +5743,14 @@ static void SyncPopoverBounds(NSPopover* aPopover,
-   }
- 
-   mWindow.isBeingShown = aState;
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (mIsEmbedded) {
-+    // isBeingShown is left set so IsVisible() holds; the holder window is
-+    // never ordered front.
-+    mWasShown = mWasShown || aState;
-+    return;
-+  }
-+#endif
-   // isBeingShown is a transient flag that must be cleared on every exit path.
-   // If it stays set, isVisibleOrBeingShown gets stuck reporting true, which
-   // makes IsVisible() lie and causes the early-return guard above to refuse a
-@@ -6925,6 +7013,13 @@ static bool AlwaysUsesNativeFullScreen() {
-     return;
-   }
- 
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (mIsEmbedded && mChildView.superview &&
-+      mChildView.superview != mWindow.contentView) {
-+    return;
-+  }
-+#endif
-+
-   // We are able to resize a window outside of any aspect ratio contraints
-   // applied to it, but in order to "update" the aspect ratio contraint to the
-   // new window dimensions, we must re-lock the aspect ratio.
-@@ -6999,6 +7094,11 @@ static bool AlwaysUsesNativeFullScreen() {
-   if (!mWindow) {
-     return NSZeroRect;
-   }
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (EmbeddedHostWindow()) {
-+    return EmbeddedScreenRect();
-+  }
-+#endif
-   return [mWindow childViewRectForFrameRect:mWindow.frame];
- }
- 
-@@ -7014,6 +7114,11 @@ static bool AlwaysUsesNativeFullScreen() {
- 
- void nsCocoaWindow::UpdateBounds() {
-   NSRect frame = mWindow ? mWindow.frame : NSZeroRect;
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (EmbeddedHostWindow()) {
-+    frame = EmbeddedScreenRect();
-+  }
-+#endif
-   mBounds =
-       nsCocoaUtils::CocoaRectToGeckoRectDevPix(frame, BackingScaleFactor());
- }
-@@ -7021,6 +7126,13 @@ static bool AlwaysUsesNativeFullScreen() {
- LayoutDeviceIntRect nsCocoaWindow::GetScreenBounds() {
-   NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
- 
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (EmbeddedHostWindow()) {
-+    UpdateBounds();
-+    return mBounds;
-+  }
-+#endif
-+
- #ifdef DEBUG
-   LayoutDeviceIntRect r = nsCocoaUtils::CocoaRectToGeckoRectDevPix(
-       mWindow.frame, BackingScaleFactor());
-@@ -7047,6 +7159,11 @@ static bool AlwaysUsesNativeFullScreen() {
- double nsCocoaWindow::GetDefaultScaleInternal() { return BackingScaleFactor(); }
- 
- CGFloat nsCocoaWindow::ComputeBackingScaleFactor() const {
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (NSWindow* host = EmbeddedHostWindow(); host) {
-+    return nsCocoaUtils::GetBackingScaleFactor(host);
-+  }
-+#endif
-   if (nsIWidget* parent = GetParent()) {
-     return parent->GetDesktopToDeviceScale().scale;
-   }
-@@ -7305,6 +7422,11 @@ static bool IsOcclusionTrackingDisabledByEnv() {
-                            !keyOrMainNonFullscreen &&
-                            !(mHasStartedNativeFullscreen ||
-                              mIsWaitingForFullscreenVisibility || isVisible);
-+#ifdef MOZ_GECKOVIEW_MACOS
-+  if (mIsEmbedded) {
-+    newOcclusionState = false;
-+  }
-+#endif
- 
-   // Don't dispatch if the new occlustion state is the same as the current
-   // state.
-@@ -7879,6 +8001,48 @@ - (NSRect)windowWillUseStandardFrame:(NSWindow*)window
-   }
- }
- 
-+#ifdef MOZ_GECKOVIEW_MACOS
-+NSWindow* nsCocoaWindow::EmbeddedHostWindow() const {
-+  NSWindow* host = mChildView.window;
-+  return mIsEmbedded && host && host != mWindow ? host : nil;
-+}
-+
-+NSRect nsCocoaWindow::EmbeddedScreenRect() const {
-+  NSWindow* host = EmbeddedHostWindow();
-+  return [host convertRectToScreen:[mChildView convertRect:mChildView.bounds
-+                                                    toView:nil]];
-+}
-+
-+void nsCocoaWindow::EmbeddedViewMovedToWindow() {
-+  NSWindow* host = EmbeddedHostWindow();
-+  if (!host) {
-+    return;
-+  }
-+  // Lets Gecko follow the host window's key state.
-+  [WindowDataMap.sharedWindowDataMap ensureDataForWindow:host];
-+  BackingScaleFactorChanged();
-+  SyncEmbeddedSize();
-+  if (host.isKeyWindow) {
-+    [mChildView viewsWindowDidBecomeKey];
-+  }
-+}
-+
-+void nsCocoaWindow::SyncEmbeddedSize() {
-+  if (!mWindow || !mChildView) {
-+    return;
-+  }
-+  NSSize size = mChildView.frame.size;
-+  if (mSyncingEmbeddedSize || size.width < 1 || size.height < 1 ||
-+      NSEqualSizes(size, mWindow.contentLayoutRect.size)) {
-+    return;
-+  }
-+  mSyncingEmbeddedSize = true;
-+  [mWindow setContentSize:size];
-+  CocoaWindowDidResize();
-+  mSyncingEmbeddedSize = false;
-+}
-+#endif
-+
- void nsCocoaWindow::CocoaWindowDidResize() {
-   // It's important to update our bounds before we trigger any listeners. This
-   // ensures that our bounds are correct when GetScreenBounds is called.
-diff --git a/widget/cocoa/nsMenuBarX.mm b/widget/cocoa/nsMenuBarX.mm
-index 95ebf87586..6a95a94c48 100644
---- a/widget/cocoa/nsMenuBarX.mm
-+++ b/widget/cocoa/nsMenuBarX.mm
-@@ -28,7 +28,9 @@
- #include "mozilla/dom/Document.h"
- #include "nsIAppStartup.h"
- #include "nsIContent.h"
--#include "nsIShellService.h"
-+#ifdef MOZ_BUILD_APP_IS_BROWSER
-+#  include "nsIShellService.h"
-+#endif
- #include "nsIStringBundle.h"
- #include "nsToolkitCompsCID.h"
- 
-@@ -248,6 +250,7 @@ - (void)menuDidClose:(NSMenu*)menu {
-         [[ApplicationMenuDelegate alloc] initWithApplicationMenu:this];
-   }
-   sApplicationMenu.delegate = mApplicationMenuDelegate;
-+#ifndef MOZ_GECKOVIEW_MACOS
-   NSMenuItem* quitMenuItem =
-       [[[GeckoNSMenuItem alloc] initWithTitle:labelStr
-                                        action:@selector(menuItemHit:)
-@@ -255,6 +258,7 @@ - (void)menuDidClose:(NSMenu*)menu {
-   quitMenuItem.target = nsMenuBarX::sNativeEventTarget;
-   quitMenuItem.tag = eCommand_ID_Quit;
-   [sApplicationMenu addItem:quitMenuItem];
-+#endif  // the embedding app owns its Quit item
-   sApplicationMenuIsFallback = YES;
- 
-   NS_OBJC_END_TRY_ABORT_BLOCK;
-@@ -1208,6 +1212,7 @@ developers need only add each node with a label and a key equivalent (if
-       [sApplicationMenu addItem:[NSMenuItem separatorItem]];
-     }
- 
-+#ifndef MOZ_GECKOVIEW_MACOS
-     // Add quit menu item
-     itemBeingAdded = CreateNativeAppMenuItem(
-         aMenu, u"menu_FileQuitItem"_ns, @selector(menuItemHit:),
-@@ -1227,6 +1232,7 @@ developers need only add each node with a label and a key equivalent (if
-       defaultQuitItem.tag = eCommand_ID_Quit;
-       [sApplicationMenu addItem:defaultQuitItem];
-     }
-+#endif  // the embedding app owns its Quit item
-   }
- 
-   NS_OBJC_END_TRY_ABORT_BLOCK;
-diff --git a/widget/moz.build b/widget/moz.build
-index bde6bfdabe..c291495f2d 100644
---- a/widget/moz.build
-+++ b/widget/moz.build
-@@ -102,6 +102,18 @@ elif toolkit in ("android", "uikit"):
-         "EventDispatcherBase.cpp",
-     ]
- 
-+if CONFIG["MOZ_BUILD_APP"] == "mobile/macos":
-+    XPIDL_SOURCES += [
-+        "nsIGeckoViewBridge.idl",
-+    ]
-+
-+    EXPORTS.mozilla.widget += [
-+        "EventDispatcherBase.h",
-+    ]
-+    UNIFIED_SOURCES += [
-+        "EventDispatcherBase.cpp",
-+    ]
-+
- TEST_DIRS += ["tests", "tests/gtest"]
- 
- DIRS += ["headless"]
 diff --git a/mobile/macos/GeckoView/AllowOrDeny.swift b/mobile/macos/GeckoView/AllowOrDeny.swift
 new file mode 100644
 index 0000000000..54df3cc436
@@ -3017,6 +2472,165 @@ index 0000000000..3f487c5802
 +
 +include("../shared/moz.configure")
 +include("../../toolkit/moz.configure")
+diff --git a/mobile/shared/actors/ContentDelegateChild.sys.mjs b/mobile/shared/actors/ContentDelegateChild.sys.mjs
+index 2bf88b9e9e..8388c178ae 100644
+--- a/mobile/shared/actors/ContentDelegateChild.sys.mjs
++++ b/mobile/shared/actors/ContentDelegateChild.sys.mjs
+@@ -246,6 +246,15 @@ export class ContentDelegateChild extends GeckoViewActorChild {
+         });
+         break;
+       }
++      case "mouseover": {
++        // macOS: report the link under the pointer (empty when none) for a status bar.
++        const link = aEvent.target?.closest?.("a[href], area[href]")?.href ?? "";
++        if (link !== this._hoverLink) {
++          this._hoverLink = link;
++          this.sendAsyncMessage("GeckoView:LinkHover", link);
++        }
++        break;
++      }
+       case "MozFirstContentfulPaint": {
+         this.sendAsyncMessage("GeckoView:FirstContentfulPaint");
+         break;
+diff --git a/mobile/shared/actors/ContentDelegateParent.sys.mjs b/mobile/shared/actors/ContentDelegateParent.sys.mjs
+index 0b34e15074..409d27af35 100644
+--- a/mobile/shared/actors/ContentDelegateParent.sys.mjs
++++ b/mobile/shared/actors/ContentDelegateParent.sys.mjs
+@@ -44,6 +44,12 @@ export class ContentDelegateParent extends GeckoViewActorParent {
+         );
+       }
+ 
++      case "GeckoView:LinkHover": {
++        return this.eventDispatcher.sendRequest("GeckoView:LinkHover", {
++          uri: aMsg.data,
++        });
++      }
++
+       case "GeckoView:WebAppManifest": {
+         return this.eventDispatcher.sendRequest("GeckoView:WebAppManifest", {
+           manifest: aMsg.data,
+diff --git a/mobile/shared/chrome/geckoview/geckoview.js b/mobile/shared/chrome/geckoview/geckoview.js
+index 8cd517c0b3..4236f77de1 100644
+--- a/mobile/shared/chrome/geckoview/geckoview.js
++++ b/mobile/shared/chrome/geckoview/geckoview.js
+@@ -515,6 +515,7 @@ function startup() {
+                 MozFirstContentfulPaint: {},
+                 MozPaintStatusReset: {},
+                 contextmenu: { mozSystemGroup: true },
++                mouseover: { mozSystemGroup: true },
+               },
+             },
+             allFrames: true,
+diff --git a/services/settings/dumps/gen_last_modified.py b/services/settings/dumps/gen_last_modified.py
+index d16eaa01e3..9f011d130f 100644
+--- a/services/settings/dumps/gen_last_modified.py
++++ b/services/settings/dumps/gen_last_modified.py
+@@ -53,6 +53,7 @@ def main(output):
+         "browser",
+         "mobile/android",
+         "mobile/ios",
++        "mobile/macos",
+         "comm/mail",
+         "comm/suite",
+     ), (
+@@ -65,7 +66,7 @@ def main(output):
+         dumps_locations += ["services/settings/dumps/"]
+     elif buildconfig.substs["MOZ_BUILD_APP"] == "mobile/android":
+         dumps_locations += ["services/settings/dumps/"]
+-    elif buildconfig.substs["MOZ_BUILD_APP"] == "mobile/ios":
++    elif buildconfig.substs["MOZ_BUILD_APP"] in ("mobile/ios", "mobile/macos"):
+         dumps_locations += ["services/settings/dumps/"]
+     elif buildconfig.substs["MOZ_BUILD_APP"] == "comm/mail":
+         dumps_locations += ["services/settings/dumps/"]
+diff --git a/toolkit/components/passwordmgr/components.conf b/toolkit/components/passwordmgr/components.conf
+index 8768ff6629..ee7156f15b 100644
+--- a/toolkit/components/passwordmgr/components.conf
++++ b/toolkit/components/passwordmgr/components.conf
+@@ -43,7 +43,7 @@ Classes = [
+     },
+ ]
+ 
+-if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit'):
++if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit') and buildconfig.substs['MOZ_BUILD_APP'] != 'mobile/macos':
+      Classes += [
+         {
+             'cid': '{c47ff942-9678-44a5-bc9b-05e0d676c79c}',
+diff --git a/toolkit/components/prompts/src/components.conf b/toolkit/components/prompts/src/components.conf
+index 3b7548fa36..c1bc1c9d71 100644
+--- a/toolkit/components/prompts/src/components.conf
++++ b/toolkit/components/prompts/src/components.conf
+@@ -12,7 +12,7 @@ Classes = [
+     },
+ ]
+ 
+-if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit'):
++if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] not in ('android', 'uikit') and buildconfig.substs['MOZ_BUILD_APP'] != 'mobile/macos':
+     Classes += [
+         {
+             'js_name': 'prompt',
+diff --git a/toolkit/components/startup/nsAppStartup.cpp b/toolkit/components/startup/nsAppStartup.cpp
+index 7d1c1f902a..3d91a8afcc 100644
+--- a/toolkit/components/startup/nsAppStartup.cpp
++++ b/toolkit/components/startup/nsAppStartup.cpp
+@@ -294,6 +294,12 @@ nsAppStartup::Run(void) {
+   // quit, don't bother running the event loop which would probably leave us
+   // with a zombie process.
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (!mShuttingDown && mConsiderQuitStopper == 0) {
++    EnterLastWindowClosingSurvivalArea();
++  }
++#endif
++
+   if (!mShuttingDown && mConsiderQuitStopper != 0) {
+ #ifdef XP_MACOSX
+     EnterLastWindowClosingSurvivalArea();
+diff --git a/toolkit/library/libxul.symbols b/toolkit/library/libxul.symbols
+index e63e3e7442..0d64234b70 100644
+--- a/toolkit/library/libxul.symbols
++++ b/toolkit/library/libxul.symbols
+@@ -5,6 +5,11 @@ MainProcessInit
+ ChildProcessInit
+ GeckoViewOpenWindow
+ #endif
++#ifdef MOZ_GECKOVIEW_MACOS
++GeckoViewSetRuntime
++GeckoViewOpenWindow
++MainProcessInit
++#endif
+ #ifdef ANDROID
+ *ffi*
+ FT*
+diff --git a/widget/cocoa/components.conf b/widget/cocoa/components.conf
+index 8172d12075..dbe110f907 100644
+--- a/widget/cocoa/components.conf
++++ b/widget/cocoa/components.conf
+@@ -170,3 +170,25 @@ Classes = [
+         'processes': ProcessSelector.MAIN_PROCESS_ONLY,
+     },
+ ]
++
++if buildconfig.substs['MOZ_BUILD_APP'] == 'mobile/macos':
++    GeckoViewProvided = (
++        '@mozilla.org/parent/filepicker;1',
++        '@mozilla.org/parent/colorpicker;1',
++    )
++    Classes = [
++        c for c in Classes
++        if not set(c['contract_ids']) & set(GeckoViewProvided)
++    ]
++
++if buildconfig.substs['MOZ_BUILD_APP'] == 'mobile/macos':
++    Classes += [
++        {
++            'js_name': 'geckoviewBridge',
++            'cid': '{4a1d7f3c-2b0e-4c55-9d5e-6b7a1c2e8f90}',
++            'contract_ids': ['@mozilla.org/cocoa/geckoview-bridge;1'],
++            'interfaces': ['nsIGeckoViewBridge'],
++            'type': 'nsCocoaGeckoViewBridge',
++            'headers': ['/widget/cocoa/geckoview/CocoaBridge.h'],
++        },
++    ]
 diff --git a/widget/cocoa/geckoview/CocoaBridge.h b/widget/cocoa/geckoview/CocoaBridge.h
 new file mode 100644
 index 0000000000..fc727438c0
@@ -4296,3 +3910,405 @@ index 0000000000..365b8bcd2e
 +};
 +
 +#endif  // mozilla_widget_nsWindow_h
+diff --git a/widget/cocoa/moz.build b/widget/cocoa/moz.build
+index ffb56bbb41..0edf09905b 100644
+--- a/widget/cocoa/moz.build
++++ b/widget/cocoa/moz.build
+@@ -246,3 +246,6 @@ SOURCE_HEADERS += [
+     "VibrancyManager.h",
+     "ViewRegion.h",
+ ]
++
++if CONFIG["MOZ_BUILD_APP"] == "mobile/macos":
++    DIRS += ["geckoview"]
+diff --git a/widget/cocoa/nsAppShell.mm b/widget/cocoa/nsAppShell.mm
+index 13ceec440e..ec342f1b37 100644
+--- a/widget/cocoa/nsAppShell.mm
++++ b/widget/cocoa/nsAppShell.mm
+@@ -558,7 +558,14 @@ void RunLoopObserverCallback(CFRunLoopObserverRef aObserver,
+   if (isNSApplicationProcessType && !gAppShellMethodsSwizzled) {
+     // We should only replace the original terminate: method if we're not
+     // running in a Cocoa embedder. See bug 604901.
++#ifdef MOZ_GECKOVIEW_MACOS
++    // The host app quits through the native -[NSApplication terminate:], which
++    // calls the delegate's applicationShouldTerminate: and so starts Gecko's
++    // shutdown. The replacement below skips that.
++    if (false) {
++#else
+     if (!mRunningCocoaEmbedded) {
++#endif
+       nsToolkit::SwizzleMethods([NSApplication class], @selector(terminate:),
+                                 @selector(nsAppShell_NSApplication_terminate:));
+     }
+diff --git a/widget/cocoa/nsCocoaWindow.h b/widget/cocoa/nsCocoaWindow.h
+index fb8d92c59f..fd9f5b02cd 100644
+--- a/widget/cocoa/nsCocoaWindow.h
++++ b/widget/cocoa/nsCocoaWindow.h
+@@ -512,6 +512,11 @@ class nsCocoaWindow final : public nsIWidget {
+   void CocoaWindowWillEnterFullscreen(bool aFullscreen);
+   void CocoaWindowDidEnterFullscreen(bool aFullscreen);
+   void CocoaWindowDidResize();
++#ifdef MOZ_GECKOVIEW_MACOS
++  // The host NSWindow showing our content view, or nil if not embedded/attached.
++  NSWindow* EmbeddedHostWindow() const;
++  void EmbeddedViewMovedToWindow();
++#endif
+   void SaveRestoredBounds();
+   void CocoaSendToplevelActivateEvents();
+   void CocoaSendToplevelDeactivateEvents();
+@@ -575,6 +580,14 @@ class nsCocoaWindow final : public nsIWidget {
+       nullptr;  // our delegate for processing window msgs [STRONG]
+   RefPtr<nsMenuBarX> mMenuBar;
+   ChildView* mChildView = nullptr;  // Cocoa content view, [STRONG]
++#ifdef MOZ_GECKOVIEW_MACOS
++  // Content view is hosted by an embedder; mWindow is only a holder.
++  bool mIsEmbedded = false;
++  id mEmbeddedFrameObserver = nil;
++  bool mSyncingEmbeddedSize = false;
++  void SyncEmbeddedSize();
++  NSRect EmbeddedScreenRect() const;
++#endif
+ #ifdef ACCESSIBILITY
+   // weak ref to this childview's associated mozAccessible for speed reasons
+   // (we get queried for it *a lot* but don't want to own it)
+diff --git a/widget/cocoa/nsCocoaWindow.mm b/widget/cocoa/nsCocoaWindow.mm
+index a12d7ac381..0134be0bfb 100644
+--- a/widget/cocoa/nsCocoaWindow.mm
++++ b/widget/cocoa/nsCocoaWindow.mm
+@@ -4,6 +4,10 @@
+ 
+ #include "nsCocoaWindow.h"
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++#  include "mozilla/widget/GeckoViewEmbedding.h"
++#endif
++
+ #include "CocoaCompositorWidget.h"
+ #include "GLContextCGL.h"
+ #include "MOZDynamicCursor.h"
+@@ -3770,9 +3774,62 @@ WidgetMouseEvent geckoEvent(true, eMouseActivate, mGeckoChild,
+ 
+ // We must always call through to our superclass, even when mGeckoChild is
+ // nil -- otherwise the keyboard focus can end up in the wrong NSView.
++- (void)viewDidMoveToWindow {
++  [super viewDidMoveToWindow];
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mGeckoChild) {
++    mGeckoChild->EmbeddedViewMovedToWindow();
++  }
++#endif
++}
++
++#ifdef MOZ_GECKOVIEW_MACOS
++// The window-level tracking area belongs to Gecko's hidden holder window, so a
++// view embedded in a host window needs its own for hover and cursor updates.
++- (void)updateTrackingAreas {
++  [super updateTrackingAreas];
++  if (!mGeckoChild || !mGeckoChild->EmbeddedHostWindow()) {
++    return;
++  }
++  for (NSTrackingArea* area in self.trackingAreas) {
++    if (area.owner == self) {
++      return;
++    }
++  }
++  const NSTrackingAreaOptions options =
++      NSTrackingMouseEnteredAndExited | NSTrackingMouseMoved |
++      NSTrackingActiveAlways | NSTrackingInVisibleRect;
++  NSTrackingArea* area = [[NSTrackingArea alloc] initWithRect:self.bounds
++                                                      options:options
++                                                        owner:self
++                                                     userInfo:nil];
++  [self addTrackingArea:area];
++  [area release];
++}
++
++- (void)mouseEntered:(NSEvent*)aEvent {
++  ChildViewMouseTracker::MouseEnteredWindow(aEvent);
++}
++
++- (void)mouseExited:(NSEvent*)aEvent {
++  ChildViewMouseTracker::MouseExitedWindow(aEvent);
++}
++
++- (void)mouseMoved:(NSEvent*)aEvent {
++  ChildViewMouseTracker::MouseMoved(aEvent);
++}
++#endif
++
+ - (BOOL)becomeFirstResponder {
+   NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  // In a host window nothing else reports that Gecko's view now has the focus
++  // inside an already-key window.
++  if (mGeckoChild && mGeckoChild->EmbeddedHostWindow().isKeyWindow) {
++    [self viewsWindowDidBecomeKey];
++  }
++#endif
+   return [super becomeFirstResponder];
+ 
+   NS_OBJC_END_TRY_BLOCK_RETURN(YES);
+@@ -5090,6 +5147,14 @@ - (BOOL)wantsBestResolutionOpenGLSurface {
+ nsCocoaWindow::~nsCocoaWindow() {
+   NS_OBJC_BEGIN_TRY_IGNORE_BLOCK;
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mEmbeddedFrameObserver) {
++    [[NSNotificationCenter defaultCenter]
++        removeObserver:mEmbeddedFrameObserver];
++    mEmbeddedFrameObserver = nil;
++  }
++#endif
++
+   RemoveAllChildren();
+   if (mWindow && mWindowMadeHere) {
+     CancelAllTransitions();
+@@ -5194,6 +5259,21 @@ DesktopToLayoutDeviceScale ParentBackingScaleFactor(nsIWidget* aParent) {
+ 
+   [mWindow makeFirstResponder:mChildView];
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  mIsEmbedded = mozilla::widget::gCreateEmbeddedWindows &&
++                mWindowType == WindowType::TopLevel;
++  if (mIsEmbedded) {
++    mChildView.postsFrameChangedNotifications = YES;
++    mEmbeddedFrameObserver = [[NSNotificationCenter defaultCenter]
++        addObserverForName:NSViewFrameDidChangeNotification
++                    object:mChildView
++                     queue:nil
++                usingBlock:^(NSNotification*) {
++                  SyncEmbeddedSize();
++                }];
++  }
++#endif
++
+   return NS_OK;
+ 
+   NS_OBJC_END_TRY_BLOCK_RETURN(NS_ERROR_FAILURE);
+@@ -5663,6 +5743,14 @@ static void SyncPopoverBounds(NSPopover* aPopover,
+   }
+ 
+   mWindow.isBeingShown = aState;
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mIsEmbedded) {
++    // isBeingShown is left set so IsVisible() holds; the holder window is
++    // never ordered front.
++    mWasShown = mWasShown || aState;
++    return;
++  }
++#endif
+   // isBeingShown is a transient flag that must be cleared on every exit path.
+   // If it stays set, isVisibleOrBeingShown gets stuck reporting true, which
+   // makes IsVisible() lie and causes the early-return guard above to refuse a
+@@ -6925,6 +7013,13 @@ static bool AlwaysUsesNativeFullScreen() {
+     return;
+   }
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mIsEmbedded && mChildView.superview &&
++      mChildView.superview != mWindow.contentView) {
++    return;
++  }
++#endif
++
+   // We are able to resize a window outside of any aspect ratio contraints
+   // applied to it, but in order to "update" the aspect ratio contraint to the
+   // new window dimensions, we must re-lock the aspect ratio.
+@@ -6999,6 +7094,11 @@ static bool AlwaysUsesNativeFullScreen() {
+   if (!mWindow) {
+     return NSZeroRect;
+   }
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (EmbeddedHostWindow()) {
++    return EmbeddedScreenRect();
++  }
++#endif
+   return [mWindow childViewRectForFrameRect:mWindow.frame];
+ }
+ 
+@@ -7014,6 +7114,11 @@ static bool AlwaysUsesNativeFullScreen() {
+ 
+ void nsCocoaWindow::UpdateBounds() {
+   NSRect frame = mWindow ? mWindow.frame : NSZeroRect;
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (EmbeddedHostWindow()) {
++    frame = EmbeddedScreenRect();
++  }
++#endif
+   mBounds =
+       nsCocoaUtils::CocoaRectToGeckoRectDevPix(frame, BackingScaleFactor());
+ }
+@@ -7021,6 +7126,13 @@ static bool AlwaysUsesNativeFullScreen() {
+ LayoutDeviceIntRect nsCocoaWindow::GetScreenBounds() {
+   NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (EmbeddedHostWindow()) {
++    UpdateBounds();
++    return mBounds;
++  }
++#endif
++
+ #ifdef DEBUG
+   LayoutDeviceIntRect r = nsCocoaUtils::CocoaRectToGeckoRectDevPix(
+       mWindow.frame, BackingScaleFactor());
+@@ -7047,6 +7159,11 @@ static bool AlwaysUsesNativeFullScreen() {
+ double nsCocoaWindow::GetDefaultScaleInternal() { return BackingScaleFactor(); }
+ 
+ CGFloat nsCocoaWindow::ComputeBackingScaleFactor() const {
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (NSWindow* host = EmbeddedHostWindow(); host) {
++    return nsCocoaUtils::GetBackingScaleFactor(host);
++  }
++#endif
+   if (nsIWidget* parent = GetParent()) {
+     return parent->GetDesktopToDeviceScale().scale;
+   }
+@@ -7305,6 +7422,11 @@ static bool IsOcclusionTrackingDisabledByEnv() {
+                            !keyOrMainNonFullscreen &&
+                            !(mHasStartedNativeFullscreen ||
+                              mIsWaitingForFullscreenVisibility || isVisible);
++#ifdef MOZ_GECKOVIEW_MACOS
++  if (mIsEmbedded) {
++    newOcclusionState = false;
++  }
++#endif
+ 
+   // Don't dispatch if the new occlustion state is the same as the current
+   // state.
+@@ -7879,6 +8001,48 @@ - (NSRect)windowWillUseStandardFrame:(NSWindow*)window
+   }
+ }
+ 
++#ifdef MOZ_GECKOVIEW_MACOS
++NSWindow* nsCocoaWindow::EmbeddedHostWindow() const {
++  NSWindow* host = mChildView.window;
++  return mIsEmbedded && host && host != mWindow ? host : nil;
++}
++
++NSRect nsCocoaWindow::EmbeddedScreenRect() const {
++  NSWindow* host = EmbeddedHostWindow();
++  return [host convertRectToScreen:[mChildView convertRect:mChildView.bounds
++                                                    toView:nil]];
++}
++
++void nsCocoaWindow::EmbeddedViewMovedToWindow() {
++  NSWindow* host = EmbeddedHostWindow();
++  if (!host) {
++    return;
++  }
++  // Lets Gecko follow the host window's key state.
++  [WindowDataMap.sharedWindowDataMap ensureDataForWindow:host];
++  BackingScaleFactorChanged();
++  SyncEmbeddedSize();
++  if (host.isKeyWindow) {
++    [mChildView viewsWindowDidBecomeKey];
++  }
++}
++
++void nsCocoaWindow::SyncEmbeddedSize() {
++  if (!mWindow || !mChildView) {
++    return;
++  }
++  NSSize size = mChildView.frame.size;
++  if (mSyncingEmbeddedSize || size.width < 1 || size.height < 1 ||
++      NSEqualSizes(size, mWindow.contentLayoutRect.size)) {
++    return;
++  }
++  mSyncingEmbeddedSize = true;
++  [mWindow setContentSize:size];
++  CocoaWindowDidResize();
++  mSyncingEmbeddedSize = false;
++}
++#endif
++
+ void nsCocoaWindow::CocoaWindowDidResize() {
+   // It's important to update our bounds before we trigger any listeners. This
+   // ensures that our bounds are correct when GetScreenBounds is called.
+diff --git a/widget/cocoa/nsMenuBarX.mm b/widget/cocoa/nsMenuBarX.mm
+index 6582932303..2ffd72b33b 100644
+--- a/widget/cocoa/nsMenuBarX.mm
++++ b/widget/cocoa/nsMenuBarX.mm
+@@ -28,7 +28,9 @@
+ #include "mozilla/dom/Document.h"
+ #include "nsIAppStartup.h"
+ #include "nsIContent.h"
+-#include "nsIShellService.h"
++#ifdef MOZ_BUILD_APP_IS_BROWSER
++#  include "nsIShellService.h"
++#endif
+ #include "nsIStringBundle.h"
+ #include "nsToolkitCompsCID.h"
+ 
+@@ -233,11 +235,6 @@ - (void)menuDidClose:(NSMenu*)menu {
+   stringBundle->GetStringFromName(labelProp, labelUTF16);
+   stringBundle->GetStringFromName(keyProp, keyUTF16);
+ 
+-  NSString* labelStr =
+-      [NSString stringWithUTF8String:NS_ConvertUTF16toUTF8(labelUTF16).get()];
+-  NSString* keyStr =
+-      [NSString stringWithUTF8String:NS_ConvertUTF16toUTF8(keyUTF16).get()];
+-
+   if (!nsMenuBarX::sNativeEventTarget) {
+     nsMenuBarX::sNativeEventTarget = [[NativeMenuItemTarget alloc] init];
+   }
+@@ -248,6 +245,11 @@ - (void)menuDidClose:(NSMenu*)menu {
+         [[ApplicationMenuDelegate alloc] initWithApplicationMenu:this];
+   }
+   sApplicationMenu.delegate = mApplicationMenuDelegate;
++#ifndef MOZ_GECKOVIEW_MACOS
++  NSString* labelStr =
++      [NSString stringWithUTF8String:NS_ConvertUTF16toUTF8(labelUTF16).get()];
++  NSString* keyStr =
++      [NSString stringWithUTF8String:NS_ConvertUTF16toUTF8(keyUTF16).get()];
+   NSMenuItem* quitMenuItem =
+       [[[GeckoNSMenuItem alloc] initWithTitle:labelStr
+                                        action:@selector(menuItemHit:)
+@@ -255,6 +257,7 @@ - (void)menuDidClose:(NSMenu*)menu {
+   quitMenuItem.target = nsMenuBarX::sNativeEventTarget;
+   quitMenuItem.tag = eCommand_ID_Quit;
+   [sApplicationMenu addItem:quitMenuItem];
++#endif  // the embedding app owns its Quit item
+   sApplicationMenuIsFallback = YES;
+ 
+   NS_OBJC_END_TRY_ABORT_BLOCK;
+@@ -1214,6 +1217,7 @@ developers need only add each node with a label and a key equivalent (if
+       [sApplicationMenu addItem:[NSMenuItem separatorItem]];
+     }
+ 
++#ifndef MOZ_GECKOVIEW_MACOS
+     // Add quit menu item
+     itemBeingAdded = CreateNativeAppMenuItem(
+         aMenu, u"menu_FileQuitItem"_ns, @selector(menuItemHit:),
+@@ -1233,6 +1237,7 @@ developers need only add each node with a label and a key equivalent (if
+       defaultQuitItem.tag = eCommand_ID_Quit;
+       [sApplicationMenu addItem:defaultQuitItem];
+     }
++#endif  // the embedding app owns its Quit item
+   }
+ 
+   NS_OBJC_END_TRY_ABORT_BLOCK;
+diff --git a/widget/moz.build b/widget/moz.build
+index bde6bfdabe..c291495f2d 100644
+--- a/widget/moz.build
++++ b/widget/moz.build
+@@ -102,6 +102,18 @@ elif toolkit in ("android", "uikit"):
+         "EventDispatcherBase.cpp",
+     ]
+ 
++if CONFIG["MOZ_BUILD_APP"] == "mobile/macos":
++    XPIDL_SOURCES += [
++        "nsIGeckoViewBridge.idl",
++    ]
++
++    EXPORTS.mozilla.widget += [
++        "EventDispatcherBase.h",
++    ]
++    UNIFIED_SOURCES += [
++        "EventDispatcherBase.cpp",
++    ]
++
+ TEST_DIRS += ["tests", "tests/gtest"]
+ 
+ DIRS += ["headless"]
