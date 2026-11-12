@@ -396,9 +396,9 @@ Newest first. This file is updated after every step.
 
 * **2026-11-11** – Rebased onto upstream `main` (`622cf82`, 162.0a1) with `tools/rebase.sh`: clean apply, full rebuild
   (about 12 min), all six examples rebuild; the Swift, SwiftUI, C and Rust examples render the test page and save a
-  snapshot; the browser self-test (bookmarks, settings) passes. Not re-checked on the new base, because the screen was
-  locked while testing: link hover and the status bar, Cmd+Q, the benchmarks, and `tools/test-package.sh`,
-  `test-swiftpm.sh`, `test-rust-crate.sh`, `test-wheel.sh` (these need a fresh `tools/package.sh`).
+  snapshot; the browser self-test (bookmarks, settings) passes. Also checked on the new base: link hover and the
+  status bar (3/3 runs), Cmd+Q (quits in about 1 s), and `tools/test-package.sh`, `test-swiftpm.sh`, `test-rust-crate.sh`
+  and `test-wheel.sh` on a fresh package. Not re-run: the benchmarks.
   Upstream changed how `GeckoViewContent` tracks active/focused sessions (`primary` now follows `SetActive`).
 
 * **2026-11-11** – Crash-reporter panic (`failed to acquire Glean store`): the app's `application.ini` said `Name=Firefox`, so
