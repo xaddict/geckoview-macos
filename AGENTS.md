@@ -22,7 +22,10 @@ explicitly (e.g. `$HOME/.local/share/mise/installs/python/<ver>/bin/python3`); t
    `patches/previous/<old12>/`, resets `firefox/`, and re-applies with `git apply --3way`.
 2. Conflicts are left as markers in `firefox/`; resolve them. Read `patches/previous/<old12>/upstream-drift-*.diff`: it shows upstream changes
    in the paths our code is copied from (`mobile/ios`, `widget/uikit`, `mobile/shared`, `widget/cocoa`). Port relevant changes by hand.
-3. `tools/make-patch.sh`, then build (below). Expect ~12 min for a full rebuild.
+3. `tools/make-patch.sh`, then build (below). Expect ~13 min for a full rebuild. If the build stops with "The CLOBBER file has been updated",
+   run `tools/mach.sh clobber` (deletes build output; regenerable) and build again. If `mach` fails to create its virtualenvs because the mise
+   `uv` shim has no version, put a real `uv` first on `PATH` (e.g. `$HOME/.local/share/mise/installs/uv/<ver>/*/`) and delete the broken
+   `~/.mozbuild/srcdirs/firefox-*/_virtualenvs` first. `mach` output is trimmed for agents; the full log path is printed at the top.
 4. Fix build breaks in the patch, not in generated files. Re-run `tools/make-patch.sh` after every edit in `firefox/`.
 5. Verify (below), update README changelog + `patches/BASE_COMMIT`, commit patch and docs separately.
 To go back: `tools/rebase.sh <old-base>`, then apply `patches/previous/<old12>/firefox-geckoview-macos.patch`.

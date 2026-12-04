@@ -356,16 +356,20 @@ to `patches/BASE_COMMIT`. Then, by hand:
 2. Read `patches/previous/<old-base>/upstream-drift-*.diff`: upstream changes in the code the Swift API and the
    `widget/cocoa/geckoview` bridge were ported from, and in the JS modules (`mobile/shared/modules/geckoview`) that define
    the `GeckoView:*` events and prompt messages. Those do not conflict with the patch but can break it at run time.
-3. `tools/make-patch.sh`, then `tools/mach.sh build` (expect a long build; add `--clobber` flags if configure complains),
-   then rebuild the library and every example (`examples/*/build.sh`; stale bundles keep an old `libGeckoView.dylib`).
+3. `tools/make-patch.sh`, then `tools/mach.sh build` (expect a long build). If it stops with "The CLOBBER file has been
+   updated", run `tools/mach.sh clobber` (this deletes the build output, so the next build is a full one, about 13 min)
+   and build again. If `mach` cannot create its Python environments because `uv` is a mise shim without a version, put a
+   real `uv` first on `PATH` and delete the half-made `~/.mozbuild/srcdirs/firefox-*/_virtualenvs`. Then rebuild the library and every example (`examples/*/build.sh`; stale bundles keep an old `libGeckoView.dylib`).
 4. Run the tests (Testing section), `tools/package.sh`, `tools/test-package.sh`, `tools/test-swiftpm.sh`,
    `tools/test-rust-crate.sh` and `tools/test-wheel.sh`; re-run `benchmarks.md` if scores matter.
 5. Update this README (changelog, versions such as the user agent) and `docs/PLAN.md`.
 
 To go back, restore `patches/previous/<old-base>/` over `patches/` and run `tools/setup.sh` in a fresh checkout.
-Done once for real: the project was moved from `d4a9923` to `main` at `622cf82` (162.0a1, 2026-11-11). The patch applied
-cleanly (no conflicts); 10 files changed upstream in the watched paths (Cocoa menu code, `tabs.json`,
-`GeckoViewContent.sys.mjs`); the old patch and base are kept in `patches/previous/d4a992332269/`.
+Done twice for real: `d4a9923` to `main` at `622cf82` (162.0a1, 2026-11-11), then to `6cd7e92` (164.0a1, 2026-12-04). Both
+patches applied cleanly (no conflicts). The first move changed 10 files in the watched paths (Cocoa menu code,
+`tabs.json`, `GeckoViewContent.sys.mjs`), the second about 30 (`widget/cocoa` menus, text input, window and toolkit code,
+picture-in-picture and prompt JS). The old patches and bases are kept in `patches/previous/d4a992332269/` and
+`patches/previous/622cf8213c7d/`.
 
 ### The minimal browser example (`examples/browser`)
 
@@ -393,6 +397,14 @@ bar that floats over the bottom left of the page and shows the link under the po
 ## Changelog
 
 Newest first. This file is updated after every step.
+
+* **2026-12-04** – Rebased onto upstream `main` (`6cd7e92`, 164.0a1) with `tools/rebase.sh`: clean apply, patch unchanged
+  (4314 lines). About 30 files changed upstream in the watched paths, mostly `widget/cocoa`. Upstream bumped `CLOBBER`, so
+  the build needed `tools/mach.sh clobber` and a full rebuild (13 min); `mach` also needed a real `uv` on `PATH`. All six
+  examples rebuild; Swift, SwiftUI, C, Rust and Python render the test page and save a snapshot; browser self-test
+  (bookmarks, settings), link hover with the status bar (3/3 runs) and Cmd+Q (quits in about 1 s) pass; a fresh package
+  (129 MB tar.gz, wheel 116 MB) passes `test-package.sh`, `test-swiftpm.sh`, `test-rust-crate.sh` and `test-wheel.sh`.
+  Not re-run: the benchmarks.
 
 * **2026-11-11** – Rebased onto upstream `main` (`622cf82`, 162.0a1) with `tools/rebase.sh`: clean apply, full rebuild
   (about 12 min), all six examples rebuild; the Swift, SwiftUI, C and Rust examples render the test page and save a
