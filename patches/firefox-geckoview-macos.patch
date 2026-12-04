@@ -1,8 +1,8 @@
 diff --git a/build/moz.configure/toolchain.configure b/build/moz.configure/toolchain.configure
-index d7c933a8b2..a7582de6ca 100644
+index 7a2f849a32..539a35f388 100644
 --- a/build/moz.configure/toolchain.configure
 +++ b/build/moz.configure/toolchain.configure
-@@ -1982,7 +1982,10 @@ def select_linker_tmpl(host_or_target):
+@@ -2021,7 +2021,10 @@ def select_linker_tmpl(host_or_target):
              # ensure consistent output.
              env["LC_ALL"] = "C"
              retcode, stdout, stderr = get_cmd_output(*cmd, env=env)
@@ -2510,10 +2510,10 @@ index 0b34e15074..409d27af35 100644
          return this.eventDispatcher.sendRequest("GeckoView:WebAppManifest", {
            manifest: aMsg.data,
 diff --git a/mobile/shared/chrome/geckoview/geckoview.js b/mobile/shared/chrome/geckoview/geckoview.js
-index 8cd517c0b3..4236f77de1 100644
+index a47c7beb0b..f32a8f896f 100644
 --- a/mobile/shared/chrome/geckoview/geckoview.js
 +++ b/mobile/shared/chrome/geckoview/geckoview.js
-@@ -515,6 +515,7 @@ function startup() {
+@@ -516,6 +516,7 @@ function startup() {
                  MozFirstContentfulPaint: {},
                  MozPaintStatusReset: {},
                  contextmenu: { mozSystemGroup: true },
@@ -2569,10 +2569,10 @@ index 3b7548fa36..c1bc1c9d71 100644
          {
              'js_name': 'prompt',
 diff --git a/toolkit/components/startup/nsAppStartup.cpp b/toolkit/components/startup/nsAppStartup.cpp
-index 7d1c1f902a..3d91a8afcc 100644
+index ed4eaa92c3..5d0ab611ee 100644
 --- a/toolkit/components/startup/nsAppStartup.cpp
 +++ b/toolkit/components/startup/nsAppStartup.cpp
-@@ -294,6 +294,12 @@ nsAppStartup::Run(void) {
+@@ -300,6 +300,12 @@ nsAppStartup::Run(void) {
    // quit, don't bother running the event loop which would probably leave us
    // with a zombie process.
  
@@ -3911,10 +3911,10 @@ index 0000000000..365b8bcd2e
 +
 +#endif  // mozilla_widget_nsWindow_h
 diff --git a/widget/cocoa/moz.build b/widget/cocoa/moz.build
-index ffb56bbb41..0edf09905b 100644
+index 338238db19..85be508d74 100644
 --- a/widget/cocoa/moz.build
 +++ b/widget/cocoa/moz.build
-@@ -246,3 +246,6 @@ SOURCE_HEADERS += [
+@@ -249,3 +249,6 @@ SOURCE_HEADERS += [
      "VibrancyManager.h",
      "ViewRegion.h",
  ]
@@ -3922,7 +3922,7 @@ index ffb56bbb41..0edf09905b 100644
 +if CONFIG["MOZ_BUILD_APP"] == "mobile/macos":
 +    DIRS += ["geckoview"]
 diff --git a/widget/cocoa/nsAppShell.mm b/widget/cocoa/nsAppShell.mm
-index 13ceec440e..ec342f1b37 100644
+index 140cd9b8f5..6f2a165f4f 100644
 --- a/widget/cocoa/nsAppShell.mm
 +++ b/widget/cocoa/nsAppShell.mm
 @@ -558,7 +558,14 @@ void RunLoopObserverCallback(CFRunLoopObserverRef aObserver,
@@ -3941,10 +3941,10 @@ index 13ceec440e..ec342f1b37 100644
                                  @selector(nsAppShell_NSApplication_terminate:));
      }
 diff --git a/widget/cocoa/nsCocoaWindow.h b/widget/cocoa/nsCocoaWindow.h
-index fb8d92c59f..fd9f5b02cd 100644
+index 9866b96fe7..b84c861264 100644
 --- a/widget/cocoa/nsCocoaWindow.h
 +++ b/widget/cocoa/nsCocoaWindow.h
-@@ -512,6 +512,11 @@ class nsCocoaWindow final : public nsIWidget {
+@@ -524,6 +524,11 @@ class nsCocoaWindow final : public nsIWidget {
    void CocoaWindowWillEnterFullscreen(bool aFullscreen);
    void CocoaWindowDidEnterFullscreen(bool aFullscreen);
    void CocoaWindowDidResize();
@@ -3956,7 +3956,7 @@ index fb8d92c59f..fd9f5b02cd 100644
    void SaveRestoredBounds();
    void CocoaSendToplevelActivateEvents();
    void CocoaSendToplevelDeactivateEvents();
-@@ -575,6 +580,14 @@ class nsCocoaWindow final : public nsIWidget {
+@@ -587,6 +592,14 @@ class nsCocoaWindow final : public nsIWidget {
        nullptr;  // our delegate for processing window msgs [STRONG]
    RefPtr<nsMenuBarX> mMenuBar;
    ChildView* mChildView = nullptr;  // Cocoa content view, [STRONG]
@@ -3972,7 +3972,7 @@ index fb8d92c59f..fd9f5b02cd 100644
    // weak ref to this childview's associated mozAccessible for speed reasons
    // (we get queried for it *a lot* but don't want to own it)
 diff --git a/widget/cocoa/nsCocoaWindow.mm b/widget/cocoa/nsCocoaWindow.mm
-index a12d7ac381..0134be0bfb 100644
+index dc952a7a6e..0ee9dba6fc 100644
 --- a/widget/cocoa/nsCocoaWindow.mm
 +++ b/widget/cocoa/nsCocoaWindow.mm
 @@ -4,6 +4,10 @@
@@ -3986,7 +3986,7 @@ index a12d7ac381..0134be0bfb 100644
  #include "CocoaCompositorWidget.h"
  #include "GLContextCGL.h"
  #include "MOZDynamicCursor.h"
-@@ -3770,9 +3774,62 @@ WidgetMouseEvent geckoEvent(true, eMouseActivate, mGeckoChild,
+@@ -4018,9 +4022,62 @@ WidgetMouseEvent geckoEvent(true, eMouseActivate, mGeckoChild,
  
  // We must always call through to our superclass, even when mGeckoChild is
  // nil -- otherwise the keyboard focus can end up in the wrong NSView.
@@ -4049,7 +4049,7 @@ index a12d7ac381..0134be0bfb 100644
    return [super becomeFirstResponder];
  
    NS_OBJC_END_TRY_BLOCK_RETURN(YES);
-@@ -5090,6 +5147,14 @@ - (BOOL)wantsBestResolutionOpenGLSurface {
+@@ -5346,6 +5403,14 @@ - (BOOL)wantsBestResolutionOpenGLSurface {
  nsCocoaWindow::~nsCocoaWindow() {
    NS_OBJC_BEGIN_TRY_IGNORE_BLOCK;
  
@@ -4064,7 +4064,7 @@ index a12d7ac381..0134be0bfb 100644
    RemoveAllChildren();
    if (mWindow && mWindowMadeHere) {
      CancelAllTransitions();
-@@ -5194,6 +5259,21 @@ DesktopToLayoutDeviceScale ParentBackingScaleFactor(nsIWidget* aParent) {
+@@ -5450,6 +5515,21 @@ DesktopToLayoutDeviceScale ParentBackingScaleFactor(nsIWidget* aParent) {
  
    [mWindow makeFirstResponder:mChildView];
  
@@ -4086,7 +4086,7 @@ index a12d7ac381..0134be0bfb 100644
    return NS_OK;
  
    NS_OBJC_END_TRY_BLOCK_RETURN(NS_ERROR_FAILURE);
-@@ -5663,6 +5743,14 @@ static void SyncPopoverBounds(NSPopover* aPopover,
+@@ -5901,6 +5981,14 @@ static void SyncPopoverBounds(NSPopover* aPopover,
    }
  
    mWindow.isBeingShown = aState;
@@ -4101,7 +4101,7 @@ index a12d7ac381..0134be0bfb 100644
    // isBeingShown is a transient flag that must be cleared on every exit path.
    // If it stays set, isVisibleOrBeingShown gets stuck reporting true, which
    // makes IsVisible() lie and causes the early-return guard above to refuse a
-@@ -6925,6 +7013,13 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -7178,6 +7266,13 @@ static bool AlwaysUsesNativeFullScreen() {
      return;
    }
  
@@ -4115,7 +4115,7 @@ index a12d7ac381..0134be0bfb 100644
    // We are able to resize a window outside of any aspect ratio contraints
    // applied to it, but in order to "update" the aspect ratio contraint to the
    // new window dimensions, we must re-lock the aspect ratio.
-@@ -6999,6 +7094,11 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -7252,6 +7347,11 @@ static bool AlwaysUsesNativeFullScreen() {
    if (!mWindow) {
      return NSZeroRect;
    }
@@ -4127,7 +4127,7 @@ index a12d7ac381..0134be0bfb 100644
    return [mWindow childViewRectForFrameRect:mWindow.frame];
  }
  
-@@ -7014,6 +7114,11 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -7267,6 +7367,11 @@ static bool AlwaysUsesNativeFullScreen() {
  
  void nsCocoaWindow::UpdateBounds() {
    NSRect frame = mWindow ? mWindow.frame : NSZeroRect;
@@ -4139,7 +4139,7 @@ index a12d7ac381..0134be0bfb 100644
    mBounds =
        nsCocoaUtils::CocoaRectToGeckoRectDevPix(frame, BackingScaleFactor());
  }
-@@ -7021,6 +7126,13 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -7274,6 +7379,13 @@ static bool AlwaysUsesNativeFullScreen() {
  LayoutDeviceIntRect nsCocoaWindow::GetScreenBounds() {
    NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
  
@@ -4153,7 +4153,7 @@ index a12d7ac381..0134be0bfb 100644
  #ifdef DEBUG
    LayoutDeviceIntRect r = nsCocoaUtils::CocoaRectToGeckoRectDevPix(
        mWindow.frame, BackingScaleFactor());
-@@ -7047,6 +7159,11 @@ static bool AlwaysUsesNativeFullScreen() {
+@@ -7300,6 +7412,11 @@ static bool AlwaysUsesNativeFullScreen() {
  double nsCocoaWindow::GetDefaultScaleInternal() { return BackingScaleFactor(); }
  
  CGFloat nsCocoaWindow::ComputeBackingScaleFactor() const {
@@ -4165,7 +4165,7 @@ index a12d7ac381..0134be0bfb 100644
    if (nsIWidget* parent = GetParent()) {
      return parent->GetDesktopToDeviceScale().scale;
    }
-@@ -7305,6 +7422,11 @@ static bool IsOcclusionTrackingDisabledByEnv() {
+@@ -7558,6 +7675,11 @@ static bool IsOcclusionTrackingDisabledByEnv() {
                             !keyOrMainNonFullscreen &&
                             !(mHasStartedNativeFullscreen ||
                               mIsWaitingForFullscreenVisibility || isVisible);
@@ -4177,7 +4177,7 @@ index a12d7ac381..0134be0bfb 100644
  
    // Don't dispatch if the new occlustion state is the same as the current
    // state.
-@@ -7879,6 +8001,48 @@ - (NSRect)windowWillUseStandardFrame:(NSWindow*)window
+@@ -8156,6 +8278,48 @@ - (NSRect)windowWillUseStandardFrame:(NSWindow*)window
    }
  }
  
@@ -4227,7 +4227,7 @@ index a12d7ac381..0134be0bfb 100644
    // It's important to update our bounds before we trigger any listeners. This
    // ensures that our bounds are correct when GetScreenBounds is called.
 diff --git a/widget/cocoa/nsMenuBarX.mm b/widget/cocoa/nsMenuBarX.mm
-index 6582932303..2ffd72b33b 100644
+index ef4b6591ba..1019344d00 100644
 --- a/widget/cocoa/nsMenuBarX.mm
 +++ b/widget/cocoa/nsMenuBarX.mm
 @@ -28,7 +28,9 @@
@@ -4290,10 +4290,10 @@ index 6582932303..2ffd72b33b 100644
  
    NS_OBJC_END_TRY_ABORT_BLOCK;
 diff --git a/widget/moz.build b/widget/moz.build
-index bde6bfdabe..c291495f2d 100644
+index 3e2105ee14..4c36dd62c0 100644
 --- a/widget/moz.build
 +++ b/widget/moz.build
-@@ -102,6 +102,18 @@ elif toolkit in ("android", "uikit"):
+@@ -105,6 +105,18 @@ elif toolkit in ("android", "uikit"):
          "EventDispatcherBase.cpp",
      ]
  
