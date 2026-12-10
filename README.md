@@ -299,8 +299,9 @@ so **do not type or scroll in the test window while they run**. Run the built ex
 | `GV_DIALOGS_TEST=1` (+ `GV_URL=file://$PWD/examples/common/dialogs-test.html`) | the remaining `DefaultPromptDelegate` dialogs, driven like a user: blocked popup, multi-select, date picker, color picker, file panel (cancelled), `<select>` menu |
 | `GV_AUTH_TEST=1` (+ `GV_URL=http://127.0.0.1:8765/` while `python3 examples/common/auth-server.py 8765` runs) | HTTP Basic sign-in sheet, filled in and accepted by the server |
 | `GECKOVIEW_LOG_PROMPTS=1`, `GV_PRINT_TITLES=1` | debugging: print every prompt message from Gecko / every page title change |
-| `GV_PAGE_TEST=1` (+ `GV_URL=file://$PWD/examples/common/test-page.html`) | the test page: layout, alert/confirm/prompt, `<dialog>`, popover, `window.open()` (blocked), anchor links (12 checks) |
+| `GV_PAGE_TEST=1` (+ `GV_URL=file://$PWD/examples/common/test-page.html?auto=alert,confirm,prompt,dialog,popover`) | the test page: layout, alert/confirm/prompt, `<dialog>`, popover, `window.open()` (blocked), anchor links (12 checks) |
 | `GV_SIZE=WxH` | window size (default 900x640; Swift 900x600) |
+| `GV_ORIGIN=x,y` | window origin in screen coordinates (negative x puts it on a display left of the main one; the Swift, SwiftUI, browser and C-ABI windows honour it) |
 | `GV_CLICK_AT=x,y` `GV_CLICK_AFTER=s` | click the page at view coordinates after s seconds (`GeckoSession.click(atX:y:)`) |
 | `GV_SNAPSHOT=<png>` `GV_SNAPSHOT_AFTER=s` | save the composited page after s seconds (`GeckoSession.saveSnapshot(to:)`), then exit |
 | `GV_GAPS_TEST=1` (same page) | undo, Tab/Shift+Tab, drag selection, right-click on a link; also tries hover/cursor (see below) |
@@ -326,8 +327,10 @@ Verified manually or by test where marked; everything else is untested.
 * Real (non-injected) IME input and multi-display / mixed-DPI setups: untested.
 * **Packaging**: a runtime package with embed/sign tooling exists (see above) and passes its acceptance test with an
   ad-hoc hardened-runtime signature. Developer ID signing, notarization, Gatekeeper on another machine, universal binaries and Intel are untested (SwiftPM, the crate and the wheel work from a local package).
-* **Security**: the build disables wasm-sandboxed libraries (see above). Telemetry/crash-reporter defaults have not
-  been reviewed for an embedder.
+* **Security**: the content process is sandboxed (`security.sandbox.content.level` 3 in `mobile.js`; `tools/check-sandbox.sh <App.app>` checks it) and the updater is compiled out. Still open: the build disables wasm-sandboxed libraries (see above); Remote Settings and a connectivity check still contact Mozilla at idle; the crash reporter and data-reporting code are compiled in (no telemetry upload); no App Sandbox for the host; Developer ID signing without `disable-library-validation`.
+* **Window moved between displays**: a window created on a 1x display and then dragged onto a 2x display keeps a stale size (the page lays out at half the window; the same window created on the 2x display is fine). Found with `GV_ORIGIN`, not fixed.
+* The dialogs test (colour picker, file panel) and, less often, the edit and scripted-prompt tests fail intermittently when other apps are being used at the same time (they need the app to stay frontmost). `GV_PAGE_TEST` can crash inside `exit()` at the very end (after all checks).
+
 * Several things are intentionally minimal: the hidden holder window (a full window-less mode would touch ~200
   uses of the `NSWindow` in `nsCocoaWindow.mm`), and the `nsAppStartup` keep-alive.
 
@@ -398,6 +401,7 @@ bar that floats over the bottom left of the page and shows the link under the po
 
 Newest first. This file is updated after every step.
 
+* **2026-12-10** – Security hardening of the browser example and runtime. (1) Content sandbox on: `security.sandbox.content.level` 3 (the engine default was 0, so renderers were unsandboxed); `-sbLevel 3` now appears on the content process, `tools/check-sandbox.sh` checks it. Non-packaged builds crashed at the first content process without repo/objdir paths in `Info.plist`; `nsMacUtilsImpl.cpp` now falls back to the app bundle, so dev bundles and packages work. (2) Updater compiled out for `mobile/macos` (`update-programs.configure`): `aus5.mozilla.org` is no longer contacted. (3) Browser example: `bookmarks.sqlite` is `0600` in a `0700` directory; a `PermissionDelegate` asks via `NSAlert` for location and notifications and denies everything else (not yet exercised by a test). (4) `GV_ORIGIN` to place test windows on a chosen display. Verified on the built-in display: all examples render; input, page (12/12), default-prompt tests pass; edit, scripted-prompt and dialogs tests pass except the intermittent failures noted under Known gaps; package, SwiftPM, Rust crate and wheel tests pass and the package contains no updater; browser self-test (bookmarks) and `check-sandbox.sh` pass. Not run: benchmarks.
 * **2026-12-04** – Rebased onto upstream `main` (`6cd7e92`, 164.0a1) with `tools/rebase.sh`: clean apply, patch unchanged
   (4314 lines). About 30 files changed upstream in the watched paths, mostly `widget/cocoa`. Upstream bumped `CLOBBER`, so
   the build needed `tools/mach.sh clobber` and a full rebuild (13 min); `mach` also needed a real `uv` on `PATH`. All six

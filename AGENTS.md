@@ -39,6 +39,7 @@ To go back: `tools/rebase.sh <old-base>`, then apply `patches/previous/<old12>/f
 ## Verifying
 - Examples save a snapshot: `GV_SNAPSHOT=out.png` (+ `GV_SNAPSHOT_AFTER`, `GV_URL`, `GV_SIZE`); run the binary with `--no-remote --profile <fresh dir>`.
 - Browser example hooks: `GV_SELFTEST=1`, `GV_HOVER_AT=x,y`, `GV_LOG_EVENTS=1`, `GV_BROWSER_DIR=<dir>`.
+- `tools/check-sandbox.sh <App.app>` confirms the content process is sandboxed (`-sbLevel` > 0). `GV_ORIGIN=x,y` places example windows on another display; GUI tests take over the desktop, so run them only when the user says so, and on the display they name.
 - **GUI tests need an unlocked, awake desktop** (`caffeinate -dimsu`). On a locked screen injected events fail and signing fails; that is not a regression.
 - Check at least: all examples render the test page, link hover + status bar, Cmd+Q quits, browser self-test, and the package tests below.
 

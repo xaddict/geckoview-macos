@@ -47,7 +47,7 @@ dialog button, handy for checking that everything works.
 * **Dragging and dropping**, printing, downloads, full-screen video and accessibility features (such as screen
   readers) have not been tried.
 * **It is not "finished" for release.** There is no Apple notarization (the stamp that lets people open an app
-  downloaded from the internet without warnings), and a security feature is switched off in this build. Both have
+  downloaded from the internet without warnings), and one security feature (sandboxing of some bundled libraries) is switched off in this build. The web content itself now runs in a restricted sandbox and there is no automatic updater. Both have
   to be dealt with before giving it to real users.
 * It has only been tested on one Apple-silicon Mac. Other Macs are likely, but not proven, to work.
 
