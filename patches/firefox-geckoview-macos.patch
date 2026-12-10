@@ -14,6 +14,21 @@ index 7a2f849a32..539a35f388 100644
                  kind = "ld64"
  
              elif retcode != 0:
+diff --git a/build/moz.configure/update-programs.configure b/build/moz.configure/update-programs.configure
+index 8c7255e45d..dbc1b68e44 100644
+--- a/build/moz.configure/update-programs.configure
++++ b/build/moz.configure/update-programs.configure
+@@ -28,7 +28,9 @@ set_config("DMG_INSTALL_HELPER_DEBUG", debug_dmg_install_helper)
+ def updater_default(build_project, target):
+     if build_project == "tools/update-programs":
+         return True
+-    return build_project != "mobile/android" and target.os != "iOS"
++    return build_project not in ("mobile/android", "mobile/macos") and (
++        target.os != "iOS"
++    )
+ 
+ 
+ option(
 diff --git a/dom/push/components.conf b/dom/push/components.conf
 index c4338a4a8b..d9be46c2fa 100644
 --- a/dom/push/components.conf
@@ -44,10 +59,10 @@ index 0000000000..54df3cc436
 +}
 diff --git a/mobile/macos/GeckoView/CAPI.swift b/mobile/macos/GeckoView/CAPI.swift
 new file mode 100644
-index 0000000000..e4f9ac5f4b
+index 0000000000..cb7a840d7d
 --- /dev/null
 +++ b/mobile/macos/GeckoView/CAPI.swift
-@@ -0,0 +1,158 @@
+@@ -0,0 +1,159 @@
 +// This Source Code Form is subject to the terms of the Mozilla Public
 +// License, v. 2.0. If a copy of the MPL was not distributed with this
 +// file, You can obtain one at http://mozilla.org/MPL/2.0/.
@@ -183,6 +198,7 @@ index 0000000000..e4f9ac5f4b
 +    w.title = title.map { String(cString: $0) } ?? "GeckoView"
 +    view.autoresizingMask = [.width, .height]
 +    w.contentView = view
++    if let o = ProcessInfo.processInfo.environment["GV_ORIGIN"]?.split(separator: ",").compactMap({ Double($0) }), o.count == 2 { w.setFrameOrigin(NSPoint(x: o[0], y: o[1])) }
 +    w.makeKeyAndOrderFront(nil)
 +    c.window = w
 +}
@@ -2373,10 +2389,10 @@ index 0000000000..8c5d7b9348
 +]
 diff --git a/mobile/macos/app/mobile.js b/mobile/macos/app/mobile.js
 new file mode 100644
-index 0000000000..f614a834b1
+index 0000000000..32574807be
 --- /dev/null
 +++ b/mobile/macos/app/mobile.js
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,15 @@
 +#filter dumbComments emptyLines substitution
 +// This Source Code Form is subject to the terms of the Mozilla Public
 +// License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -2389,6 +2405,9 @@ index 0000000000..f614a834b1
 +pref("dom.disable_open_during_load", true);
 +
 +pref("dom.forms.html_color_picker.enabled", false);
++
++pref("security.sandbox.content.level", 3);
++pref("security.sandbox.content.mac.disconnect-windowserver", true);
 diff --git a/mobile/macos/app/moz.build b/mobile/macos/app/moz.build
 new file mode 100644
 index 0000000000..83578b6b66
@@ -4312,3 +4331,60 @@ index 3e2105ee14..4c36dd62c0 100644
  TEST_DIRS += ["tests", "tests/gtest"]
  
  DIRS += ["headless"]
+diff --git a/xpcom/base/nsMacUtilsImpl.cpp b/xpcom/base/nsMacUtilsImpl.cpp
+index aa615f7425..c6d19a6b4c 100644
+--- a/xpcom/base/nsMacUtilsImpl.cpp
++++ b/xpcom/base/nsMacUtilsImpl.cpp
+@@ -384,20 +384,48 @@ static nsresult GetDirFromBundlePlist(const nsAString& aKey, nsIFile** aDir) {
+   return NS_OK;
+ }
+ 
++#if defined(MOZ_GECKOVIEW_MACOS)
++// Embedded apps are not built from a checkout and carry no developer paths in
++// their Info.plist; the app bundle itself stands in for both directories.
++static nsresult GetAppDir(nsIFile** aDir) {
++  nsAutoCString appPath;
++  if (!nsMacUtilsImpl::GetAppPath(appPath)) {
++    return NS_ERROR_FAILURE;
++  }
++  nsCOMPtr<nsIFile> dir;
++  nsresult rv = NS_NewNativeLocalFile(appPath, getter_AddRefs(dir));
++  NS_ENSURE_SUCCESS(rv, rv);
++  dir.forget(aDir);
++  return NS_OK;
++}
++#endif
++
+ nsresult nsMacUtilsImpl::GetRepoDir(nsIFile** aRepoDir) {
+ #if defined(MOZ_SANDBOX)
+   MOZ_ASSERT(!mozilla::IsPackagedBuild());
+ #endif
+-  return GetDirFromBundlePlist(NS_LITERAL_STRING_FROM_CSTRING(MAC_DEV_REPO_KEY),
+-                               aRepoDir);
++  nsresult rv = GetDirFromBundlePlist(
++      NS_LITERAL_STRING_FROM_CSTRING(MAC_DEV_REPO_KEY), aRepoDir);
++#if defined(MOZ_GECKOVIEW_MACOS)
++  if (NS_FAILED(rv)) {
++    return GetAppDir(aRepoDir);
++  }
++#endif
++  return rv;
+ }
+ 
+ nsresult nsMacUtilsImpl::GetObjDir(nsIFile** aObjDir) {
+ #if defined(MOZ_SANDBOX)
+   MOZ_ASSERT(!mozilla::IsPackagedBuild());
+ #endif
+-  return GetDirFromBundlePlist(NS_LITERAL_STRING_FROM_CSTRING(MAC_DEV_OBJ_KEY),
+-                               aObjDir);
++  nsresult rv = GetDirFromBundlePlist(
++      NS_LITERAL_STRING_FROM_CSTRING(MAC_DEV_OBJ_KEY), aObjDir);
++#if defined(MOZ_GECKOVIEW_MACOS)
++  if (NS_FAILED(rv)) {
++    return GetAppDir(aObjDir);
++  }
++#endif
++  return rv;
+ }
+ 
+ /* static */
