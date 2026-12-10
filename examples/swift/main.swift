@@ -35,6 +35,7 @@ if ProcessInfo.processInfo.environment["GV_PROMPT_TEST"] != nil || ProcessInfo.p
 }
 var window: NSWindow?
 let env = ProcessInfo.processInfo.environment
+let gvOrigin = (env["GV_ORIGIN"]?.split(separator: ",").compactMap { Double($0) }).flatMap { $0.count == 2 ? CGPoint(x: $0[0], y: $0[1]) : nil } ?? CGPoint(x: 200, y: 200)
 // Default page: the test page shipped in the bundle.
 let url = env["GV_URL"] ?? Bundle.main.url(forResource: "test-page", withExtension: "html")?.absoluteString ?? "about:blank"
 
@@ -49,10 +50,11 @@ GeckoRuntime.onReady = {
     view.autoresizingMask = [.width, .height]
 
     let w = NSWindow(
-        contentRect: NSRect(origin: CGPoint(x: 200, y: 200), size: size),
+        contentRect: NSRect(origin: gvOrigin, size: size),
         styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
     w.title = "GeckoView (Swift example)"
     w.contentView = view
+    w.setFrameOrigin(gvOrigin)
     w.makeKeyAndOrderFront(nil)
     window = w
 
@@ -209,8 +211,11 @@ func runEditTest(window w: NSWindow, view: GeckoView, done: @escaping (Bool) -> 
     step(3.1) { key("v", 9, .command) }                                            // paste
     step(4.0) {
         ime.setMarkedText("にほん", selectedRange: NSRange(location: 3, length: 0), replacementRange: none)
-        candidateRect = ime.firstRect(forCharacterRange: NSRange(location: 0, length: 3), actualRange: nil)
         print("[edit] after setMarkedText: hasMarkedText=\(ime.hasMarkedText()) markedRange=\(ime.markedRange()) selectedRange=\(ime.selectedRange())")
+    }
+    step(4.3) {
+        print("[edit] active=\(NSApp.isActive) key=\(w.isKeyWindow) frontmost=\(NSWorkspace.shared.frontmostApplication?.localizedName ?? "?")")
+        candidateRect = ime.firstRect(forCharacterRange: NSRange(location: 0, length: 3), actualRange: nil)
     }
     step(4.6) {
         ime.insertText("日本", replacementRange: none)

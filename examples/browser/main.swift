@@ -7,6 +7,7 @@ import SQLite3
 
 let defaultHome = "https://duckduckgo.com"
 let env = ProcessInfo.processInfo.environment
+let gvOrigin = (env["GV_ORIGIN"]?.split(separator: ",").compactMap { Double($0) }).flatMap { $0.count == 2 ? CGPoint(x: $0[0], y: $0[1]) : nil } ?? CGPoint(x: 200, y: 200)
 let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 
 // MARK: - Bookmarks (SQLite)
@@ -22,8 +23,11 @@ final class BookmarkStore {
     private var db: OpaquePointer?
 
     init(dir: URL) {
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        sqlite3_open(dir.appendingPathComponent("bookmarks.sqlite").path, &db)
+        let fm = FileManager.default
+        let file = dir.appendingPathComponent("bookmarks.sqlite")
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        sqlite3_open(file.path, &db)
+        try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
         run("CREATE TABLE IF NOT EXISTS bookmarks (id INTEGER PRIMARY KEY, key TEXT UNIQUE NOT NULL, url TEXT NOT NULL, title TEXT NOT NULL, added REAL NOT NULL)")
     }
 
@@ -216,7 +220,7 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
         store = BookmarkStore(dir: dir)
         let size = (env["GV_SIZE"]?.split(separator: "x").compactMap { Double($0) }).flatMap { $0.count == 2 ? CGSize(width: $0[0], height: $0[1]) : nil }
             ?? CGSize(width: 1000, height: 700)
-        window = NSWindow(contentRect: NSRect(origin: CGPoint(x: 200, y: 200), size: size),
+        window = NSWindow(contentRect: NSRect(origin: gvOrigin, size: size),
                           styleMask: [.titled, .closable, .resizable, .miniaturizable], backing: .buffered, defer: false)
         window.title = "GeckoView Browser"
         backButton = NSButton(); forwardButton = NSButton(); homeButton = NSButton()
@@ -286,11 +290,13 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
 
         session.navigationDelegate = self
         session.contentDelegate = self
+        session.permissionDelegate = self
     }
 
     func start() {
         session.open()
         geckoView.session = session
+        window.setFrameOrigin(gvOrigin)
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         session.load(env["GV_URL"] ?? homeURL)
@@ -381,6 +387,32 @@ final class Browser: NSObject, NavigationDelegate, ContentDelegate, NSTextFieldD
         status.stringValue = " \(url ?? "") "
         status.isHidden = url == nil
     }
+}
+
+// MARK: - Permissions
+
+// Sites get nothing unless the user says yes: location and notifications are asked, every other permission and
+// all camera/microphone requests are denied.
+extension Browser: PermissionDelegate {
+    func onContentPermissionRequest(session: GeckoSession, perm: ContentPermission) async -> ContentPermission.Value {
+        let what: String
+        switch perm.permission {
+        case .geolocation: what = "see your location"
+        case .desktopNotification: what = "show notifications"
+        default: return .deny
+        }
+        let site = URL(string: perm.uri)?.host ?? perm.uri
+        return await MainActor.run {
+            let alert = NSAlert()
+            alert.messageText = "Allow \(site) to \(what)?"
+            alert.addButton(withTitle: "Allow")
+            alert.addButton(withTitle: "Don't Allow")
+            return alert.runModal() == .alertFirstButtonReturn ? .allow : .deny
+        }
+    }
+
+    func onMediaPermissionRequest(session: GeckoSession, uri: String, video: [MediaSource]?, audio: [MediaSource]?) async
+        -> SelectedMediaSources? { nil }
 }
 
 // MARK: - Menu and start-up

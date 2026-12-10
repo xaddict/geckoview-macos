@@ -26,6 +26,7 @@ struct ContentView: View {
 let browser = GeckoBrowser()
 var window: NSWindow?
 let env = ProcessInfo.processInfo.environment
+let gvOrigin = (env["GV_ORIGIN"]?.split(separator: ",").compactMap { Double($0) }).flatMap { $0.count == 2 ? CGPoint(x: $0[0], y: $0[1]) : nil } ?? CGPoint(x: 200, y: 200)
 // Default page: the test page shipped in the bundle.
 let url = env["GV_URL"] ?? Bundle.main.url(forResource: "test-page", withExtension: "html")?.absoluteString ?? "about:blank"
 
@@ -36,11 +37,12 @@ let size = (env["GV_SIZE"]?.split(separator: "x").compactMap { Double($0) }).fla
 GeckoRuntime.onReady = {
     browser.open()
     let w = NSWindow(
-        contentRect: NSRect(origin: CGPoint(x: 200, y: 200), size: size),
+        contentRect: NSRect(origin: gvOrigin, size: size),
         styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
     w.title = "GeckoView (SwiftUI example)"
     let host = NSHostingView(rootView: ContentView(browser: browser))
     w.contentView = host
+    w.setFrameOrigin(gvOrigin)
     w.makeKeyAndOrderFront(nil)
     window = w
     browser.load(url)
